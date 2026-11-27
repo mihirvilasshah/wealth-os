@@ -86,6 +86,13 @@ Net worth uses Decimal.js and PostgreSQL `numeric`: non-overlapping manual asset
 - Add EPF/NPS/PPF/other retirement accounts and record employee/employer/government/other contributions, interest, withdrawals and maturity/distributions.
 - Add sourced dated retirement balances. Missing passbook/statement values remain unavailable; no login, OTP, PIN or password is collected or inferred.
 
+## Using other assets and analytics
+
+- Open **Other assets** for gold/silver/SGB, fixed/RD/bond/government/banking/cash and personal-use/business/art/collectible/vehicle records.
+- Add dated values, principal/interest/maturity and income/movement events with stable references. Personal-use assets remain separate from investments.
+- Configure maturity, stale valuation and sync warning windows. Alerts are in-app deterministic records, not push guarantees.
+- Open **Analytics** for known allocation/concentration, stored passive income, known liabilities and missing coverage. FI/retirement targets remain unset and forward returns are not fabricated.
+
 ## Using real estate
 
 - Open **Real estate** to add property details, acquisition cost, area unit and sourced evidence.
@@ -148,7 +155,7 @@ npm run test:e2e
 
 Start local Supabase first. Browser tests use the **production build**, start/stop their own Next.js server, create synthetic identities through the local Auth admin API and clean up only those exact identities. They are hard-guarded to `127.0.0.1:54321` and `supabase_db_WealthOS`; never repoint these tests at hosted data. Traces/screenshots are disabled because tests exercise invitation/password/MFA secrets.
 
-SQL tests run in rolled-back transactions. Current verification: 45 unit tests, 208 real PostgreSQL checks and 7 production-build browser tests, plus clean lint/type/build. Coverage includes reference/edge-case XIRR, FIFO/transfers/FX, parser bounds, RLS, balanced/immutable postings, atomic imports, integration encryption/adapters, mutual-fund folios/NAV/transactions, alternatives/retirement and real-estate area/comparable/loan calculations.
+SQL tests run in rolled-back transactions. Current verification: 47 unit tests, 226 real PostgreSQL checks and 8 production-build browser tests, plus clean lint/type/build. Coverage includes reference/edge-case XIRR, FIFO/transfers/FX, parser bounds, RLS, balanced/immutable postings, atomic imports, integrations, mutual funds, alternatives/retirement, real estate and other-assets/alerts/analytics.
 
 Regenerate database types after schema changes using `npm run db:types`. The generated numeric `amount` type is not an invitation to read money as a JavaScript number: read `amount_text` and use string-valued RPC inputs.
 

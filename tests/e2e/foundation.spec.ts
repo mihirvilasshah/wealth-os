@@ -45,6 +45,11 @@ test.afterAll(async () => {
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.portfolio_alerts where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.portfolio_alert_preferences where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.other_asset_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.other_asset_observations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.other_asset_positions where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.property_comparables where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.property_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.property_valuations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -360,6 +365,56 @@ test("integration centre distinguishes live adapters, manual/import sources and 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+});
+
+test("other assets, maturity alerts and consolidated analytics persist", async ({ page }) => {
+  test.setTimeout(180000);
+  const email=`p7-${randomBytes(8).toString("hex")}@example.test`;
+  const password=randomBytes(24).toString("base64url");
+  const invite=await admin.auth.admin.generateLink({type:"invite",email});
+  expect(invite.error).toBeNull();
+  if(!invite.data.user||!invite.data.properties)throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button",{name:"Set password",exact:true}).click();
+  await page.getByLabel("Portfolio name").fill("Phase seven verification");
+  await page.getByRole("button",{name:"Create private portfolio"}).click();
+  await page.getByRole("link",{name:"Other assets",exact:true}).click();
+
+  const position=page.getByRole("heading",{name:"Add other asset or fixed-income position",exact:true}).locator("..");
+  await position.getByLabel("Type").selectOption("fd");
+  await position.getByLabel("Name").fill("Synthetic FD");
+  await position.getByLabel("Institution / issuer").fill("Synthetic Bank");
+  await position.getByLabel("Principal / cost").fill("100000");
+  await position.getByLabel("Interest rate (%)").fill("7");
+  await position.getByLabel("Maturity date (optional)").fill("2025-01-01");
+  await position.getByLabel("Source / statement").fill("Synthetic statement");
+  await position.getByRole("button",{name:"Add/reconcile position"}).click();
+  await expect(page.getByText(/Other asset\/banking position reconciled/)).toBeVisible();
+
+  const observation=page.getByRole("heading",{name:"Append position value",exact:true}).locator("..");
+  await observation.getByLabel("Effective date").fill("2024-01-01");
+  await observation.getByLabel("Current value").fill("105000");
+  await observation.getByLabel("Source / evidence").fill("Synthetic statement");
+  await observation.getByRole("button",{name:"Save position value"}).click();
+  await expect(page.getByText(/Dated other-asset observation saved/)).toBeVisible();
+
+  const preferences=page.getByRole("heading",{name:"In-app alert preferences",exact:true}).locator("..");
+  await preferences.getByLabel("Maturity warning days").fill("60");
+  await preferences.getByRole("button",{name:"Save alert preferences"}).click();
+  await expect(page.getByText(/In-app alert preferences saved/)).toBeVisible();
+
+  await page.getByRole("link",{name:"Analytics",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Allocation, growth and income",exact:true})).toBeVisible();
+  await expect(page.getByText("Not set",{exact:true})).toBeVisible();
+  await expect(page.getByRole("cell",{name:"Other assets",exact:true}).first()).toBeVisible();
+
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze()).violations).toEqual([]);
 });
 
 test("real-estate property, loan, valuation, rent and comparable records persist", async ({ page }) => {

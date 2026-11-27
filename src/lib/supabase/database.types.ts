@@ -1245,6 +1245,287 @@ export type Database = {
                     }
                 ];
             };
+            "other_asset_events": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind"?: string;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "position_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_events_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_position_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "other_asset_events_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_positions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "other_asset_observations": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                    "value": number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                    "value": number;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "portfolio_id"?: string;
+                    "position_id"?: string;
+                    "source"?: string;
+                    "value"?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_observations_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_position_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "other_asset_observations_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_positions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "other_asset_positions": {
+                Row: {
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "institution": string;
+                    "interest_rate": number;
+                    "kind": string;
+                    "maturity_on": string | null;
+                    "name": string;
+                    "portfolio_id": string;
+                    "principal": number;
+                    "quantity": number;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "currency": string;
+                    "id"?: string;
+                    "institution": string;
+                    "interest_rate"?: number;
+                    "kind": string;
+                    "maturity_on"?: string | null;
+                    "name": string;
+                    "portfolio_id": string;
+                    "principal"?: number;
+                    "quantity"?: number;
+                    "source": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "currency"?: string;
+                    "id"?: string;
+                    "institution"?: string;
+                    "interest_rate"?: number;
+                    "kind"?: string;
+                    "maturity_on"?: string | null;
+                    "name"?: string;
+                    "portfolio_id"?: string;
+                    "principal"?: number;
+                    "quantity"?: number;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_positions_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "portfolio_alert_preferences": {
+                Row: {
+                    "enabled": boolean;
+                    "id": string;
+                    "maturity_days": number;
+                    "portfolio_id": string;
+                    "sync_stale_hours": number;
+                    "updated_at": string;
+                    "valuation_stale_days": number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "enabled"?: boolean;
+                    "id"?: string;
+                    "maturity_days"?: number;
+                    "portfolio_id": string;
+                    "sync_stale_hours"?: number;
+                    "updated_at"?: string;
+                    "valuation_stale_days"?: number;
+                };
+                Update: {
+                    "enabled"?: boolean;
+                    "id"?: string;
+                    "maturity_days"?: number;
+                    "portfolio_id"?: string;
+                    "sync_stale_hours"?: number;
+                    "updated_at"?: string;
+                    "valuation_stale_days"?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "portfolio_alert_preferences_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: true;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "portfolio_alerts": {
+                Row: {
+                    "acknowledged_at": string | null;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "kind": string;
+                    "message": string;
+                    "portfolio_id": string;
+                    "severity": string;
+                    "source_ref": string | null;
+                    "title": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "acknowledged_at"?: string | null;
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "kind": string;
+                    "message": string;
+                    "portfolio_id": string;
+                    "severity": string;
+                    "source_ref"?: string | null;
+                    "title": string;
+                };
+                Update: {
+                    "acknowledged_at"?: string | null;
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "kind"?: string;
+                    "message"?: string;
+                    "portfolio_id"?: string;
+                    "severity"?: string;
+                    "source_ref"?: string | null;
+                    "title"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "portfolio_alerts_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
             "portfolio_members": {
                 Row: {
                     "created_at": string;
@@ -2456,6 +2737,192 @@ export type Database = {
                     }
                 ];
             };
+            "other_asset_event_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "position_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "position_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_events_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_position_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "other_asset_events_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_positions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "other_asset_observation_entries": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "position_id": string;
+                    "source": string;
+                    "value": string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "position_id"?: string | null;
+                    "source"?: string | null;
+                    "value"?: never;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "position_id"?: string | null;
+                    "source"?: string | null;
+                    "value"?: never;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_observations_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_position_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "other_asset_observations_position_id_portfolio_id_fkey";
+                        columns: [
+                            "position_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "other_asset_positions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "other_asset_position_entries": {
+                Row: {
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "institution": string;
+                    "interest_rate": string | null;
+                    "kind": string;
+                    "maturity_on": string | null;
+                    "name": string;
+                    "portfolio_id": string;
+                    "principal": string | null;
+                    "quantity": string | null;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "id"?: string | null;
+                    "institution"?: string | null;
+                    "interest_rate"?: never;
+                    "kind"?: string | null;
+                    "maturity_on"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "principal"?: never;
+                    "quantity"?: never;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "id"?: string | null;
+                    "institution"?: string | null;
+                    "interest_rate"?: never;
+                    "kind"?: string | null;
+                    "maturity_on"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "principal"?: never;
+                    "quantity"?: never;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "other_asset_positions_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
             "price_entries": {
                 Row: {
                     "created_at": string;
@@ -3243,6 +3710,21 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "create_other_asset_position": {
+                Args: {
+                    "currency": string;
+                    "institution": string;
+                    "interest_rate": string;
+                    "kind": string;
+                    "maturity_on": string;
+                    "name": string;
+                    "principal": string;
+                    "quantity": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "create_portfolio": {
                 Args: {
                     "portfolio_name": string;
@@ -3393,6 +3875,41 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "record_other_asset_event": {
+                Args: {
+                    "amount": string;
+                    "external_id": string;
+                    "fee": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "position_id": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_other_asset_observation": {
+                Args: {
+                    "effective_on": string;
+                    "position_id": string;
+                    "source": string;
+                    "target": string;
+                    "value": string;
+                };
+                Returns: string;
+            };
+            "record_portfolio_alert": {
+                Args: {
+                    "effective_on": string;
+                    "kind": string;
+                    "message": string;
+                    "severity": string;
+                    "source_ref": string;
+                    "target": string;
+                    "title": string;
+                };
+                Returns: string;
+            };
             "record_property_comparable": {
                 Args: {
                     "address": string;
@@ -3465,6 +3982,16 @@ export type Database = {
                     "target": string;
                 };
                 Returns: string;
+            };
+            "save_alert_preferences": {
+                Args: {
+                    "enabled": boolean;
+                    "maturity_days": number;
+                    "sync_stale_hours": number;
+                    "target": string;
+                    "valuation_stale_days": number;
+                };
+                Returns: undefined;
             };
             "save_observation": {
                 Args: {

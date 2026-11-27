@@ -24,6 +24,7 @@ Implemented directories:
 - `src/features/mutual-funds`: scheme/folio/NAV/transaction records and private document staging.
 - `src/features/alternatives`: alternative investments, retirement accounts, sourced valuations/balances and deterministic event projections.
 - `src/features/real-estate`: property/loan/evidence records, area/price normalisation and gross-equity projections.
+- `src/features/other-assets`: gold/fixed-income/banking/personal-use positions, observations, events and alert preferences.
 - `src/features/security`: authenticator enrollment/challenge.
 - `src/lib`: environment, Supabase clients, pure finance and shared validation.
 - `supabase/migrations`, `supabase/tests`: versioned SQL and actual database policy/constraint tests.

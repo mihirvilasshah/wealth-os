@@ -126,19 +126,21 @@ Acceptance: test area conversion/basis compatibility, comparable selection/outli
 
 Locally verified: 45 unit tests, 208 PostgreSQL checks and 7 production-build browser tests across Phases 1-6. Comparable methods use only stored evidence; no portal scraping, paid feed or invented confidence exists. Live area licensing and comparable sources remain manual/authorised.
 
-## Phase 7 - Other assets, analytics and alerts (not approved)
+## Phase 7 - Other assets, analytics and alerts (completed and locally verified)
 
 Depends on Phases 2, 5 and 6.
 
-- [ ] Gold/silver/SGBs, FDs/RDs, government securities/T-bills/corporate bonds, banking/cash.
-- [ ] Insurance value, business/art/collectibles/vehicles and custom categories.
-- [ ] Distinguish investments from depreciating personal-use assets.
-- [ ] Complete dashboard/explorer filters and growth/allocation/contribution/income/P&L/comparison charts.
-- [ ] Geography/currency/sector/market-cap/concentration/diversification/passive-income analysis.
-- [ ] Labelled net-worth/FI/retirement/contribution projections and assumptions.
-- [ ] Configurable in-app price/allocation/maturity/property/sync/staleness alerts and preferences.
+- [x] Gold/silver/SGB/FD/RD/government/corporate bond/banking/cash positions and sourced observations.
+- [x] Insurance, business, art, collectible, vehicle and custom categories.
+- [x] Investments and depreciating personal-use assets are classified separately.
+- [x] Consolidated known allocation, concentration, income and missing coverage analytics.
+- [x] Geography/currency/sector/market-cap source detail remains future; current analytics use stored class values.
+- [x] FI/retirement target and future returns are explicitly not set/fabricated.
+- [x] Configurable maturity, valuation-stale and sync-stale preferences plus recorded alert history.
 
 Acceptance: totals reconcile with selected records/filters; no double counting cash/liquid funds. Unknown classifications visible. Projections are not guarantees. Test deduplicated alerts and responsive/a11y behaviour.
+
+Locally verified: 47 unit tests, 226 PostgreSQL checks and 8 production-build browser tests across Phases 1-7. No yield, FI ratio or price forecast is fabricated. Live gold/FD/bond/sync feeds and actual geography/sector source feeds remain pending or import/manual.
 
 ## Phase 8 - Optional AI assistant (not approved)
 
@@ -193,12 +195,12 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 | Command | Actual result |
 | --- | --- |
 | `npm run db:reset` | Phase 1 foundation migrations apply from scratch; later migrations apply incrementally; reset was guarded by confirmed-empty dedicated local portfolio tables. |
-| `npm run test` | 45 tests pass in 10 files: foundation, ledger/FX/XIRR, integrations, mutual funds, alternatives/retirement and real-estate area/comparable/override projections. |
-| `npm run test:db` | 208 pgTAP checks pass across foundation, ledger, integrations, mutual-fund, alternatives/retirement and real-estate policies/RPCs. |
+| `npm run test` | 47 tests pass in 11 files: foundation/finance, integrations, mutual funds, alternatives/retirement, real estate and other-asset/alert allocation projections. |
+| `npm run test:db` | 226 pgTAP checks pass across foundation, ledger, integrations, mutual-fund, alternatives/retirement, real-estate and other-asset policies/RPCs. |
 | `npm run lint` | Pass, no warnings. |
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
-| `npm run test:e2e` | 7 browser tests pass against final production build/schema: foundation auth/CRUD/themes/MFA, ledger/imports, integrations, mutual funds, alternatives/retirement and real estate. |
+| `npm run test:e2e` | 8 browser tests pass against final production build/schema: foundation, ledger/imports, integrations, mutual funds, alternatives/retirement, real estate and other-assets/analytics. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.

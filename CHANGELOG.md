@@ -2,6 +2,18 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 7 other assets and analytics
+
+### Added
+- Gold/silver/SGB/fixed deposit/RD/government/corporate bond/banking/cash/insurance/business/art/collectible/vehicle/personal-use/custom positions.
+- Dated values, interest/dividend/maturity/event history and maturity/valuation/sync alert preferences.
+- Consolidated allocation, concentration, stored passive-income and missing-coverage analytics.
+- Explicit “FI target not set” and no-forecast behavior.
+
+### Verification
+- 47 unit tests in 11 files, 226 actual PostgreSQL checks and 8 production-build Edge browser tests pass.
+- Browser coverage includes foundation, ledger, integrations, mutual funds, alternatives/retirement, real estate and other-assets/analytics.
+- Lint, strict TypeScript, production build and runtime npm audit pass.
 ## 2026-11-27 - Phase 6 real estate
 
 ### Added

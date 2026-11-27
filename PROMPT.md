@@ -1246,7 +1246,7 @@ At the end of each phase, report:
 6. Estimated remaining credit budget.
 7. Recommended next phase.
 
-The 3,000-credit budget is the aim. Preserve core financial functionality, security, data integrity and deployment readiness over optional features. Ask if more budget is needed before continuing. 
+The 3,000-credit budget is the aim, can go little beyond it (say upto 3500). Preserve core financial functionality, security, data integrity and deployment readiness over optional features. Ask if more budget is needed before continuing. 
 
 ## 24. Non-Negotiable Rules
 

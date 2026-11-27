@@ -37,6 +37,7 @@ These files are shared context for every coding agent/model, including GitHub Co
 - Document-only decryption passwords may be processed transiently and never stored/logged. Never collect financial-account passwords, OTPs or PINs.
 - AI is optional/off by default; core functionality works without keys. Use authorised allowlisted tools, explicit external-data consent, limits and no unapproved paid fallback.
 - Keep `.env.example` placeholder-only; never commit actual `.env` files.
+- The package security control blocked React Hook Form; use the existing native React action forms plus Zod. Do not retry its installation or bypass the block.
 - Use synthetic/sanitised test fixtures isolated from production. Never run destructive migration/tests against production.
 
 ## Budget and reporting

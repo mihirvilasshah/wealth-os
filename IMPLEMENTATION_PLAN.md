@@ -4,12 +4,12 @@
 
 Build a private, production-ready personal wealth and investment command centre using actual stored data, deterministic decimal calculations, secure integrations and transparent provenance.
 
-The original specification is preserved in [PROMPT.md](PROMPT.md). Development is incremental; each phase requires approval before it starts. Only documentation and Phase 1 are currently approved. No application functionality has been implemented or verified yet.
+The original specification is preserved in [PROMPT.md](PROMPT.md). Development is incremental; each phase requires approval before it starts. Documentation and Phase 1 are implemented and locally verified. Phases 2-9 remain unapproved and unimplemented. This is a working foundation, not a production-complete wealth platform.
 
 ## Operating decisions
 
 - Invite-only single owner initially; portfolio membership supports family roles later.
-- Next.js App Router, React, strict TypeScript, Tailwind, shadcn/ui, Lucide, Recharts, React Hook Form, Zod, Supabase PostgreSQL/Auth/Storage and Decimal.js.
+- Next.js App Router, React, strict TypeScript, Tailwind, shadcn/ui, Lucide, Recharts, Zod, Supabase PostgreSQL/Auth/Storage and Decimal.js. Native React action forms replace React Hook Form because the environment's package security control blocked its installation; no bypass was attempted.
 - Core operation has no mandatory paid API or AI dependency. Free-tier limits may require on-demand refresh and local/on-demand document processing.
 - INR reporting preserves original currencies. Missing prices, costs or FX produce coverage warnings and unavailable affected metrics, never invented zero values.
 - FIFO reporting for supported securities/crypto, explicit lots where reliable statements supply them; document asset-specific exceptions. Not a tax-filing service.
@@ -21,24 +21,24 @@ The original specification is preserved in [PROMPT.md](PROMPT.md). Development i
 
 - [x] Inspect repository: only original brief existed; clean worktree.
 - [x] Establish nine-phase roadmap and architecture proposal.
-- [ ] Create, review and commit all four mandatory project documents before feature implementation.
-- [ ] Keep completed work, test evidence, blockers and deployment status accurate.
+- [x] Create, review and commit all four mandatory project documents before feature implementation (documentation-only commit `16c7d78`).
+- [x] Keep completed work, test evidence, blockers and deployment status accurate through the Phase 1 checkpoint.
 
-## Phase 1 - Foundation (approved, pending)
+## Phase 1 - Foundation (completed and locally verified)
 
 Dependencies: documentation committed; compatible toolchain; real local Supabase or dedicated test project.
 
-- [ ] Configure Next.js, strict TypeScript, Tailwind, shadcn/ui and UI dependencies.
-- [ ] Configure unit, browser and SQL/RLS tests, lint and production build.
-- [ ] Add environment validation, secret ignores and placeholder-only environment example.
-- [ ] Add foundational migrations: profiles, portfolios, members, categories, manual assets/liabilities, dated valuations and audit events.
-- [ ] Enforce ownership constraints, invite-only auth, SSR session protection and tested RLS.
-- [ ] Configure private document-storage policy baseline.
-- [ ] Implement accessible responsive navigation, light/dark/system themes and empty/error/loading states.
-- [ ] Implement persistent manual assets/liabilities, corrections, archival and provenance.
-- [ ] Implement decimal net worth and genuine-data dashboard with freshness/coverage.
-- [ ] Run tests, lint, TypeScript, build and actual local database/browser verification.
-- [ ] Update documentation and report results before requesting Phase 2 approval.
+- [x] Configure Next.js, strict TypeScript, Tailwind, shadcn/ui and UI dependencies.
+- [x] Configure unit, browser and SQL/RLS tests, lint and production build.
+- [x] Add environment validation, secret ignores and placeholder-only environment example.
+- [x] Add foundational migrations: profiles, portfolios, members, categories, manual assets/liabilities, dated valuations and audit events.
+- [x] Enforce ownership constraints, invite-only auth, SSR session protection and tested RLS.
+- [x] Configure private document-storage policy baseline.
+- [x] Implement accessible responsive navigation, light/dark/system themes and empty/error/loading states.
+- [x] Implement persistent manual assets/liabilities, corrections, archival and provenance.
+- [x] Implement decimal net worth and genuine-data dashboard with freshness/coverage.
+- [x] Run tests, lint, TypeScript, build and actual local database/browser verification.
+- [x] Update documentation with results for the Phase 2 approval checkpoint.
 
 Acceptance:
 - Fresh migration reset succeeds; unauthenticated/cross-user access and ownership escalation fail.
@@ -171,19 +171,35 @@ Revalidate before implementing providers. Research does not grant account access
 
 ## Testing and deployment status
 
-- Tests: not configured or executed.
-- Lint / TypeScript / build: not configured or executed.
-- Database: not provisioned or migrated.
-- Deployment: not configured or deployed.
-- Initial environment check: Node `v26.13.0`, npm `11.20.0`; Docker executable exists but daemon was not running. Verify supported Node runtime before scaffolding.
+Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installed Microsoft Edge:
+
+| Command | Actual result |
+| --- | --- |
+| `npm run db:reset` | Fresh foundation migration applies successfully to dedicated local stack. |
+| `npm run test` | 9 tests pass in 2 files: exact money, large values, missing/future/archived/stale data, allocation, grouping and invalid financial input. |
+| `npm run test:db` | 45 pgTAP checks pass: ownership, viewer access, unauthenticated denial, immutable history, recording timestamps, precision, cross-portfolio FKs, audit, private storage, MFA and write limits. |
+| `npm run lint` | Pass, no warnings. |
+| `npm run typecheck` | Pass. |
+| `npm run build` | Production build passes, including strict TypeScript. |
+| `npm run test:e2e` | 2 browser tests pass against production build/final schema: invitation/password, persistence/exact totals, corrections/archive/restore, missing data, light/dark/system, 390px mobile, keyboard skip link, WCAG-tagged axe scan, MFA enrollment/re-login and disabled public signup. |
+| `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
+
+Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.
+
+Initial Chromium installation and a cache-heavy build hit local disk exhaustion. The failed task-created download/cache were removed, installed Edge was used, production webpack persistence was disabled, and the task-started Docker runtime was recovered. Final build, database and browser checks pass; no unrelated files/resources were pruned.
+
+Deployment configuration and instructions exist in [README.md](README.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). No Vercel or hosted Supabase deployment has been performed; production acceptance remains Phase 9.
 
 ## Blockers / decisions
 
-- Start a safe local Supabase test stack or obtain dedicated non-production project access; never test destructive migrations against production.
+- Local Supabase verification is complete; production provisioning/deployment is still pending.
 - Production provisioning, invitations, environment configuration and Vercel access need authorised user accounts; never request secrets in chat.
 - Live integration verification needs user-created strictly read-only credentials through secure configuration.
 - Document format coverage needs synthetic/sanitised fixtures; do not claim universal statement support.
 - Provider access/cost/licensing and free-tier quotas must be rechecked at their phase gates.
+- React Hook Form installation was blocked by the package security control. Native React forms plus Zod are the documented Phase 1 alternative.
+- No live integrations, transaction/return engine, FX, imports/OCR, comparable valuation, AI or production recovery workflow is implemented yet.
+- MFA lost-device recovery currently requires independently verified project administration; no self-service removal/recovery is available.
 
 ## Credit management
 

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #c42b46;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-md: 0.6rem;
+  --radius-lg: 0.9rem;
+}
+
+:root {
+  --background: #f4f6fa;
+  --foreground: #162235;
+  --card: #ffffff;
+  --muted: #edf1f6;
+  --muted-foreground: #526179;
+  --primary: #087c67;
+  --primary-foreground: #ffffff;
+  --border: #dce3ed;
+}
+
+.dark {
+  --background: #0c1421;
+  --foreground: #e7edf7;
+  --card: #141f30;
+  --muted: #1d2b40;
+  --muted-foreground: #adbbd0;
+  --primary: #60d9b6;
+  --primary-foreground: #0c241c;
+  --border: #2b3a51;
+}
+
+* { border-color: var(--border); }
+body { background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+button, select, a, input { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+input, select { background: var(--card); color: var(--foreground); }
+input:not([type="checkbox"]), select { width: 100%; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.7rem 0.85rem; min-height: 44px; }
+label { display: block; font-size: 0.875rem; font-weight: 600; }
+label > input, label > select { margin-top: 0.45rem; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; }
+.eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.17em; color: var(--muted-foreground); }

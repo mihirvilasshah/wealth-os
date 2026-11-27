@@ -1,4 +1,4 @@
-# Deployment and operations - Phases 1-3
+# Deployment and operations - Phases 1-9
 
 The application has a production build target for Vercel, but no hosted deployment is implied. Check [current status](../IMPLEMENTATION_PLAN.md) for actual verification/deployment evidence. Full production acceptance, independent security review and recovery drills are Phase 9.
 
@@ -50,6 +50,6 @@ Vercel Hobby cron supports daily intervals, not guaranteed 5-15 minute unattende
 - XLSX parsing has bounded archive expansion and rejects formulas/entities/unsafe references. This is not universal statement extraction or a production malware-scanning service.
 - Private storage policies are a baseline; parser scanning, retention and signed-download workflows arrive with document processing.
 - Back up database and storage separately through a trusted administrative process. Free hosting does not imply paid automated backups. Encrypt exports and never commit them.
-- Before updating a deployed schema, test migrations and restores in a separate environment. A full export/restore runbook and demonstrated restore remain pending Phase 9.
+- Before updating a deployed schema, test migrations and restores in a separate environment. Run `npm run security:check` and `npm run db:restore-drill` only against the dedicated local stack. Hosted restore acceptance requires production credentials and an independent reviewed run.
 - Free Supabase may pause for inactivity; no always-on uptime promise is made. Surface outages rather than substitute balances.
 - On the shared development machine, stop only this repository's Supabase stack using `npm run db:stop`; do not prune unrelated Docker resources or terminate processes by name.

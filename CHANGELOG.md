@@ -2,6 +2,23 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-28 - Phase 9 production readiness
+
+### Added
+- Authenticated JSON export without provider credentials or private document files.
+- `security:check` placeholder/header/key configuration check.
+- Guarded `db:restore-drill` synthetic dump/reset/RLS-RPC recreation/verification/cleanup.
+- Scrollable navigation and export route with browser regression coverage.
+
+### Verification
+- 50 unit tests, 246 PostgreSQL checks and 9 production-build Edge browser tests pass.
+- Security placeholder/header check passes.
+- Restore drill passes on the dedicated local stack and cleans synthetic rows.
+- Lint, strict TypeScript, production build and runtime npm audit pass.
+
+### Remaining blockers
+- No Vercel or hosted Supabase deployment, real hosted Auth/MFA recovery drill or independent third-party security review.
+- No live provider, paid API or AI credential was enabled.
 ## 2026-11-27 - Phase 8 optional AI assistant
 
 ### Added

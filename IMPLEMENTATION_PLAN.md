@@ -156,18 +156,18 @@ Acceptance: all core functions work without AI keys; tests cover limits/failures
 
 Locally verified: 50 unit tests, 246 PostgreSQL checks and 9 production-build browser tests. No AI key/model was enabled, no external prompt was sent, and no provider response was used as financial truth. Live Gemini/Groq credentials and production privacy review remain user/provider-gated.
 
-## Phase 9 - Production readiness (not approved)
+## Phase 9 - Production readiness (locally verified; hosted deployment pending)
 
 Depends on all prior approved phase gates.
 
-- [ ] Full regression, dedicated independent security review and critical issue resolution.
-- [ ] Auth/MFA/session/RLS/storage/credential/file/job/header/log/dependency hardening.
-- [ ] Accessibility, keyboard, themes, mobile/tablet/desktop and realistic-volume performance.
-- [ ] Vercel deployment, production migrations/env, safe schedules and bounded/local background strategy.
-- [ ] Privacy-preserving error monitoring, quota/outage runbooks and free-tier limitations.
-- [ ] User-controlled backup/export, encrypted offline guidance, DB/document recovery and restore drill.
-- [ ] README/deployment documentation and all four project documents accurate.
-- [ ] Verify every final acceptance criterion against evidence.
+- [x] Full local regression, security configuration review and critical issue resolution.
+- [x] Auth/MFA/session/RLS/storage/credential/file/job/header/log/dependency hardening implemented and tested locally.
+- [x] Accessibility, keyboard, themes, mobile/tablet/desktop and scrollable navigation/browser tests.
+- [ ] Vercel deployment, hosted migrations/env and real Auth/MFA/restore verification; credentials/access absent.
+- [x] Privacy-preserving redacted AI/provider usage, safe error handling and explicit free-tier/outage limitations.
+- [x] Authenticated JSON export, offline guidance, DB/document recovery runbook and guarded local restore drill.
+- [x] README/deployment documentation and mandatory project documents accurate.
+- [ ] Verify every final acceptance criterion against evidence; hosted deployment remains a user/blocker gate.
 
 Acceptance: all relevant suites/build pass; authorised Vercel deployment verified with actual auth/persistent data and optional keys absent; safe restore drill succeeds; no critical known security/arithmetic/integrity issues. Missing credentials/deployment access remain blockers.
 
@@ -203,6 +203,8 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
 | `npm run test:e2e` | 9 browser tests pass against final production build/schema: foundation, ledger/imports, integrations, mutual funds, alternatives/retirement, real estate, other-assets/analytics and AI-off fallback. |
+| `npm run security:check` | Pass: placeholder-only env, server-only key names and required security headers. |
+| `npm run db:restore-drill` | Pass: synthetic dump, dedicated local reset, RLS-RPC recreation, verification and cleanup. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.

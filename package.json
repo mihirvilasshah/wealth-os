@@ -14,6 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "security:check": "node scripts/security-check.mjs",
+    "db:restore-drill": "node scripts/restore-drill.mjs",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "setup:local-env": "node scripts/local-env.mjs",

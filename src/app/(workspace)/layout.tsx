@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes, House, Gauge, Sparkles } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes, House, Gauge, Sparkles, Download } from "lucide-react";
 import { requireAssuredUser } from "@/lib/auth";
 import { ThemeControls } from "@/components/theme-provider";
 import { signOut } from "@/app/login/actions";
@@ -27,6 +27,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         <Link href="/other-assets" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><WalletCards size={18} aria-hidden="true" />Other assets</Link>
         <Link href="/analytics" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Gauge size={18} aria-hidden="true" />Analytics</Link>
         <Link href="/ai" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Sparkles size={18} aria-hidden="true" />AI assistant</Link>
+        <Link href="/exports" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Download size={18} aria-hidden="true" />Export</Link>
         <Link href="/security" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><ShieldCheck size={18} aria-hidden="true" />Security</Link>
       </nav>
       <div className="mt-8 hidden space-y-3 rounded-xl bg-muted p-4 text-xs text-muted-foreground lg:block">

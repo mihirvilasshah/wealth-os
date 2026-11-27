@@ -173,6 +173,18 @@ test("invite, persistent records, exact totals, corrections, themes, mobile and 
   await expect(page.getByText("Incomplete coverage:", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Known net worth (partial)", exact: true })).toBeVisible();
 
+  await page.getByRole("link", { name: "Export", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Your financial data", exact: true })).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download WEALTHOS JSON export", exact: true }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream ?? []) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  const exported = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  expect(exported.portfolio.name).toBe("Verification portfolio");
+  expect(JSON.stringify(exported)).not.toContain("encryptedPayload");
+  expect(JSON.stringify(exported)).not.toContain("AI_API_KEY");
   await page.getByRole("link", { name: "Security", exact: true }).click();
   await page.getByRole("button", { name: "Set up two-factor authentication" }).click();
   await expect(page.getByAltText("WEALTHOS authenticator enrollment QR code")).toBeVisible();

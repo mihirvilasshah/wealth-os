@@ -2,9 +2,11 @@
 
 ## Current implementation
 
-Phase 1 is implemented and locally verified: Next.js workspace, invite-only Supabase authentication, optional TOTP MFA, portfolio-scoped RLS, manual INR assets/liabilities, append-only dated valuations, archival, audit events and decimal net worth/allocation.
+Phases 1-2 are implemented and locally verified: Next.js workspace, invite-only Supabase authentication, optional TOTP MFA, portfolio-scoped RLS, manual INR assets/liabilities, append-only dated valuations, archival, audit events, a transaction/FIFO/FX/returns engine, reviewed normalised spreadsheets and combined net worth/allocation.
 
-No trading ledger, return/FX engine, live integrations, document processor, property-comparable engine, advanced analytics, AI or hosted deployment exists. Future designs below are explicitly identified; their roadmap remains approval-gated.
+No live integration, broker-specific/CAS/PDF/OCR document processor, property-comparable engine, advanced analytics, AI or hosted deployment exists. Future designs below are explicitly identified; Phases 3-9 remain approval-gated.
+
+The ledger uses immutable dated events and balanced commodity postings, append-only void corrections, per-portfolio serialised validation, derived FIFO lots/disposals and explicit manual-aggregate replacement. Corporate actions specify signed unit adjustments, not inferred ratios. Historical prices/FX are sourced observations; unsupported/missing coverage withholds metrics. Imports stage reviewed, mapped decimal strings and require explicit stable IDs/duplicate decisions.
 
 ## Implemented stack and structure
 
@@ -16,6 +18,8 @@ Implemented directories:
 - `src/app`: auth and protected routes, layouts, server actions and API handlers.
 - `src/components`: shared accessible UI.
 - `src/features/portfolio`: authorised reads/mutations, Zod schemas, manual forms and allocation chart.
+- `src/features/ledger`: authorised account/instrument/event/observation services, ledger forms, explorer and historical chart.
+- `src/features/imports`: bounded normalised CSV/XLSX parsing, mapping and editable duplicate review.
 - `src/features/security`: authenticator enrollment/challenge.
 - `src/lib`: environment, Supabase clients, pure finance and shared validation.
 - `supabase/migrations`, `supabase/tests`: versioned SQL and actual database policy/constraint tests.
@@ -45,15 +49,25 @@ Implemented foundation migration:
 
 Clients cannot overwrite/delete valuations or forge recording timestamps. RPCs atomically create an opening asset/valuation and append subsequent valuations using decimal strings. Read services paginate records and valuations in stable 500-row batches. Master records can be archived/restored.
 
+Implemented portfolio-engine migrations additionally provide:
+
+- `ledger_accounts` / `instruments`: portfolio-owned accounts and canonical identifiers, original cash/quote currencies and explicit manual-record replacement.
+- `transactions` / `ledger_postings`: immutable events and balanced cash/security/control legs. Writes occur only through restricted RPCs, serialised per portfolio. Whole-history running balances reject negative cash/units and invalid dependent corrections atomically.
+- `import_jobs`: immutable reviewed drafts, one-time atomic confirmation and import counts. Stable `(account_id, external_id)` references are idempotent; conflicting contents are rejected. Financially identical rows with different IDs require an explicit keep/skip review; they are not blindly collapsed.
+- `market_prices` / `exchange_rates`: append-only sourced observations. Latest effective date, recording timestamp and descending ID break ties consistently in SQL and application reads.
+- `portfolio_snapshots`: immutable combined manual/ledger observations, decimal-string totals and missing-coverage counts; snapshots are evidence, not additional holdings.
+- `transaction_entries`, `price_entries`, `fx_entries`: security-invoker numeric-to-text read boundaries. All new user-owned tables have member/AAL-aware RLS and no direct user write grants.
+
+The replacement RPC archives a selected manual asset atomically; a database trigger prevents restoring it while linked. Current dashboard and snapshot calculations exclude replaced aggregates independently, preventing double counting.
+
 Future phases add these schema areas incrementally:
 
-- Canonical instruments, integration accounts, holdings and immutable transaction legs.
-- Lots/disposals, derived cash flows, income, prices, FX and portfolio snapshots.
+- Provider integration accounts, sync state and asset-specific statement identifiers.
 - Integrations, server-only encrypted credentials, durable jobs and redacted sync logs.
 - Properties, comparables, loans, rent and valuation history.
 - Documents, staged extractions/imports, alerts and AI usage.
 
-Composite ownership constraints prevent cross-portfolio valuation references now. Provider event IDs/import fingerprints, immutable trading ledger corrections and account-versus-consolidated projections are future Phase 2-4 work, not existing import behaviour.
+Composite ownership constraints prevent cross-portfolio account, instrument, destination, correction and valuation references. Provider-specific mapping/reconciliation remains Phase 3-4 work; current imports use a disclosed normalised template.
 
 ## Financial engine
 
@@ -61,13 +75,23 @@ Use PostgreSQL `numeric` and decimal strings across boundaries, Decimal.js inter
 
 Implemented net worth uses active dated gross assets less liabilities; property loans are entered separately. Missing valuations produce clearly labelled known subtotals and unavailable records, not zeros. Valuations older than 30 days are flagged. Show coverage count, oldest included date and UTC reporting date; never imply all records share one valuation date.
 
-Formatting uses exact decimal rounding and BigInt/Indian grouping, including values beyond JavaScript safe integer precision. Only final chart percentages become numbers. Phase 1 has no invested-capital, P&L, return, historical growth or FX calculation; the dashboard explains these unavailable metrics.
+Formatting uses exact decimal rounding and BigInt/Indian grouping, including values beyond JavaScript safe integer precision. Financial contexts use 128-digit precision; aggregate values round at the reporting boundary, not per position before summation. Only final chart coordinates/percentages become numbers.
 
-Phase 2 ledger is authoritative for movements; holdings/snapshots are projections/evidence, not new purchases. Balance transaction legs per commodity; record explicit trade/FX legs. Contributions differ from purchases, dividends and internal transfers.
+The ledger is authoritative for movements; holdings/snapshots are projections/evidence, not new purchases. Transaction legs balance per commodity; trade/FX legs are explicit. Contributions differ from purchases, dividends and internal transfers.
 
-FIFO or verified explicit lots govern disposals, fee allocation and remaining basis. Internal transfers preserve basis and are excluded from consolidated contributions; unresolved matches require reconciliation. Property loans are counted exactly once.
+FIFO governs disposals, fee allocation and remaining basis. Security transfers carry original lots, dates and historical INR basis across accounts, including different cash currencies. Declared network-fee units consume additional source lots and report their removed basis separately. No inferred pairing of unmatched provider withdrawal/deposit legs occurs. Explicit-lot/asset-specific exceptions await reliable statement support.
 
-XIRR uses actual dated external flows plus terminal valuation, actual/365 and a bounded Decimal solver with explicit invalid/no-root/multiple-root outcomes. CAGR requires valid endpoints/duration. Historical FX follows a disclosed source/business-day policy. Never manufacture past performance from present holdings. Reporting is not tax advice.
+XIRR uses dated external flows plus terminal cash/holdings, actual/365 and bounded log-rate root isolation using derivative critical points. Local discounted-magnitude residuals avoid false roots with differently scaled flows; tangent and multiple roots are distinguished. Search bounds are -99.9999% to approximately 100,000,000%, with 20,000 evaluations, 64 derivative levels and explicit invalid/no-root/multiple-root/limit results. CAGR requires positive endpoints/duration and is not reported for a period with intervening external flows.
+
+Historical FX uses the latest prior observation within seven calendar days, never a future/current substitute for historical costs. Missing prices/FX yield known subtotals and unavailable affected metrics. Historical-coverage withholding is conservative across the ledger. Account XIRR additionally needs transfer-date market values for internal boundaries; consolidated returns exclude those transfers. Cost-weighted unrealised return is not time-weighted portfolio return. Manual aggregate values do not establish portfolio investment performance.
+
+Voids restate effective history, including as-of reports before the void's recording date; they do not erase original records. Previously captured snapshots remain unchanged. Historical charts show stored observations (last 60 observed price dates per asset), not interpolated daily returns or a return index; exact values remain available as text. Reporting is not tax advice.
+
+## Spreadsheet boundary
+
+Authenticated actions accept files up to 2 MB; the framework action-body cap is 3 MB for multipart overhead. UTF-8 CSV parsing disables numeric casting. XLSX reads raw XML decimal text from the first worksheet, including shared/rich strings; formulas, custom entity/DOCTYPE declarations, encrypted files and unsafe worksheet references are rejected. ZIP limits are 100 entries / 20 MB declared uncompressed data; grids are limited to 200 rows, 50 columns and 1,024 characters per cell.
+
+Excel dates use the workbook's 1900/1904 date system and reject the fictitious 1900 leap day. Normalised monetary fields require plain decimal text; no locale/currency guessing. Raw files are memory-only and not retained. The UI maps columns, permits corrections, flags duplicates, stages normalised rows and presents a separate confirmation; staging never posts financial records. Invalid stored reviews show an explicit error and cannot be confirmed through the UI.
 
 ## Authentication and authorisation
 
@@ -77,7 +101,7 @@ RLS membership checks require AAL2 once an identity has a verified MFA factor, i
 
 Enable RLS on every user-owned table and private Storage objects. Membership checks must avoid recursive policies; security-definer functions require fixed search paths, minimal grants and protected ownership. Test unauthenticated, owner, other user and escalation paths against actual PostgreSQL.
 
-The private financial-document bucket and folder-based membership policies exist and are SQL-tested. Phase 1 has no upload/download/parser UI. Auth has service-managed rate limits; asset/valuation writes have persisted database limits. Baseline no-sniff/frame/referrer/permission/CSP headers exist; full hardening/review remains Phase 9.
+The private financial-document bucket and folder-based membership policies exist and are SQL-tested. No stored-document upload/download/PDF/OCR workflow exists; normalised spreadsheets use the memory-only boundary above. Auth has service-managed rate limits; audited financial mutations have persisted database limits. Baseline no-sniff/frame/referrer/permission/CSP headers exist; full hardening/review remains Phase 9.
 
 ## Future provider integration and synchronisation
 

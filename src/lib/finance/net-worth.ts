@@ -1,6 +1,6 @@
 import Decimal from "decimal.js";
 
-const Money = Decimal.clone({ precision: 48, rounding: Decimal.ROUND_HALF_EVEN });
+const Money = Decimal.clone({ precision: 128, rounding: Decimal.ROUND_HALF_EVEN });
 
 export type Valuation = {
   amount: string;

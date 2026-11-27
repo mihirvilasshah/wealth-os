@@ -4,7 +4,7 @@
 
 Build a private, production-ready personal wealth and investment command centre using actual stored data, deterministic decimal calculations, secure integrations and transparent provenance.
 
-The original specification is preserved in [PROMPT.md](PROMPT.md). Development is incremental; each phase requires approval before it starts. Documentation and Phase 1 are implemented and locally verified. Phases 2-9 remain unapproved and unimplemented. This is a working foundation, not a production-complete wealth platform.
+The original specification is preserved in [PROMPT.md](PROMPT.md). Development is incremental; each phase requires approval before it starts. Documentation and Phases 1-2 are implemented and locally verified. Phases 3-9 remain unapproved and unimplemented. This is a working foundation and portfolio engine, not a production-complete wealth platform.
 
 ## Operating decisions
 
@@ -48,18 +48,24 @@ Acceptance:
 - Theme/mobile/keyboard checks pass; production contains no fixture finance values.
 - All relevant tests/lint/type/build checks pass. Real DB verification cannot be replaced by mock auth.
 
-## Phase 2 - Portfolio engine (not approved)
+## Phase 2 - Portfolio engine (completed and locally verified)
 
 Depends on Phase 1.
 
-- [ ] Canonical instruments, platform accounts, immutable ledger legs, FIFO lots, disposals and reconciliation.
-- [ ] Contributions/withdrawals, SIPs, partial redemptions, dividends/interest, fees and corporate actions.
-- [ ] Decimal XIRR/CAGR/absolute/annualised/weighted and realised/unrealised reporting.
-- [ ] Historical FX, prices, snapshots and explicit historical coverage.
-- [ ] Staged CSV/XLSX mapping, corrections, duplicate review and atomic confirmed imports.
-- [ ] Explorer search/filter/sort/group, asset details, transactions and historical charts.
+Authorised by the user's continuation. Implement the ledger before integrations. Accounts explicitly replace/retire matching manual aggregates when selected; otherwise manual records remain separate. Prices/FX are dated, sourced manual observations in this phase, not fabricated live feeds. Spreadsheet imports use a documented normalised template with column mapping and mandatory review, not assumed broker-specific formats.
+
+- [x] Canonical instruments, platform accounts, immutable ledger legs, derived FIFO lots/disposals and explicit manual-aggregate reconciliation.
+- [x] Contributions/withdrawals and SIP funding/purchases, partial redemptions, dividends/interest, fees and signed corporate-action unit adjustments.
+- [x] Decimal XIRR/CAGR/absolute/annualised/cost-weighted unrealised and realised/unrealised reporting.
+- [x] Historical FX, prices, immutable snapshots and explicit historical coverage.
+- [x] Staged normalised CSV/XLSX mapping, editable preview, stable-ID/ambiguous-duplicate review and atomic confirmed imports.
+- [x] Explorer search/filter/sort/group, original-currency asset details, lots, transactions and observed-date historical charts.
 
 Acceptance: monetary fixtures agree to minor units; reference XIRR agrees within `1e-8` with scale-aware residual tests; no-root/multiple-root outcomes explicit. Repeated/overlapping imports are idempotent without collapsing legitimate identical trades. Binance/CoinDCX transfers preserve cost basis and consolidated wealth, with explicit fees/unmatched legs. Do not count cash deposits, purchases and snapshot holdings repeatedly.
+
+Verified with 25 unit tests, 96 real database checks and 3 production-build browser tests across Phases 1-2. The browser flow verifies manual replacement, exact combined totals, staging without posting, editable corrections, confirmed persistence, replay deduplication, explicitly retained distinct trades, snapshots, mobile/accessibility and blocked aggregate restoration.
+
+Boundaries: prices/FX remain sourced manual observations; imports are normalised values-only spreadsheets, not broker-specific/CAS/PDF/OCR parsers. Transfers require explicit paired source/destination data; unpaired withdrawal/deposit inference is not implemented. Lots/disposals are deterministic projections, not separately editable records. Account returns need transfer-date market values; period CAGR is withheld when external flows intervene. Charts use actual stored observations only, not a continuous performance index. Later asset-specific actions/statement formats remain in their approved phases.
 
 ## Phase 3 - API integrations (not approved)
 
@@ -175,13 +181,13 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 
 | Command | Actual result |
 | --- | --- |
-| `npm run db:reset` | Fresh foundation migration applies successfully to dedicated local stack. |
-| `npm run test` | 9 tests pass in 2 files: exact money, large values, missing/future/archived/stale data, allocation, grouping and invalid financial input. |
-| `npm run test:db` | 45 pgTAP checks pass: ownership, viewer access, unauthenticated denial, immutable history, recording timestamps, precision, cross-portfolio FKs, audit, private storage, MFA and write limits. |
+| `npm run db:reset` | All three migrations apply from scratch; reset was guarded by confirmed-empty dedicated local user/portfolio tables. |
+| `npm run test` | 25 tests pass in 5 files: foundation arithmetic/validation, FIFO/fees/income/splits/transfers, mixed-currency basis, no-lookahead FX, missing coverage, period returns, published XIRR/reference residuals, differently scaled flows, ambiguous/tangent/absent roots, solver limits and bounded CSV/XLSX parsing. |
+| `npm run test:db` | 96 pgTAP checks pass across both phases: foundation policies plus immutable balanced ledger, atomic failed batches, ownership/viewer denial, chronological cash/units, invalid backfills/voids, idempotent/conflicting references, reviewed confirmation and snapshot/reconciliation coverage. |
 | `npm run lint` | Pass, no warnings. |
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
-| `npm run test:e2e` | 2 browser tests pass against production build/final schema: invitation/password, persistence/exact totals, corrections/archive/restore, missing data, light/dark/system, 390px mobile, keyboard skip link, WCAG-tagged axe scan, MFA enrollment/re-login and disabled public signup. |
+| `npm run test:e2e` | 3 browser tests pass against final production build/schema: Phase 1 invitation/MFA/CRUD/themes/mobile/keyboard/axe/signup checks and the persistent Phase 2 ledger/import/explorer/snapshot/reconciliation flow. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.
@@ -198,7 +204,7 @@ Deployment configuration and instructions exist in [README.md](README.md) and [d
 - Document format coverage needs synthetic/sanitised fixtures; do not claim universal statement support.
 - Provider access/cost/licensing and free-tier quotas must be rechecked at their phase gates.
 - React Hook Form installation was blocked by the package security control. Native React forms plus Zod are the documented Phase 1 alternative.
-- No live integrations, transaction/return engine, FX, imports/OCR, comparable valuation, AI or production recovery workflow is implemented yet.
+- No live integrations, broker-specific/CAS/PDF/OCR parsing, comparable valuation, AI or production recovery workflow is implemented yet.
 - MFA lost-device recovery currently requires independently verified project administration; no self-service removal/recovery is available.
 
 ## Credit management

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput } from "lucide-react";
 import { requireAssuredUser } from "@/lib/auth";
 import { ThemeControls } from "@/components/theme-provider";
 import { signOut } from "@/app/login/actions";
@@ -17,12 +17,15 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
       <nav aria-label="Main navigation" className="mt-6 flex flex-wrap gap-2 lg:mt-12 lg:flex-col lg:gap-3">
         <Link href="/" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><LayoutDashboard size={18} aria-hidden="true" />Overview</Link>
         <Link href="/assets" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><WalletCards size={18} aria-hidden="true" />Assets &amp; liabilities</Link>
+        <Link href="/portfolio" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><ChartNoAxesCombined size={18} aria-hidden="true" />Portfolio</Link>
+        <Link href="/ledger" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><BookOpen size={18} aria-hidden="true" />Ledger</Link>
+        <Link href="/imports" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><FileInput size={18} aria-hidden="true" />Imports</Link>
         <Link href="/security" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><ShieldCheck size={18} aria-hidden="true" />Security</Link>
       </nav>
       <div className="mt-8 hidden space-y-3 rounded-xl bg-muted p-4 text-xs text-muted-foreground lg:block">
         <p className="font-semibold text-foreground">Private by design</p>
         <p>Manual, dated valuations. No broker connection or live market feed is active.</p>
-        <p>Phase 1 / Foundation</p>
+        <p>Phase 2 / Portfolio engine</p>
       </div>
     </aside>
     <div className="min-w-0">

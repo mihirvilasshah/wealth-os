@@ -1,8 +1,8 @@
 # WEALTHOS
 
-A private personal wealth workspace. **Phase 1 foundation** implements invite-only authentication, optional authenticator MFA, manual INR assets/liabilities, dated valuation corrections, archival and exact recorded net worth.
+A private personal wealth workspace. **Phases 1-2** implement invite-only authentication, optional authenticator MFA, manual INR assets/liabilities, an immutable transaction/FIFO/returns/FX engine, reviewed normalised spreadsheet imports and combined recorded net worth.
 
-This is not yet the complete investment platform. Transactions, XIRR/CAGR, FX, imports/OCR, live integrations, property comparables, advanced analytics and optional AI belong to later approval-gated phases. No sample holdings or live market data are substituted.
+This is not yet the complete investment platform. Live integrations, broker-specific/CAS/PDF/OCR extraction, property comparables, advanced analytics and optional AI belong to later approval-gated phases. No sample holdings or live market data are substituted.
 
 ## Project context
 
@@ -29,6 +29,8 @@ npm run dev
 ```
 
 `db:reset` destroys data **only in this repository's dedicated local Supabase stack**. Never use reset/test commands against a production project. Generated `.env.local` contains local public configuration only, is ignored by Git and is created without overwriting an existing file.
+
+For an existing local portfolio, do **not** reset to upgrade: back up first and apply pending migrations with `npx supabase migration up --local`.
 
 Open `http://127.0.0.1:3000`. Supabase Studio is normally `http://127.0.0.1:54323`; local test mail is `http://127.0.0.1:54324`. Keep local development ports private and stop the stack when unused:
 
@@ -73,9 +75,32 @@ No self-service MFA removal/recovery is implemented yet. Lost authenticators req
 - Archive excludes a record from current totals but preserves its history.
 - Values older than 30 days are flagged. Values from different dates are not represented as a synchronised live valuation.
 - Enter gross property value and its outstanding loan separately. Do not add a combined statement balance alongside its underlying assets.
-- Phase 1 stores aggregate manual balances, not trading quantities/cost lots. Future ledger migration must reconcile these opening records rather than count both.
+- Manual records are aggregate balances, not trading quantities/cost lots. When replacing one with ledger history, select it explicitly during account creation; it is archived and cannot be restored while linked.
 
-Net worth uses Decimal.js and PostgreSQL `numeric`: assets minus liabilities. Financial amounts are read using generated text columns, never JSON floating-point amounts. Missing values are excluded only from clearly labelled known subtotals. P&L, invested capital, returns and historical growth are intentionally unavailable.
+Net worth uses Decimal.js and PostgreSQL `numeric`: non-overlapping manual assets plus ledger holdings/cash minus liabilities. Financial amounts are read using text views, never JSON floating-point amounts. Missing values are excluded only from clearly labelled known subtotals.
+
+## Using the portfolio engine
+
+1. In **Ledger**, create accounts with their actual cash currencies and canonical instruments with quote currencies/asset classes. Reuse an instrument across accounts.
+2. Record complete dated history: external deposit, purchase, sale, dividend/interest, fee and withdrawal events. A purchase is not another contribution. For SIPs/reinvestment, record the corresponding cash and purchase events separately.
+3. Use explicit source/destination transfers for internal cash/securities. Security transfers preserve original FIFO lots/currencies/INR basis. Network-fee units are additional source units consumed. FX requires actual destination receipt; no transfer is executed by this app.
+4. Enter sourced dated prices and historical FX (INR per one foreign unit). Current quotes do not replace historical cost FX; only prior rates within seven calendar days are eligible.
+5. In **Portfolio**, inspect holdings, original costs, remaining FIFO basis, income, realised/unrealised P&L, account/asset/portfolio XIRR and dated periods. Period CAGR requires no intervening external funding/withdrawals. Account returns need transfer-date market values.
+6. Capture immutable net-worth snapshots and inspect their coverage. Historical charts require actual stored observations; they do not fabricate daily prices or represent a return index.
+
+Correct a transaction by voiding it and adding its replacement with a new reference. Voids restate effective history, including earlier as-of reports, but preserve original events and previously captured snapshots. Invalid dependent corrections/backdated funding are rejected atomically.
+
+Values/metrics with missing prices or FX are unavailable or explicitly partial. Manual aggregate balances do not establish investment returns. Cost-weighted unrealised return is not a time-weighted portfolio return. Reporting is not a tax calculation.
+
+### Reviewed CSV/XLSX imports
+
+- Create accounts/instruments first, then download the empty header template from **Imports**.
+- This phase accepts normalised UTF-8 CSV or values-only XLSX, not native broker/CAS/PDF/OCR statements. Maximum: 2 MB, 200 data rows, 50 columns, 1,024 characters/cell. XLSX uses its first worksheet; formulas/encrypted files are rejected.
+- Provide stable external references, ISO dates (or Excel serial dates), account names/IDs and canonical instrument identifiers/IDs. Monetary strings must have no grouping separators, currency symbols or scientific notation.
+- Keep funding/purchases in chronological order, including correct same-day row order. Map headers, correct source cells and inspect every row.
+- Matching account/reference IDs are skipped safely; changed contents under the same ID are conflicts. Same-valued events with different IDs require an explicit distinct-event/skip decision. Never change a real reference just to bypass conflict detection.
+- Store the review, inspect the normalised saved rows and separately check the confirmation box. Staging does not change financial balances; confirmation posts the whole batch atomically.
+- Raw files are processed in memory and not retained. Normalised reviewed rows/import history remain stored. Incorrect drafts should remain unconfirmed; stage a corrected review instead.
 
 ## Validation
 
@@ -90,7 +115,7 @@ npm run test:e2e
 
 Start local Supabase first. Browser tests use the **production build**, start/stop their own Next.js server, create synthetic identities through the local Auth admin API and clean up only those exact identities. They are hard-guarded to `127.0.0.1:54321` and `supabase_db_WealthOS`; never repoint these tests at hosted data. Traces/screenshots are disabled because tests exercise invitation/password/MFA secrets.
 
-SQL tests run in a rolled-back transaction. They cover ownership, viewer access, immutable valuations, audit, composite foreign keys, storage folders, MFA assurance and persistent mutation limits. Unit tests cover exact arithmetic, coverage/staleness, formatting and financial validation.
+SQL tests run in rolled-back transactions. Current verification: 25 unit tests, 96 real PostgreSQL checks and 3 production-build browser tests, plus clean lint/type/build. Coverage includes reference/edge-case XIRR, FIFO/transfers/FX, parser bounds, RLS, balanced/immutable postings, atomic imports, chronological balances, reconciliation and actual UI persistence/review/duplicates.
 
 Regenerate database types after schema changes using `npm run db:types`. The generated numeric `amount` type is not an invitation to read money as a JavaScript number: read `amount_text` and use string-valued RPC inputs.
 

@@ -1,4 +1,4 @@
-# Deployment and operations - Phase 1
+# Deployment and operations - Phases 1-2
 
 The application has a production build target for Vercel, but no hosted deployment is implied. Check [current status](../IMPLEMENTATION_PLAN.md) for actual verification/deployment evidence. Full production acceptance, independent security review and recovery drills are Phase 9.
 
@@ -6,7 +6,7 @@ The application has a production build target for Vercel, but no hosted deployme
 
 1. Create a dedicated project; review current Free quotas/inactivity pauses.
 2. Apply committed migrations to the intended project using a reviewed migration process. Back up existing data first. Never run local reset/test teardown against hosted data.
-3. Verify RLS is enabled on all public user-owned tables, the current-valuation view is security-invoker, and the financial document bucket is private.
+3. Verify RLS is enabled on all public user-owned tables, valuation/transaction/price/FX views are security-invoker, and the financial document bucket is private. Apply both portfolio-engine and reconciliation-guard migrations after the foundation.
 4. Disable public signup and anonymous auth. Set minimum password length to 12, confirmation enabled, refresh-token rotation enabled, and secure password change enabled.
 5. Enable TOTP enrollment/verification. Set appropriate Auth rate limits and trusted SMTP settings within the budget; default email delivery has limits and is not guaranteed production mail service.
 6. Configure exact Site URL, redirect allowlist and invitation/reset token-hash templates from the [README](../README.md).
@@ -24,23 +24,24 @@ RLS ownership/membership and AAL2 requirements are enforced by the migration. Ho
    - `NEXT_PUBLIC_SITE_URL`: exact deployed HTTPS origin.
 4. Keep preview environments separate from production data. Do not share production Auth cookies or redirect allowlists with arbitrary preview domains.
 5. Deploy, then update Supabase's exact Site URL/redirect settings if needed and redeploy after public environment changes.
-6. Verify real invitation/sign-in/sign-out/MFA, own-record CRUD/reload, unauthorised isolation, theme/mobile behaviour and absence of secrets from browser assets.
+6. Verify real invitation/sign-in/sign-out/MFA, own-record CRUD/reload, reviewed import/confirmation, exact ledger/snapshot totals, unauthorised isolation, theme/mobile behaviour and absence of secrets from browser assets.
 
 No optional provider or AI key is required. Missing/invalid core configuration routes to an explicit setup screen; it does not display demonstration data.
 
 ## Jobs and optional services
 
-Phase 1 has no sync, scheduler, extraction worker or AI request path. There is intentionally no dummy cron configuration or falsely connected adapter. Add bounded jobs only in their approved phases.
+Phases 1-2 have no sync, scheduler, OCR worker or AI request path. There is intentionally no dummy cron configuration or falsely connected adapter. Prices/FX are sourced manual observations; snapshots are explicit on-demand captures. Add bounded jobs only in their approved phases.
 
 Vercel Hobby cron supports daily intervals, not guaranteed 5-15 minute unattended refresh. On-demand refresh and local/on-demand document processing are approved fallbacks. Never start fire-and-forget serverless jobs or evade quotas with duplicated schedules.
 
 ## Security and operations
 
 - Deploy only with HTTPS. Confirm secure session handling and headers in the target environment.
-- API errors exposed to the UI are safe generic messages; server logs record operation/error codes rather than financial payloads or credentials.
+- API errors exposed to the UI are generic or controlled validation messages; server logs record operation/error codes rather than financial payloads or credentials.
 - Avoid logging invitation/reset query strings in any additional monitoring or proxies.
 - Database financial mutations are rate-limited per identity using an atomic private counter; Auth has its own server-side limits.
-- No broker keys or documents are collected by the Phase 1 UI. Do not add them through unreviewed fields/scripts.
+- No broker keys are collected. Reviewed normalised CSV/XLSX files are processed in memory (2 MB upload, 200 rows); raw files are not retained, while normalised drafts/history persist in the database. Next.js action bodies are capped at 3 MB for multipart overhead.
+- XLSX parsing has bounded archive expansion and rejects formulas/entities/unsafe references. This is not universal statement extraction or a production malware-scanning service.
 - Private storage policies are a baseline; parser scanning, retention and signed-download workflows arrive with document processing.
 - Back up database and storage separately through a trusted administrative process. Free hosting does not imply paid automated backups. Encrypt exports and never commit them.
 - Before updating a deployed schema, test migrations and restores in a separate environment. A full export/restore runbook and demonstrated restore remain pending Phase 9.

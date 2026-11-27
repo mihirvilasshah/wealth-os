@@ -233,6 +233,340 @@ export type Database = {
                     }
                 ];
             };
+            "exchange_rates": {
+                Row: {
+                    "created_at": string;
+                    "currency": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "rate": number;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "currency": string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "portfolio_id": string;
+                    "rate": number;
+                    "source": string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "currency"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "portfolio_id"?: string;
+                    "rate"?: number;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "exchange_rates_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "import_jobs": {
+                Row: {
+                    "created_at": string;
+                    "draft": NonNullable<Json>;
+                    "id": string;
+                    "imported_count": number;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "draft": NonNullable<Json>;
+                    "id"?: string;
+                    "imported_count"?: number;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "draft"?: NonNullable<Json>;
+                    "id"?: string;
+                    "imported_count"?: number;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "import_jobs_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "instruments": {
+                Row: {
+                    "category_id": string;
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "identifier": string;
+                    "name": string;
+                    "portfolio_id": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "category_id": string;
+                    "created_at"?: string;
+                    "currency": string;
+                    "id"?: string;
+                    "identifier": string;
+                    "name": string;
+                    "portfolio_id": string;
+                };
+                Update: {
+                    "category_id"?: string;
+                    "created_at"?: string;
+                    "currency"?: string;
+                    "id"?: string;
+                    "identifier"?: string;
+                    "name"?: string;
+                    "portfolio_id"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "instruments_category_id_fkey";
+                        columns: [
+                            "category_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "asset_categories";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "instruments_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "ledger_accounts": {
+                Row: {
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "name": string;
+                    "platform": string;
+                    "portfolio_id": string;
+                    "replaces_asset_id": string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "currency": string;
+                    "id"?: string;
+                    "name": string;
+                    "platform": string;
+                    "portfolio_id": string;
+                    "replaces_asset_id"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "currency"?: string;
+                    "id"?: string;
+                    "name"?: string;
+                    "platform"?: string;
+                    "portfolio_id"?: string;
+                    "replaces_asset_id"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "ledger_accounts_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "ledger_accounts_replaces_asset_id_portfolio_id_fkey";
+                        columns: [
+                            "replaces_asset_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "assets";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "ledger_postings": {
+                Row: {
+                    "account_id": string | null;
+                    "bucket": string;
+                    "commodity": string;
+                    "id": number;
+                    "portfolio_id": string;
+                    "transaction_id": string;
+                    "units": number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id"?: string | null;
+                    "bucket": string;
+                    "commodity": string;
+                    "id"?: never;
+                    "portfolio_id": string;
+                    "transaction_id": string;
+                    "units": number;
+                };
+                Update: {
+                    "account_id"?: string | null;
+                    "bucket"?: string;
+                    "commodity"?: string;
+                    "id"?: never;
+                    "portfolio_id"?: string;
+                    "transaction_id"?: string;
+                    "units"?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "ledger_postings_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "ledger_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "ledger_postings_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "ledger_postings_transaction_id_portfolio_id_fkey";
+                        columns: [
+                            "transaction_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transaction_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "ledger_postings_transaction_id_portfolio_id_fkey";
+                        columns: [
+                            "transaction_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transactions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "market_prices": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "instrument_id": string;
+                    "portfolio_id": string;
+                    "price": number;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "instrument_id": string;
+                    "portfolio_id": string;
+                    "price": number;
+                    "source": string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "instrument_id"?: string;
+                    "portfolio_id"?: string;
+                    "price"?: number;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "market_prices_instrument_id_portfolio_id_fkey";
+                        columns: [
+                            "instrument_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "instruments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "market_prices_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
             "portfolio_members": {
                 Row: {
                     "created_at": string;
@@ -272,6 +606,43 @@ export type Database = {
                         ];
                         isOneToOne: false;
                         referencedRelation: "profiles";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "portfolio_snapshots": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "portfolio_snapshots_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
                         referencedColumns: [
                             "id"
                         ];
@@ -332,6 +703,172 @@ export type Database = {
                 Relationships: [
                 ];
             };
+            "transactions": {
+                Row: {
+                    "account_id": string;
+                    "actor_id": string;
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "fee_quantity": number;
+                    "id": string;
+                    "import_job_id": string;
+                    "instrument_id": string | null;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "quantity": number;
+                    "receive_amount": number;
+                    "reverses_id": string | null;
+                    "seq": number;
+                    "source": string;
+                    "to_account_id": string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id": string;
+                    "actor_id"?: string;
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "fee_quantity"?: number;
+                    "id"?: string;
+                    "import_job_id": string;
+                    "instrument_id"?: string | null;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "quantity"?: number;
+                    "receive_amount"?: number;
+                    "reverses_id"?: string | null;
+                    "seq"?: never;
+                    "source": string;
+                    "to_account_id"?: string | null;
+                };
+                Update: {
+                    "account_id"?: string;
+                    "actor_id"?: string;
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "fee_quantity"?: number;
+                    "id"?: string;
+                    "import_job_id"?: string;
+                    "instrument_id"?: string | null;
+                    "kind"?: string;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "quantity"?: number;
+                    "receive_amount"?: number;
+                    "reverses_id"?: string | null;
+                    "seq"?: never;
+                    "source"?: string;
+                    "to_account_id"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "transactions_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "ledger_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_actor_id_fkey";
+                        columns: [
+                            "actor_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_import_job_id_fkey";
+                        columns: [
+                            "import_job_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "import_jobs";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_instrument_id_portfolio_id_fkey";
+                        columns: [
+                            "instrument_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "instruments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_reverses_id_portfolio_id_fkey";
+                        columns: [
+                            "reverses_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transaction_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_reverses_id_portfolio_id_fkey";
+                        columns: [
+                            "reverses_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transactions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_to_account_id_portfolio_id_fkey";
+                        columns: [
+                            "to_account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "ledger_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
         };
         Views: {
             "current_asset_valuations": {
@@ -360,6 +897,243 @@ export type Database = {
                     }
                 ];
             };
+            "fx_entries": {
+                Row: {
+                    "created_at": string;
+                    "currency": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "rate": string | null;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "rate"?: never;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "rate"?: never;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "exchange_rates_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "price_entries": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "instrument_id": string;
+                    "portfolio_id": string;
+                    "price": string | null;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "instrument_id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "price"?: never;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "instrument_id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "price"?: never;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "market_prices_instrument_id_portfolio_id_fkey";
+                        columns: [
+                            "instrument_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "instruments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "market_prices_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "transaction_entries": {
+                Row: {
+                    "account_id": string;
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "fee_quantity": string | null;
+                    "id": string;
+                    "instrument_id": string | null;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "quantity": string | null;
+                    "receive_amount": string | null;
+                    "reverses_id": string | null;
+                    "seq": number;
+                    "source": string;
+                    "to_account_id": string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "fee_quantity"?: never;
+                    "id"?: string | null;
+                    "instrument_id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "quantity"?: never;
+                    "receive_amount"?: never;
+                    "reverses_id"?: string | null;
+                    "seq"?: number | null;
+                    "source"?: string | null;
+                    "to_account_id"?: string | null;
+                };
+                Update: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "fee_quantity"?: never;
+                    "id"?: string | null;
+                    "instrument_id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "quantity"?: never;
+                    "receive_amount"?: never;
+                    "reverses_id"?: string | null;
+                    "seq"?: number | null;
+                    "source"?: string | null;
+                    "to_account_id"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "transactions_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "ledger_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_instrument_id_portfolio_id_fkey";
+                        columns: [
+                            "instrument_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "instruments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_reverses_id_portfolio_id_fkey";
+                        columns: [
+                            "reverses_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transaction_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_reverses_id_portfolio_id_fkey";
+                        columns: [
+                            "reverses_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "transactions";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "transactions_to_account_id_portfolio_id_fkey";
+                        columns: [
+                            "to_account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "ledger_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
         };
         Functions: {
             "add_manual_valuation": {
@@ -371,6 +1145,21 @@ export type Database = {
                     "valuation_source": string;
                 };
                 Returns: undefined;
+            };
+            "capture_portfolio_snapshot": {
+                Args: {
+                    "snapshot_date": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "create_ledger_entity": {
+                Args: {
+                    "data": Json;
+                    "entity_kind": string;
+                    "target": string;
+                };
+                Returns: string;
             };
             "create_manual_asset": {
                 Args: {
@@ -388,6 +1177,30 @@ export type Database = {
             "create_portfolio": {
                 Args: {
                     "portfolio_name": string;
+                };
+                Returns: string;
+            };
+            "post_ledger_events": {
+                Args: {
+                    "review_job"?: string;
+                    "rows": Json;
+                    "target": string;
+                };
+                Returns: number;
+            };
+            "save_observation": {
+                Args: {
+                    "data": Json;
+                    "observation_kind": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "stage_ledger_import": {
+                Args: {
+                    "rows": Json;
+                    "source_name": string;
+                    "target": string;
                 };
                 Returns: string;
             };

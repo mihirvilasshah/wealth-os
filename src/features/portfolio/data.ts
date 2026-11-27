@@ -2,7 +2,7 @@ import "server-only";
 import { requireAssuredUser } from "@/lib/auth";
 import type { ManualRecord } from "@/lib/finance/net-worth";
 
-async function allRows<T>(read: (from: number, to: number) => PromiseLike<{
+export async function allRows<T>(read: (from: number, to: number) => PromiseLike<{
   data: T[] | null; error: { code: string } | null;
 }>) {
   const rows: T[] = [];

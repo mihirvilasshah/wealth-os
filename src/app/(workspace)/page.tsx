@@ -5,11 +5,27 @@ import { PortfolioForm } from "@/features/portfolio/forms";
 import { AllocationChart } from "@/features/portfolio/allocation-chart";
 import { formatINR, summarizeNetWorth } from "@/lib/finance/net-worth";
 import { Button } from "@/components/ui/button";
+import { loadLedger } from "@/features/ledger/data";
+import { projectLedger } from "@/lib/finance/ledger";
+import type { ManualRecord } from "@/lib/finance/net-worth";
 
 export default async function OverviewPage() {
   const { portfolio, records, categories } = await loadPortfolio();
   const asOf = new Date().toISOString().slice(0, 10);
-  const summary = summarizeNetWorth(records, asOf);
+  const ledgerData = portfolio ? (await loadLedger(portfolio.id)).data : null;
+  const ledger = ledgerData ? projectLedger(ledgerData, asOf) : null;
+  const replacements = new Set(ledgerData?.accounts.map((a) => a.replacesAssetId) ?? []);
+  const derived: ManualRecord[] = [
+    ...(ledger?.positions.map((p) => ({
+      id: p.key, name: p.name, kind: "asset" as const, categoryId: p.categoryId, sourceLabel: p.source ?? "Ledger",
+      archivedAt: null, valuation: p.currentINR === null ? null : { amount: p.currentINR, effectiveOn: p.priceDate!, source: p.source!, recordedAt: "" }
+    })) ?? []),
+    ...(ledger?.cash.filter((c) => c.amount !== "0").map((c) => ({
+      id: c.accountId, name: c.account, kind: "asset" as const, categoryId: "cash", sourceLabel: "Ledger cash",
+      archivedAt: null, valuation: c.valueINR === null ? null : { amount: c.valueINR, effectiveOn: asOf, source: "Stored cash and eligible FX", recordedAt: "" }
+    })) ?? [])
+  ];
+  const summary = summarizeNetWorth([...records.filter((r) => !replacements.has(r.id)), ...derived], asOf);
   const categoryNames = new Map(categories.map((category) => [category.id, category.label]));
   const allocation = summary.allocation.map((item) => ({ ...item, name: categoryNames.get(item.categoryId) ?? "Unclassified" }));
   return <>
@@ -28,7 +44,7 @@ export default async function OverviewPage() {
         ].map((metric) => <article key={metric.title} className={`panel min-w-0 ${metric.featured ? "border-primary/40 bg-primary/5" : ""}`}>
           <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-medium text-muted-foreground">{metric.title}</h2><metric.icon size={20} className="shrink-0 text-primary" aria-hidden="true" /></div>
           <p className="mt-5 break-words text-2xl font-semibold tracking-tight xl:text-3xl">{formatINR(metric.value)}</p>
-          <p className="mt-3 text-xs text-muted-foreground">{summary.total ? "Stored manual valuations" : "No active records yet"}</p>
+          <p className="mt-3 text-xs text-muted-foreground">{summary.total ? "Manual values + non-overlapping ledger holdings/cash" : "No active records yet"}</p>
         </article>)}
       </section>
       <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
@@ -47,7 +63,7 @@ export default async function OverviewPage() {
             <div className="flex justify-between gap-4 border-b pb-3"><dt>Source</dt><dd>Manual / user-verified</dd></div>
           </dl>
           <p className="text-sm text-muted-foreground">Values use each record&apos;s latest dated valuation, which may differ across records. Recheck older estimates before making decisions.</p>
-          <div className="rounded-xl bg-muted p-4 text-sm"><strong>Performance is not yet available.</strong><p className="mt-2 text-muted-foreground">Invested capital, P&amp;L, XIRR, daily/monthly/YTD returns and growth history require the transaction and historical-price engine in Phase 2.</p></div>
+          <div className="rounded-xl bg-muted p-4 text-sm"><strong>Returns cover the transaction ledger, not manual aggregate records.</strong><p className="mt-2 text-muted-foreground">Explore costed holdings, FIFO realised/unrealised P&amp;L, income, XIRR and dated performance where historical prices/FX exist. Manual balances alone do not establish invested capital or past returns.</p><Link className="mt-3 inline-block font-medium text-primary underline" href="/portfolio">Open portfolio explorer</Link></div>
         </section>
       </div>
     </>}

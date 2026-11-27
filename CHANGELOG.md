@@ -2,6 +2,36 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 2 portfolio engine
+
+### Added
+- Portfolio accounts, canonical instruments, immutable dated transactions and balanced commodity postings through restricted, portfolio-serialised RPCs.
+- Decimal FIFO lots/disposals, fees, income, external funding/withdrawals, explicit paired internal security/cash transfers, actual FX receipts and signed split adjustments.
+- Historical sourced prices/FX, original-currency costs, INR valuations, realised/unrealised returns, account/asset/portfolio XIRR, period XIRR and flow-free CAGR.
+- Normalised CSV/XLSX upload, column mapping, editable preview, stable-ID conflict/replay handling, explicit ambiguous-duplicate decisions, stored review and separate atomic confirmation.
+- Ledger and searchable/filterable/sortable/grouped explorer pages, lot/transaction details, observed-date charts and immutable combined net-worth snapshots.
+- Combined manual/ledger overview with explicit replacement archival and restoration guard to prevent double counting.
+
+### Database and integrity
+- Added portfolio-engine and reconciliation-guard migrations; all new user-owned tables have RLS, read-only client grants and composite ownership constraints.
+- Whole-history cash/unit validation rejects invalid backfills, oversells, unfunded purchases and dependent voids atomically.
+- Read views expose numeric text; financial contexts use 128-digit Decimal precision, and current totals do not round individual positions before aggregation.
+- Bounded XIRR isolation detects tangent/multiple/absent roots and work limits; locally scaled discounted residuals handle differently sized flows.
+- Spreadsheet parsing rejects formulas, unsafe references, entity declarations and oversized/over-expanded inputs. Raw uploads are not persisted; logs use error codes, not document/financial contents.
+
+### Verification
+- 25 unit tests in 5 files, 96 actual PostgreSQL pgTAP checks and 3 production-build Edge browser tests pass.
+- Fresh migration reset succeeds after confirming the dedicated local database has no user records.
+- Lint (no warnings), TypeScript and production build pass; runtime dependency audit reports 0 vulnerabilities.
+- Browser verification covers reviewed-but-unposted staging, editable correction, confirmation/reload, stable-ID replay, explicit retention of distinct same-valued trades, reconciliation, exact snapshots and mobile/accessibility.
+- Fixed a browser-test navigation/reload race; it was not a financial persistence failure.
+
+### Remaining limitations
+- Prices and FX are manual sourced observations, not live integrations. Imports are normalised spreadsheets, not broker-specific/CAS/PDF/OCR extraction.
+- Transfers require explicit paired legs; unsupported or unmatched provider histories require manual reconciliation. Corporate actions currently support signed unit adjustments, not every asset-specific event.
+- Corrections restate effective history; immutable snapshots retain previously captured observations. Missing history suppresses affected metrics; charts are not return indices.
+- Phases 3-9, hosted deployment and production recovery verification remain pending approval. Actual billing-credit consumption remains unknown.
+
 ## 2026-11-27 - Phase 1 foundation
 
 ### Added

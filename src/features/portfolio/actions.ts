@@ -7,7 +7,8 @@ import { assetSchema, valuationSchema, type FormState } from "./validation";
 
 function failure(error: { code?: string; message: string }, operation: string): FormState {
   console.error("Portfolio mutation failed", { operation, code: error.code ?? "UNKNOWN" });
-  return { error: error.code === "P0001" && error.message === "Write limit reached. Try again next minute."
+  return { error: error.code === "P0001" && ["Write limit reached. Try again next minute.",
+    "This manual aggregate was replaced by a ledger account and cannot be restored"].includes(error.message)
     ? error.message : "The change could not be saved. Check your access and inputs, then try again." };
 }
 

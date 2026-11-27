@@ -32,6 +32,8 @@ These files are shared context for every coding agent/model, including GitHub Co
 - Preserve ledger and valuation history. Prevent double counting across snapshots, statements, transfers, accounts, cash and property loans.
 - Binance/CoinDCX internal transfers preserve basis and are not consolidated purchases/sales/contributions.
 - Missing prices/FX/history must be visible as incomplete data or unavailable metrics, never silently zero or assumed returns.
+- Read ledger money through `transaction_entries`, `price_entries` and `fx_entries` text views; write through the existing restricted RPCs. Preserve whole-history cash/unit validation and stable account/external-ID idempotence.
+- Keep price/FX tie-breaking consistent: effective date, recording timestamp, then descending ID. Void corrections restate effective history; captured snapshots remain immutable.
 - Never silently replace a manually verified valuation.
 - Extraction/imports require staging, manual review/correction and explicit confirmation before financial writes.
 - Document-only decryption passwords may be processed transiently and never stored/logged. Never collect financial-account passwords, OTPs or PINs.

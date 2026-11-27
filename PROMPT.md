@@ -1,1805 +1,1323 @@
-# WEALTHOS
-# Personal Wealth & Investment Command Centre
-## Complete Product, Architecture, Development and Deployment Specification
+# WEALTHOS — Personal Wealth & Investment Command Centre
 
----
+## 1. Project Objective
 
-# 1. ROLE AND OBJECTIVE
+Build a production-ready, secure, modern, responsive personal wealth and investment management web application named **WEALTHOS**.
 
-Act as a senior software architect, fintech engineer, full-stack developer, financial data engineer, UI/UX designer, security engineer and DevOps engineer.
+The application should consolidate all my investments, assets, liabilities and financial information from multiple platforms into one unified dashboard.
 
-Your task is to research, design, develop, test and deploy a complete personal wealth management application called **WealthOS**.
+It should provide a comprehensive view of my financial position, portfolio performance, asset allocation, returns, investment history, property valuations, passive income and overall net worth.
 
-Do not build just a dashboard mockup.
+Think of it as a combination of a personal wealth management platform, investment analytics dashboard and financial intelligence assistant.
 
-Build a genuinely functional, secure, responsive and scalable application that consolidates my entire financial portfolio across multiple investment platforms and asset classes.
+This is not just a UI prototype. Build a functional application with a real database, authentication, financial calculations, data imports, integrations, historical tracking, security and deployment support.
 
-The application must become my single source of truth for:
+Initially, this is a single-user application, but its architecture must support multiple family members and separate portfolios in the future.
 
-- Total net worth.
-- Investments across multiple platforms.
-- Portfolio performance.
-- Asset allocation.
-- Realised and unrealised profits.
-- Investment income.
-- Real estate valuation.
-- Outstanding liabilities.
-- Retirement investments.
-- Historical wealth creation.
-- Financial independence tracking.
+## 2. Core Requirements
 
-The application should automate data collection wherever possible using official APIs and authorised integrations.
+- Single-user experience initially, with future multi-user/family portfolio support.
+- Consolidated and platform-wise portfolio views.
+- Hybrid data collection: APIs, document imports and manual entry.
+- Configurable data refresh schedules.
+- Prefer free services and APIs. Target a ₹0 monthly operating budget wherever practical.
+- INR as the primary reporting currency, with original currencies preserved.
+- Support all major asset classes.
+- Advanced real estate valuation using comparable properties.
+- Optional AI-powered financial assistant.
+- Automated document extraction with manual review and correction.
+- Modern premium fintech UI.
+- Light mode, dark mode and system theme.
+- Advanced security and privacy.
+- Vercel deployment.
+- Incremental, phase-wise development.
 
-Where direct APIs are unavailable, provide frictionless alternatives through statement imports, automated document extraction, CSV/Excel uploads and manual entry.
+Do not make paid APIs, premium subscriptions or external AI services mandatory for core functionality.
 
-**Core objective: Maximum automation, accurate financial calculations, minimum manual effort and zero unnecessary recurring costs.**
+## 3. Technology Stack
 
----
+Use the following stack unless a compelling technical limitation requires a documented alternative.
 
-# 2. USER PROFILE AND REQUIREMENTS
+### Frontend
+- Next.js with App Router
+- React
+- TypeScript with strict mode
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- Recharts for charts and visualisations
+- React Hook Form
+- Zod validation
 
-Initial application configuration:
+### Backend and Database
+- Next.js server-side API routes / server actions where appropriate
+- Supabase PostgreSQL
+- Supabase Authentication
+- Supabase Storage
+- Supabase Row Level Security (RLS)
 
-- Application users: Single individual.
-- Future expansion: Family portfolios and multiple users.
-- Portfolio organisation: Consolidated portfolio with platform-wise breakdown.
-- Automation: Hybrid – APIs wherever possible, automated imports and manual fallback.
-- Refresh frequency: Configurable separately for each asset class.
-- Monthly budget: ₹0 preferred.
-- Reporting currency: INR.
-- Secondary currencies: USD and other international currencies.
-- Dashboard analytics: All major financial and investment metrics.
-- Real estate valuation: Advanced comparable-property-based valuation.
-- Other assets: Support all major investment and physical asset categories.
-- AI: Optional conversational financial assistant.
-- AI preference: Free models and free tiers wherever available.
-- Document processing: Automated extraction with manual review and confirmation.
-- Design: Modern premium fintech.
-- Themes: Light and dark.
-- Security: Advanced security.
-- Hosting: Vercel.
-- Database: Supabase.
-- Source control: GitHub.
-- Development: Incremental phases with a working application at every phase.
+### Financial calculations
+- Decimal.js or an equivalent decimal arithmetic library
+- Dedicated XIRR and CAGR calculation engine
+- Historical exchange-rate support
+- Reusable financial calculation services
 
-Build the database with multi-user support from day one, even though initially only one individual will use the application.
+### Infrastructure
+- GitHub for source control
+- Vercel for hosting and deployment
+- Supabase for database and authentication
+- Scheduled jobs / Vercel Cron where appropriate
 
----
+Keep the architecture modular and provider-independent so integrations can be replaced without rewriting the application.
 
-# 3. TECHNOLOGY STACK
+## 4. Investment Platforms and Data Sources
 
-Use the latest stable, mutually compatible versions.
+Create an Integration Centre to manage all supported platforms.
 
-## Frontend
+### A. Indian Stocks
 
-- Next.js.
-- React.
-- TypeScript with strict mode.
-- Tailwind CSS.
-- shadcn/ui.
-- Lucide icons.
-- Recharts.
-- React Hook Form.
-- Zod.
-
-## Backend
-
-- Next.js server-side API routes.
-- Supabase PostgreSQL.
-- Supabase Authentication.
-- Supabase Storage.
-- Supabase Row Level Security.
-- Server-side integration services.
-- Managed background jobs.
-
-## Financial calculation libraries
-
-- Decimal.js or equivalent.
-- date-fns.
-- Dedicated XIRR calculation engine.
-- Financial calculation services with automated tests.
-
-Never use ordinary JavaScript floating-point arithmetic for monetary calculations.
-
-## Deployment
-
-- Vercel.
-- GitHub.
-- Supabase.
-- Vercel Cron or equivalent managed scheduling.
-- Cloud-based persistent storage.
-
-## Architectural principles
-
-- Modular monolithic architecture.
-- Provider-independent integration layer.
-- Separation of frontend, business logic and data access.
-- Reusable components.
-- Strict TypeScript.
-- Centralised error handling.
-- Idempotent background jobs.
-- Audit logging.
-- Automated testing.
-
-Avoid unnecessary microservices.
-
----
-
-# 4. COMPLETE INVESTMENT PLATFORM ECOSYSTEM
-
-Implement the following platforms and asset categories.
-
-## A. INDIAN STOCKS
-
-Platforms:
-
-1. Zerodha.
-2. Groww.
-
-### Zerodha
-
-Investigate and implement the official Kite Connect API.
-
-Support:
-
-- Holdings.
-- Positions.
-- Quantities.
-- Average purchase price.
-- Investment value.
-- Available instrument information.
-- Market prices.
-- Historical price data where permitted.
-- Transaction information where supported.
-- WebSocket updates where subscription permits.
-
-Important pricing consideration:
-
-Zerodha Personal API supports portfolio-related access without paid live/historical market data features. Its paid Connect plan provides additional market-data functionality.
-
-Because the preferred budget is ₹0, initially use the free Personal API where available and an authorised alternative market-data source.
-
-Never automatically activate a paid subscription.
-
-### Groww
-
-Investigate the official Groww Trading API.
-
-Support:
-
-- Holdings.
-- Positions.
-- Market quotes.
-- Available transaction information.
-- Portfolio calculations.
-
-Implement only officially supported functionality.
-
-Clearly display any subscription or API access requirements.
-
-Do not claim an integration works until actual credentials have been tested.
-
----
-
-## B. US STOCKS
-
-Platforms:
-
-3. Vested.
-4. INDmoney.
-
-### Vested
-
-Investigate official portfolio API availability.
-
-If a public or authorised API is unavailable, implement:
-
-- Statement import.
-- CSV import.
-- Excel import.
-- Manual holdings.
-- Transaction extraction.
-- Dividend tracking.
-- Corporate-action tracking.
-- Automated market-price updates.
-
-Support USD and INR valuations.
-
-### INDmoney
-
-Investigate:
-
-- Official API access.
-- Read-only integration.
-- Authorised partnerships.
-- Official MCP functionality.
-- Investor-consented data retrieval.
-
-Do not assume an MCP connection is a general-purpose REST API.
-
-Do not scrape authenticated pages or reverse-engineer private APIs.
-
-Provide statement-import fallbacks.
-
-### US equity requirements
+Initial platforms:
+- Zerodha
+- Groww
 
 Track:
+- Holdings
+- Quantity
+- Average purchase price
+- Invested amount
+- Current market value
+- Realised and unrealised profit/loss
+- Dividends
+- Transaction history
+- Sector and market-cap allocation
 
-- Stock symbol.
-- Quantity.
-- Purchase price.
-- Average acquisition cost.
-- Current market price.
-- USD market value.
-- INR equivalent.
-- Dividends.
-- Realised P&L.
-- Unrealised P&L.
-- Transaction history.
+Research official API access, permissions, costs and limitations before implementation.
 
-Use historical exchange rates for historical performance calculations.
+### B. US Stocks
 
----
+Initial platforms:
+- Vested
+- INDmoney
 
-## C. MUTUAL FUNDS – MF CENTRAL FIRST
+Track:
+- US stock holdings
+- Quantity
+- Average purchase price
+- Invested amount
+- Current market value
+- Realised and unrealised returns
+- USD/INR conversion
+- Historical FX rates
+- Dividends and corporate actions where available
 
-Platforms:
+Do not assume these platforms provide unrestricted public APIs. Use supported integrations, exports or manual imports when required.
 
-5. Groww Mutual Funds.
-6. FundzBazar.
+### C. Mutual Funds
 
-Primary integration target:
+Initial sources/platforms:
+- Groww Mutual Funds
+- FundzBazar
+- MF Central
+- CAMS
+- KFintech
 
-**MF Central – jointly operated by CAMS and KFintech.**
+Use MF Central as the primary consolidation strategy where supported.
 
-MF Central should be the primary mutual fund consolidation strategy.
+Research official MF Central API availability, partner access, consent requirements, fees and technical documentation.
 
-### API research
+Do not assume a public API exists.
 
-Before implementation, investigate:
+Alternative data collection:
+- Consolidated Account Statements (CAS)
+- CAMS statements
+- KFintech statements
+- CSV/XLSX imports
+- Manual entry
 
-- Official MF Central API documentation.
-- Information-only APIs.
-- CAS retrieval APIs.
-- Non-financial APIs.
-- Financial transaction APIs.
-- Investor consent.
-- OTP authorisation.
-- API onboarding.
-- Eligibility.
-- Commercial pricing.
-- Partner requirements.
-- Regulatory restrictions.
-- Data storage and usage permissions.
+Use AMFI NAV data for daily mutual fund NAV updates where permitted.
 
-Do not assume APIs available to registered distributors, RIAs or commercial partners are available to independent personal applications.
+Track:
+- Scheme and folio details
+- Units
+- Average cost
+- Invested value
+- Current NAV
+- Current value
+- Absolute returns
+- XIRR
+- SIP history
+- Dividends and redemptions
+- Asset category and fund house
 
-### Preferred integration
+Prevent duplicate holdings when the same folio or scheme appears in multiple statements.
 
-Implement official read-only portfolio integration if access is granted.
+### D. Cryptocurrency
 
-Retrieve where supported:
+Initial platforms:
+- Binance — direct account integration
+- CoinDCX
 
-- Investor portfolio information.
-- Folio numbers.
-- AMC names.
-- Scheme names.
-- Scheme identifiers.
-- Units.
-- Purchase cost.
-- Current NAV.
-- Current market value.
-- Transaction history.
-- Dividend/IDCW information.
-- Capital gains information.
+**Important: My cryptocurrency investments are held directly on Binance and CoinDCX. I do not have investments on WazirX.**
 
-### Fallback integration
+Explicitly exclude WazirX from:
+- Supported integrations
+- Platform lists
+- Database seed data
+- Sample portfolio data
+- Dashboard UI
+- Calculations
+- Import workflows
+- Documentation
 
-Implement:
+Never introduce WazirX as a portfolio source.
 
-1. MF Central CAS PDF.
-2. CAMS CAS PDF.
-3. KFintech CAS PDF.
-4. CSV imports.
-5. Excel imports.
-6. Manual entry.
+Use official Binance and CoinDCX APIs where available.
 
-Support encrypted CAS statements.
+Use read-only API permissions only.
 
-Allow the user to enter the PDF password for local/server-side extraction without persisting the statement password.
+Track:
+- Coin/token
+- Exchange
+- Quantity
+- Average acquisition cost
+- Invested value
+- Current market value
+- Realised and unrealised P&L
+- Trading fees
+- Deposits and withdrawals
+- Transaction history
+- INR and USD valuation
+- Wallet balances where supported
 
-### Mutual fund calculations
+Important transfer handling:
+If crypto is transferred between Binance and CoinDCX, treat it as an internal wallet movement rather than a new investment or sale.
 
-Calculate:
+Prevent double counting of holdings and transaction values.
 
-- Total invested amount.
-- Current value.
-- Units held.
-- Absolute returns.
-- Return percentage.
-- XIRR.
-- Scheme-wise returns.
-- AMC-wise allocation.
-- Equity/debt/hybrid allocation.
-- Direct vs regular plans.
-- Dividend/IDCW receipts.
-- Transaction history.
+Do not enable trading, withdrawals or transfers.
 
-Use AMFI NAV data as the preferred free daily valuation source.
+### E. AIF and Alternative Investments
 
-Maintain historical NAV data where available.
-
-### Duplicate detection
-
-A mutual fund folio may appear through multiple distributors.
-
-Identify duplicates using folio, scheme identifiers and transaction identifiers.
-
-Never double-count the same underlying investment.
-
-Treat Groww and FundzBazar as secondary sources rather than mandatory separate connections when MF Central already provides the relevant holdings.
-
----
-
-## D. CRYPTOCURRENCY
-
-My cryptocurrency platforms are:
-
-7. CoinDCX.
-8. Binance – DIRECT ACCOUNT.
-
-**Important: I do not have any investments in WazirX. Do not implement WazirX as an active platform. Do not include WazirX in the database seed data, dashboard, integration management screen or portfolio calculations.**
-
-### CoinDCX
-
-Use the official API.
+Initial platforms:
+- Groww AIF
+- Precize (Leadoff)
+- Amplio (Tyke)
+- Grip Invest
 
 Support:
+- Alternative Investment Funds
+- Private equity
+- Venture debt
+- Asset-backed investments
+- Unlisted investments
+- Other alternative investment products
 
-- Wallet balances.
-- Token quantities.
-- Current market prices.
-- Average acquisition cost where available.
-- Transaction history.
-- Deposits.
-- Withdrawals.
-- Trading fees.
-- Realised P&L.
-- Unrealised P&L.
-- INR valuation.
+Track:
+- Investment amount
+- Investment date
+- Current reported value
+- Maturity date
+- Interest/distributions
+- Realised returns
+- Unrealised returns
+- Lock-in period
+- Product details
+- Documents and statements
 
-### Binance – Direct Integration
+Research official or authorised API availability. If unavailable, provide statement imports and manual tracking.
 
-Integrate directly with my Binance account using the official Binance API.
-
-Support:
-
-- Spot wallet balances.
-- Token quantities.
-- Account balances.
-- Trade history.
-- Deposits.
-- Withdrawals.
-- Trading fees.
-- Current market prices.
-- Historical market data where available.
-- Average acquisition cost.
-- Realised P&L.
-- Unrealised P&L.
-- USD valuation.
-- INR equivalent.
-
-Use official endpoints and current API documentation.
-
-Implement only the account access and data scopes needed for portfolio tracking.
-
-### Crypto portfolio analytics
-
-Display:
-
-- Total crypto investment.
-- Current crypto portfolio value.
-- Total P&L.
-- Token-wise allocation.
-- Exchange-wise allocation.
-- Quantity.
-- Average purchase price.
-- Current price.
-- Realised and unrealised returns.
-- USD and INR values.
-
-### Crypto transfer handling
-
-Assets transferred between Binance and CoinDCX must not be counted twice.
-
-Record internal transfers as movements between wallets.
-
-Do not treat internal transfers as new investments, new profits or portfolio withdrawals.
-
-### Security
-
-- Read-only API permissions.
-- No trading permissions.
-- No withdrawal permissions.
-- No API credential exposure.
-- Secure credential storage.
-- API revocation support.
-
----
-
-## E. AIF AND ALTERNATIVE INVESTMENTS
-
-Platforms:
-
-9. Groww AIF.
-10. Precize (Leadoff).
-11. Amplio (Tyke).
-12. Grip Invest.
-
-Investigate official APIs and authorised integrations.
-
-Where unavailable, provide a common alternative investment tracking engine.
-
-Capture:
-
-- Platform.
-- Investment/deal name.
-- Category.
-- Investment date.
-- Initial capital.
-- Additional contributions.
-- Expected maturity.
-- Expected return.
-- Current estimated valuation.
-- Actual distributions.
-- Interest/coupon payments.
-- Realised gains.
-- Unrealised gains.
-- Supporting documents.
+### F. Retirement Investments
 
 Support:
+- EPF
+- NPS
+- PPF
 
-- Startup investments.
-- Private equity.
-- Venture debt.
-- AIF.
-- Secured debt.
-- Asset-backed investments.
-- Unlisted equity.
-- Other private investments.
+Use official or authorised data sources where available.
 
-Clearly distinguish projected returns from actual realised income.
+Otherwise support statement uploads and manual updates.
 
-Allow manual valuations and historical valuation records.
+Never scrape account logins or bypass security controls.
 
----
+Track contributions, balances, employer contributions where available, interest and historical valuations.
 
-## F. RETIREMENT INVESTMENTS
+## 5. Integration Centre
 
-Platforms:
+Create a dedicated Integration Centre.
 
-13. EPF.
-14. NPS.
-15. PPF.
-
-### EPF
-
-- Passbook PDF import.
-- Employee contributions.
-- Employer contributions.
-- Pension contributions.
-- Interest credits.
-- Current balance.
-- Manual updates.
-
-### NPS
-
-- CRA statement import.
-- Tier I.
-- Tier II.
-- Scheme allocation.
-- Contributions.
-- NAV.
-- Current value.
-- Historical performance.
-
-Investigate authorised partner APIs.
-
-### PPF
-
-- Account opening date.
-- Annual contributions.
-- Annual interest.
-- Financial-year-wise records.
-- Current balance.
-- Maturity date.
-- Manual updates.
-
-Never automate unofficial login scraping.
-
-Never collect account passwords or OTPs.
-
----
-
-# 5. INTEGRATION MANAGEMENT CENTRE
-
-Create a dedicated Integrations page.
-
-Display platforms grouped by asset class.
-
-For every platform show:
-
-- Name.
-- Logo.
-- Connection status.
-- Integration type.
-- API availability.
-- API cost.
-- Permissions.
-- Last successful sync.
-- Last attempted sync.
-- Next scheduled sync.
-- Number of holdings.
-- Error messages.
-
-Integration types:
-
-- Official API.
-- Authorised partner API.
-- Statement import.
-- CSV/Excel.
-- Manual.
+For every integration display:
+- Platform name
+- Connection status
+- Integration type (API / import / manual)
+- Available permissions
+- API cost, if known
+- Last successful sync
+- Last attempted sync
+- Holdings imported
+- Errors and warnings
+- Data freshness
 
 Actions:
+- Connect
+- Disconnect
+- Revoke credentials
+- Sync now
+- Upload statement
+- Reconcile holdings
+- View sync history
 
-- Connect.
-- Disconnect.
-- Revoke access.
-- Sync now.
-- Upload statement.
-- View sync history.
-- Reconcile holdings.
-- Configure refresh interval.
+Never display an integration as connected unless authentication and an actual data retrieval have succeeded.
 
-Never display an integration as successfully connected without an actual successful authenticated data retrieval.
+Clearly distinguish live API data, delayed market data, imported data and manually entered data.
 
-Clearly label demo data.
+## 6. Main Dashboard
 
-Do not invent endpoints or simulate successful connections.
+Build a comprehensive financial overview.
 
----
+### Key metrics
 
-# 6. MAIN WEALTH DASHBOARD
+- Total net worth
+- Total assets
+- Total liabilities
+- Total invested amount
+- Current portfolio value
+- Overall profit/loss
+- Absolute returns
+- XIRR
+- Daily gain/loss
+- Monthly gain/loss
+- Year-to-date returns
+- Passive income
+- Property equity
+- Cash and liquid assets
+- Asset allocation
 
-Build a premium consolidated financial dashboard.
+### Charts and visualisations
 
-## Financial summary
+- Net worth history
+- Portfolio growth
+- Asset allocation
+- Platform-wise allocation
+- Geography-wise allocation
+- Currency allocation
+- Sector allocation
+- Market-cap allocation
+- Monthly contributions
+- Income and dividends
+- Realised vs unrealised P&L
+- Investment performance comparison
 
-Display:
+### Filters
 
-1. Total Net Worth.
-2. Total Assets.
-3. Total Liabilities.
-4. Total Invested Amount.
-5. Current Portfolio Value.
-6. Total Profit/Loss.
-7. Overall Return Percentage.
-8. Today's Gain/Loss.
-9. Passive Income.
-10. Real Estate Equity.
+- All assets
+- Indian stocks
+- US stocks
+- Mutual funds
+- Cryptocurrency
+- AIF and alternatives
+- Retirement investments
+- Real estate
+- Other assets
+- Platform
+- Currency
+- Date range
 
-Formula:
+All dashboard values must be calculated from actual stored data. Do not use hardcoded financial values.
 
-Net Worth = Total Assets - Total Liabilities.
+## 7. Consolidated Portfolio Explorer
 
-Use INR as the default reporting currency.
-
-Show USD and original currency values for foreign investments.
-
-Display the last portfolio sync time separately from the latest market-data timestamp.
-
-## Dashboard charts
-
-Implement:
-
-- Historical net worth.
-- Portfolio growth.
-- Asset allocation.
-- Platform allocation.
-- India vs international exposure.
-- INR vs foreign currency exposure.
-- Sector allocation.
-- Market capitalisation allocation.
-- Invested vs current value.
-- Monthly contributions.
-- Passive income.
-- Realised vs unrealised P&L.
-
-## Filters
-
-- All investments.
-- Indian stocks.
-- US stocks.
-- Mutual funds.
-- Crypto.
-- AIF and bonds.
-- Retirement.
-- Real estate.
-- Other assets.
-
-Time periods:
-
-- 1M.
-- 3M.
-- 6M.
-- 1Y.
-- 3Y.
-- 5Y.
-- All time.
-
----
-
-# 7. CONSOLIDATED PORTFOLIO EXPLORER
-
-Provide both:
-
-1. Consolidated portfolio.
-2. Platform-wise portfolio.
+Build a unified portfolio explorer with consolidated and platform-specific views.
 
 Display:
+- Asset name
+- Asset class
+- Platform
+- Quantity
+- Average cost
+- Invested amount
+- Current price / NAV
+- Current value
+- Profit/loss
+- Return percentage
+- Original currency
+- INR equivalent
+- Last updated timestamp
 
-- Asset name.
-- Category.
-- Platform.
-- Quantity.
-- Average purchase price.
-- Invested amount.
-- Current price.
-- Current value.
-- Absolute P&L.
-- Return percentage.
-- Currency.
-- Last updated.
+Include:
+- Search
+- Sorting
+- Filtering
+- Grouping
+- Asset details
+- Transaction history
+- Historical performance charts
 
-Support:
+## 8. Financial Calculation Engine
 
-- Search.
-- Sorting.
-- Filtering.
-- Grouping.
-- Custom columns.
-- Export.
-- Asset details.
-
-Clicking an asset should display:
-
-- Transaction history.
-- Price chart.
-- Investment history.
-- Current valuation.
-- Performance.
-- Income.
-- Supporting documents.
-
----
-
-# 8. FINANCIAL CALCULATION ENGINE
-
-Implement all core financial calculations independently of AI.
-
-### Absolute return
-
-Current Value - Invested Cost.
-
-### Net worth
-
-Total Assets - Total Liabilities.
-
-### Property equity
-
-Property Market Value - Outstanding Property Loan.
-
-### XIRR
-
-Use actual dated cash flows.
-
-Handle:
-
-- Multiple investments.
-- Additional contributions.
-- Partial withdrawals.
-- Dividends.
-- Interest.
-- Redemptions.
-- Maturity payments.
-
-### Other calculations
-
-- CAGR.
-- Total return.
-- Realised gains.
-- Unrealised gains.
-- Dividend yield.
-- Rental yield.
-- Savings rate.
-- Portfolio concentration.
-- Currency exposure.
-- Asset allocation.
-- Benchmark comparisons.
-
-Avoid double-counting income and returns.
-
-Use historical exchange rates for historical INR performance calculations.
-
-Maintain transaction-level history.
-
----
-
-# 9. REAL ESTATE – ADVANCED VALUATION ENGINE
-
-Support multiple properties.
-
-Categories:
-
-- Apartments.
-- Independent houses.
-- Villas.
-- Plots.
-- Commercial property.
-- Land.
-- Other property types.
-
-### Property details
-
-Capture:
-
-- Property name.
-- Builder.
-- Project.
-- City.
-- Locality.
-- Property type.
-- BHK.
-- Carpet area.
-- Built-up area.
-- Super built-up area.
-- Floor.
-- Total floors.
-- Parking.
-- Furnishing.
-- Property age.
-- Purchase date.
-- Purchase price.
-- Registration charges.
-- Stamp duty.
-- Interior costs.
-- Renovation costs.
-- Outstanding home loan.
-- Rental income.
-
-Allow property images and supporting document uploads.
-
-### Valuation data sources
-
-Investigate:
-
-- 99acres.
-- Magicbricks.
-- Housing.com.
-- NoBroker.
-- Government guidance values.
-- Publicly available registration transaction information.
-
-Do not assume public APIs exist.
-
-Use authorised APIs, permitted search results, user-provided listing URLs or manually entered comparable properties.
-
-Never bypass login restrictions, anti-bot controls or website terms.
-
-### Valuation algorithm
-
-1. Identify the property project and locality.
-2. Find comparable properties.
-3. Filter by configuration.
-4. Compare area.
-5. Calculate price per square foot.
-6. Adjust for floor.
-7. Adjust for property age and condition.
-8. Adjust for furnishing, amenities and parking.
-9. Calculate conservative value.
-10. Calculate median value.
-11. Calculate optimistic value.
-12. Display sources and dates.
-13. Save historical valuation snapshots.
-
-### AI use
-
-AI is optional.
-
-It may help with:
-- Extracting listing details.
-- Understanding property descriptions.
-- Matching potential comparable projects.
-- Summarising locality trends.
-- Explaining differences in valuation.
-
-Use deterministic calculations for actual property valuations.
-
-Never allow AI to invent property prices.
-
-### Manual overrides
-
-Always allow:
-
-- Manual valuation.
-- Broker valuation.
-- Registered transaction valuation.
-- User-estimated valuation.
-- Automated estimated valuation.
-
-Maintain previous value, new value, date, source and reason.
-
-Never silently overwrite manual valuations.
-
-### Property analytics
-
-- Acquisition cost.
-- Current market value.
-- Appreciation.
-- Appreciation percentage.
-- Annualised appreciation.
-- Outstanding loan.
-- Property equity.
-- Rental yield.
-- Net rental income.
-- Price per square foot.
-
-Clearly distinguish listing prices, guidance values and actual transaction prices.
-
----
-
-# 10. OTHER ASSET CATEGORIES
+Implement a dedicated and thoroughly tested financial calculation engine.
 
 Support:
+- XIRR
+- CAGR
+- Absolute returns
+- Annualised returns
+- Weighted portfolio returns
+- Realised P&L
+- Unrealised P&L
+- Dividends and interest
+- Partial redemptions
+- SIP contributions
+- Deposits and withdrawals
+- Transaction fees
+- Historical FX conversion
+- Portfolio-level performance
+- Asset-level performance
 
-- Gold.
-- Silver.
-- Sovereign Gold Bonds.
-- Fixed deposits.
-- Recurring deposits.
-- Cash.
-- Bank balances.
-- Government securities.
-- Treasury bills.
-- Corporate bonds.
-- Insurance with investment value.
-- Business ownership.
-- Private equity.
-- Art.
-- Collectibles.
-- Vehicles.
-- Physical assets.
-- Custom investment categories.
+Important rules:
+- Use decimal arithmetic for financial calculations.
+- Never use JavaScript floating-point arithmetic directly for money calculations.
+- Correctly handle negative and positive cash flows.
+- Handle partial sales and redemptions.
+- Prevent double counting.
+- Maintain historical transaction records.
+- Separate realised and unrealised gains.
+- Preserve original currency values.
+- Use historical exchange rates for historical performance wherever available.
 
-Capture:
+AI must never be responsible for calculating portfolio returns or financial totals. These must be deterministic calculations.
 
-- Asset name.
-- Category.
-- Purchase date.
-- Purchase cost.
-- Quantity.
-- Current valuation.
-- Valuation source.
-- Income.
-- Maturity.
-- Supporting documents.
+## 9. Real Estate Management and Valuation
 
-Automatically fetch market prices where reliable and authorised.
+Build an advanced real estate portfolio management module.
 
-Otherwise, allow manual valuations.
+Support:
+- Residential apartments
+- Independent houses
+- Villas
+- Commercial properties
+- Land and plots
+- Other real estate investments
 
----
+Property details:
+- Property name
+- Project / society
+- City
+- Locality
+- Address
+- Property type
+- Built-up area
+- Carpet area
+- Floor
+- Property age
+- Purchase date
+- Purchase price
+- Registration charges
+- Stamp duty
+- Interior and renovation costs
+- Outstanding home loan
+- Monthly EMI
+- Rental income
+- Maintenance costs
+- Current estimated value
 
-# 11. DOCUMENT MANAGEMENT AND AUTOMATED IMPORTS
+### Advanced property valuation
 
-Build a central document inbox.
+Use comparable property analysis.
+
+Potential sources:
+- 99acres
+- Magicbricks
+- Housing.com
+- NoBroker
+- Government guidance values
+- Publicly available registration data
+
+Research whether official APIs, authorised feeds or permitted data access are available.
+
+Do not violate website terms, bypass authentication or implement unauthorised scraping.
+
+For comparable properties, consider:
+- Locality
+- Project and society
+- Property type
+- Area
+- Price per square foot
+- Floor
+- Property age
+- Amenities
+- Construction quality
+- Nearby infrastructure
+- Recent transaction information
+
+Generate:
+- Conservative valuation
+- Median estimated valuation
+- Optimistic valuation
+- Price per square foot
+- Comparable property list
+- Valuation confidence
+- Source and retrieval date
+- Valuation history
+
+Allow valuation inputs from:
+- Automated sources
+- Manual user entry
+- Broker estimates
+- Actual transactions
+- User overrides
+
+Never silently overwrite manually verified property valuations.
+
+AI can optionally help extract property details, match comparable listings and summarise market information. Final calculations must remain deterministic and transparent.
+
+## 10. Additional Asset Classes
+
+Support all relevant asset types.
+
+### Precious metals
+- Physical gold
+- Digital gold
+- Silver
+- Sovereign Gold Bonds
+
+### Fixed income
+- Fixed deposits
+- Recurring deposits
+- Government securities
+- Treasury bills
+- Corporate bonds
+
+### Cash and banking
+- Bank accounts
+- Cash balances
+- Savings accounts
+- Liquid funds
+
+### Other assets
+- Insurance investment value
+- Business ownership
+- Art
+- Collectibles
+- Vehicles
+- Custom assets
+
+Allow users to create custom asset categories and manually update valuations.
+
+Clearly distinguish investment assets from depreciating personal-use assets.
+
+## 11. Document Processing Centre
+
+Build a central document upload and processing module.
 
 Supported formats:
+- PDF
+- CSV
+- XLSX
+- JPG
+- PNG
 
-- PDF.
-- CSV.
-- XLSX.
-- JPG.
-- PNG.
+Support documents such as:
+- Mutual fund CAS
+- Broker statements
+- Crypto transaction statements
+- EPF statements
+- NPS statements
+- PPF statements
+- AIF statements
+- Bond statements
+- Other investment records
 
-Support:
-
-- CAS.
-- Broker statements.
-- Crypto statements.
-- EPF.
-- NPS.
-- PPF.
-- AIF.
-- Bonds.
-- Other financial statements.
-
-### Document processing workflow
+### Processing workflow
 
 1. Upload document.
 2. Identify document type.
-3. Identify platform.
-4. Extract data.
-5. Normalise data.
-6. Detect duplicates.
-7. Compare with existing holdings.
-8. Display extracted data for review.
+3. Extract text and tables.
+4. Use OCR for scanned documents.
+5. Identify account, platform and asset details.
+6. Normalise the extracted data.
+7. Detect duplicate records.
+8. Preview extracted information.
 9. Allow manual corrections.
-10. Request user confirmation.
-11. Save transactions.
-12. Recalculate portfolio.
+10. Ask for user confirmation.
+11. Save verified information.
+12. Record the import history.
 
-Use traditional PDF parsing and OCR first.
+Use conventional parsing and OCR first. Use AI only when it materially improves extraction.
 
-Use AI only when conventional extraction is insufficient.
+Never allow unverified AI-extracted data to silently modify the financial database.
 
-AI must never directly insert unverified financial data into the database.
+For password-protected CAS files, ask the user to enter the password securely for processing. Do not persist the password.
 
-Store original documents securely.
+## 12. Market Data and Currency Management
 
-Maintain import history.
+Use reliable and cost-effective sources.
 
-Allow corrections without silently deleting historical records.
+Potential providers:
+- AMFI
+- Official broker APIs
+- Binance market data
+- CoinGecko
+- Alpha Vantage free tier
+- Other legitimate free market-data providers
 
----
+Implement a provider abstraction layer.
 
-# 12. MARKET DATA AND CURRENCY CONVERSION
+Display:
+- Data source
+- Last updated timestamp
+- Live / delayed / manually updated status
+- API quota and rate-limit status
 
-Investigate free and authorised data sources:
+Configurable refresh frequency:
 
-- AMFI NAV.
-- Official broker feeds.
-- CoinGecko.
-- Binance public market data.
-- Alpha Vantage free tier.
-- Other permitted providers.
-
-Build a provider-independent market-data service.
-
-### Refresh intervals
-
-Make intervals configurable.
-
-Suggested defaults:
-
-| Asset class | Frequency |
+| Asset class | Suggested refresh |
 |---|---|
-| Indian stocks | Market hours, subject to API limits |
-| US stocks | US market hours, subject to API limits |
-| Cryptocurrency | Every 5–15 minutes where permitted |
-| Mutual funds | Daily after NAV publication |
-| AIF | Manual/statement update |
+| Indian stocks | During market hours, subject to API permissions |
+| US stocks | Market hours, subject to API permissions |
+| Crypto | Every 5–15 minutes where permitted |
+| Mutual funds | Daily NAV |
+| AIF | Manual / periodic |
 | Bonds | Daily or periodic |
-| EPF/NPS/PPF | Statement/manual |
-| Real estate | Monthly/on demand |
-| Currency | Daily or more frequently if supported |
-
-Respect free API quotas.
-
-Never present delayed prices as real-time prices.
-
-### Currency
+| EPF / NPS / PPF | Statement-based / manual |
+| Real estate | Monthly or on demand |
 
 Support:
+- INR
+- USD
+- EUR
+- Additional currencies through a configurable currency system
 
-- INR.
-- USD.
-- EUR.
-- Other currencies.
+Preserve the original currency and use historical FX rates for accurate performance calculations.
 
-Store historical exchange rates.
+Never claim real-time data when the source is delayed or periodically refreshed.
 
-Display original and INR-converted values.
+## 13. Optional AI Financial Assistant
 
----
+Build an optional AI-powered financial assistant.
 
-# 13. OPTIONAL AI FINANCIAL ASSISTANT
+It must be possible to disable AI completely without affecting the core application.
 
-Implement an optional conversational AI assistant.
+Preferred providers:
+- Google Gemini
+- Groq
 
-The core application must work without AI.
+Use configurable environment variables:
 
-### Primary provider
+`GEMINI_API_KEY`
+`GEMINI_MODEL`
+`GROQ_API_KEY`
+`GROQ_MODEL`
 
-Google Gemini.
+The model identifiers must be configurable and verified against current provider availability. Do not assume a model is available or free without checking.
 
-Model configuration:
+Requirements:
+- Gemini as primary provider.
+- Groq as optional secondary provider.
+- Configurable fallback.
+- Provider enable/disable controls.
+- Token and usage limits.
+- Rate limiting.
+- Cost tracking.
+- No paid fallback without explicit consent.
+- Support ₹0 operating budget.
+- Application must work when all AI keys are absent.
 
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.8-flash
-
-### Secondary provider
-
-Groq.
-
-Model configuration:
-
-GROQ_API_KEY=
-GROQ_MODEL=openai/gpt-oss-120b
-
-These are configurable model identifiers, not guaranteed availability or free-tier entitlements. Verify model availability and quotas before use.
-
-### AI architecture
-
-- Gemini primary.
-- Groq secondary.
-- Configurable provider selection.
-- Provider fallback.
-- Rate-limit handling.
-- Usage tracking.
-- Token tracking.
-- Monthly budget control.
-- Disable AI option.
-- No automatic paid fallback.
-
-Default budget:
-
-AI_MONTHLY_BUDGET_INR=0
-
-AI_ALLOW_PAID_FALLBACK=false
-
-Use only available free quota by default.
-
-Never automatically purchase or enable a paid AI plan.
-
-### AI assistant capabilities
+### Assistant capabilities
 
 Allow questions such as:
-
 - What is my total net worth?
-- How much have I invested in Indian stocks?
-- What are my best-performing investments?
-- How much crypto do I own?
-- What is my exposure to US markets?
-- Compare my portfolio with Nifty 50.
-- What is my total property equity?
-- How much passive income did I generate?
-- Which bonds are maturing soon?
-- How has my net worth changed over five years?
+- Which platform has the highest investment value?
+- How much am I invested in cryptocurrency?
+- What is my portfolio XIRR?
+- Which assets contributed most to my returns?
+- How has my net worth changed over the last year?
+- What percentage of my portfolio is in US stocks?
+- How much passive income did I receive?
+- What is my property equity?
+- What is my current asset allocation?
 
-Use structured application tools to retrieve portfolio data.
+Use structured application tools and authorised data-access functions.
 
-Do not provide unrestricted SQL access to LLMs.
+Do not expose unrestricted SQL access to the AI.
 
-### AI safety
+The AI must:
+- Use actual portfolio data.
+- Identify the data timestamp.
+- Explain assumptions.
+- Distinguish facts from estimates.
+- Never fabricate holdings or returns.
+- Never execute trades.
+- Never initiate withdrawals or transfers.
+- Never provide guaranteed return predictions.
 
-- Never invent holdings.
-- Never invent valuations.
-- Never invent returns.
-- Distinguish estimates from verified information.
-- Show source and timestamp.
-- Do not execute trades.
-- Do not transfer money.
-- Do not expose API keys.
-- Do not send unnecessary personal financial documents to AI providers.
+AI-based insights are informational, not financial advice.
 
-AI-generated insights must be informational and not presented as regulated personalised investment advice.
+## 14. Analytics and Financial Planning
 
----
+Provide:
+- Asset allocation analysis
+- Portfolio performance analysis
+- Platform concentration analysis
+- Sector concentration analysis
+- Currency exposure
+- Risk and diversification indicators
+- Passive income analysis
+- Net worth projections
+- Financial independence projections
+- Retirement projections
+- Investment contribution scenarios
 
-# 14. ANALYTICS AND FINANCIAL INDEPENDENCE
+Clearly label projections and their assumptions.
 
-Build a comprehensive analytics module.
+Do not present hypothetical projections as guaranteed outcomes.
 
-### Portfolio allocation
+## 15. Alerts and Notifications
 
-- Asset classes.
-- Platforms.
-- Sectors.
-- Countries.
-- Currencies.
-- Investment themes.
+Support configurable alerts for:
+- Portfolio value changes
+- Asset allocation thresholds
+- Significant price movements
+- Investment maturity dates
+- Upcoming bond/FD maturity
+- Property valuation changes
+- API connection failures
+- Failed synchronisations
+- Missing or stale data
 
-### Performance
+Allow users to configure alert thresholds and notification preferences.
 
-- 1M.
-- 3M.
-- 6M.
-- 1Y.
-- 3Y.
-- 5Y.
-- Since inception.
+## 16. UI / UX Design
 
-Include XIRR, CAGR and benchmark comparisons.
+Create a premium fintech experience inspired by modern wealth management applications.
 
-### Risk analysis
+Design principles:
+- Clean and modern interface.
+- Professional typography.
+- Clear financial hierarchy.
+- Intuitive navigation.
+- Attractive charts and visualisations.
+- Responsive layouts.
+- Minimal unnecessary clutter.
+- Consistent spacing and components.
 
-- Concentration.
-- Sector exposure.
-- Single-stock exposure.
-- Crypto exposure.
-- Currency exposure.
-- Liquidity classification.
-- Asset-class imbalance.
+Support:
+- Light theme
+- Dark theme
+- System theme
 
-### Income
+Use appropriate colours for positive and negative financial values without relying on colour alone.
 
-- Dividends.
-- Interest.
-- Coupons.
-- Rental income.
-- Distributions.
-- Passive income trends.
+Use Indian number formatting:
+- ₹1,00,000
+- ₹1,00,00,000
 
-### Financial independence
+Support INR, USD and other currencies with appropriate formatting.
 
-- Savings rate.
-- Monthly expenses (optional).
-- Retirement corpus.
-- Passive income.
-- Inflation-adjusted projections.
-- Projected financial independence date.
+Make the application accessible, keyboard-friendly and responsive across desktop, tablet and mobile.
 
-Clearly label future projections as assumptions, not guarantees.
+## 17. Database Architecture
 
----
-
-# 15. ALERTS AND NOTIFICATIONS
-
-Implement configurable alerts for:
-
-- Significant portfolio movements.
-- Stock price movements.
-- Crypto price movements.
-- Asset allocation deviations.
-- Integration failures.
-- Missing statements.
-- Bond maturity.
-- AIF maturity.
-- Property valuation reminders.
-- Dividend receipts.
-- Coupon payments.
-- Concentration thresholds.
-
-Start with in-app notifications.
-
-Use free email notification services if available.
-
-Do not introduce paid notification services without approval.
-
----
-
-# 16. DESIGN AND USER EXPERIENCE
-
-Design a premium modern fintech application.
-
-Design direction:
-
-**Modern Fintech Hybrid.**
-
-The application must have:
-
-- Light theme.
-- Dark theme.
-- System theme.
-- Responsive desktop layout.
-- Responsive tablet layout.
-- Responsive mobile layout.
-
-### Visual design
-
-- Modern dashboard cards.
-- Interactive charts.
-- Clean typography.
-- Subtle animations.
-- Professional financial data tables.
-- Accessible colour contrast.
-- Consistent spacing.
-- Collapsible sidebar.
-- Clear loading states.
-- Error states.
-- Empty states.
-
-Use accessible green/red indicators for positive and negative financial movement.
-
-### Navigation
-
-1. Overview.
-2. All Investments.
-3. Indian Stocks.
-4. US Stocks.
-5. Mutual Funds.
-6. Cryptocurrency.
-7. AIF & Bonds.
-8. Retirement.
-9. Real Estate.
-10. Other Assets.
-11. Analytics.
-12. Transactions.
-13. Documents.
-14. Integrations.
-15. AI Assistant.
-16. Settings.
-
-### Formatting
-
-Default to Indian number formatting:
-
-- ₹1,00,000.
-- ₹1.25 Cr.
-- ₹25.50 L.
-
-Allow international formatting and currency preferences.
-
----
-
-# 17. DATABASE ARCHITECTURE
-
-Use Supabase PostgreSQL.
+Design a normalised PostgreSQL schema with future multi-user support.
 
 Suggested tables:
 
-- users.
-- profiles.
-- family_groups.
-- family_members.
-- integrations.
-- integration_credentials.
-- integration_sync_logs.
-- assets.
-- asset_categories.
-- holdings.
-- transactions.
-- instruments.
-- market_prices.
-- historical_prices.
-- exchange_rates.
-- portfolio_snapshots.
-- mutual_fund_schemes.
-- mutual_fund_folios.
-- real_estate_properties.
-- property_valuations.
-- property_comparables.
-- alternative_investments.
-- bonds.
-- retirement_accounts.
-- liabilities.
-- income_records.
-- documents.
-- document_imports.
-- alerts.
-- ai_usage_logs.
-- user_preferences.
+- users
+- profiles
+- portfolios
+- portfolio_members
+- platforms
+- integrations
+- encrypted_credentials
+- assets
+- asset_categories
+- holdings
+- transactions
+- dividends
+- cash_flows
+- market_prices
+- exchange_rates
+- portfolio_snapshots
+- asset_valuations
+- properties
+- property_comparables
+- property_loans
+- rental_income
+- documents
+- document_extractions
+- import_jobs
+- sync_jobs
+- sync_logs
+- ai_usage_logs
+- alerts
+- audit_logs
 
-Use appropriate:
+Add:
+- Appropriate foreign keys
+- Indexes
+- Constraints
+- Timestamps
+- Soft-delete strategy where appropriate
+- Historical records
+- User/portfolio ownership
 
-- Foreign keys.
-- Unique constraints.
-- Indexes.
-- Timestamps.
-- Audit fields.
-- Soft deletion where appropriate.
+Implement Supabase Row Level Security for every user-owned data table.
 
-### Multi-user readiness
+Never rely only on frontend access restrictions.
 
-Associate all financial records with user IDs.
+## 18. Security and Privacy
 
-Support future family groups, joint ownership and ownership percentages.
-
-Implement strict Row Level Security.
-
-Never expose another user's financial records.
-
-### Historical integrity
-
-Maintain transaction-level history.
-
-Preserve historical portfolio snapshots.
-
-Implement idempotent imports.
-
-Never silently overwrite financial records.
-
-Never delete existing holdings when an API sync fails.
-
----
-
-# 18. SECURITY AND PRIVACY
+Treat financial information as highly confidential.
 
 Implement:
+- Secure authentication
+- Strong session management
+- Two-factor authentication where supported
+- Row Level Security
+- Encrypted API credentials
+- Secure document storage
+- Server-side API calls
+- Input validation
+- Rate limiting
+- Audit logs
+- Secure error handling
+- Environment-variable management
 
-- Supabase Authentication.
-- Email/password.
-- Google login if available.
-- Two-factor authentication where supported.
-- Secure session handling.
-- Server-side API credentials.
-- Encryption for sensitive credentials.
-- Row Level Security.
-- Audit logs.
-- Secure document storage.
-- Input validation.
-- Rate limiting.
-- API revocation.
-- Secure logout.
+Important restrictions:
+- Never hardcode API keys.
+- Never expose secrets in frontend code.
+- Never commit `.env` files.
+- Never request or store account passwords, OTPs or PINs.
+- Use read-only API permissions wherever possible.
+- Never request trading, withdrawal or transfer permissions.
+- Never scrape private account pages or bypass authentication.
+- Never log sensitive credentials or full financial documents unnecessarily.
 
-Never store:
+Use `.env.example` with placeholder values only.
 
-- Broker passwords.
-- OTPs.
-- Trading PINs.
-- Unnecessary identity documents.
+## 19. Mandatory Project Documentation and AI Agent Instructions
 
-Use read-only API permissions.
+**This section is mandatory. Documentation must be created before feature implementation begins.**
 
-No trading.
+The project must maintain four important documentation files.
 
-No withdrawals.
+All files must be committed to the repository and kept in sync with the actual implementation.
 
-No fund transfers.
+### A. `IMPLEMENTATION_PLAN.md`
 
-Never expose credentials in frontend bundles, GitHub, logs or public environment variables.
+Location: Repository root.
 
----
-
-# 19. VERCEL DEPLOYMENT
-
-The application must operate independently of my local machine.
-
-Use:
-
-- Vercel.
-- Supabase.
-- GitHub.
-
-Provide:
-
-1. Complete source code.
-2. Database migrations.
-3. Supabase schema.
-4. RLS policies.
-5. Environment variable template.
-6. API integration documentation.
-7. Vercel configuration.
-8. Cron configuration.
-9. README.
-10. Installation guide.
-11. Deployment guide.
-12. Troubleshooting guide.
-
-### Environment variables
-
-Provide `.env.example` with empty placeholders.
+This is the single source of truth for project progress.
 
 Include:
+- Overall project objective.
+- Complete development roadmap.
+- All nine implementation phases.
+- Tasks and subtasks.
+- Dependencies.
+- Acceptance criteria.
+- Completed tasks.
+- In-progress tasks.
+- Pending tasks.
+- Blockers and unresolved decisions.
+- Testing status.
+- Deployment status.
 
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+Use Markdown checkboxes for task tracking.
 
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.8-flash
+Example:
 
-GROQ_API_KEY=
-GROQ_MODEL=openai/gpt-oss-120b
+- [x] Phase 1: Project foundation
+- [ ] Phase 2: Portfolio engine
+- [ ] Phase 3: API integrations
 
-AI_PROVIDER=gemini
-AI_ENABLED=true
-AI_MONTHLY_BUDGET_INR=0
-AI_ALLOW_PAID_FALLBACK=false
+Rules:
+- Never mark a task complete unless it is actually implemented and verified.
+- Update task status as work progresses.
+- Record blockers explicitly.
+- Preserve completed work when updating the plan.
 
-ZERODHA_API_KEY=
-ZERODHA_API_SECRET=
+### B. `ARCHITECTURE.md`
 
-GROWW_API_KEY=
-GROWW_API_SECRET=
+Location: Repository root.
 
-COINDCX_API_KEY=
-COINDCX_API_SECRET=
+Document the actual technical architecture.
 
-BINANCE_API_KEY=
-BINANCE_API_SECRET=
+Include:
+- Technology stack.
+- System architecture.
+- Frontend structure.
+- Backend structure.
+- Database architecture.
+- Data models and relationships.
+- Authentication and authorisation.
+- RLS policies.
+- API integration strategy.
+- Financial calculation engine.
+- Data synchronisation architecture.
+- Document processing workflow.
+- AI integration architecture.
+- Error handling.
+- Security design.
+- Vercel deployment architecture.
 
-MARKET_DATA_API_KEY=
-PROPERTY_DATA_API_KEY=
+Update this document whenever a meaningful architectural decision or implementation change occurs.
 
-Do not require all credentials.
+Do not document planned features as implemented features. Clearly distinguish current implementation from future design.
 
-Each integration must operate independently.
+### C. `CHANGELOG.md`
 
-Do not fail the whole application because an optional API key is missing.
+Location: Repository root.
 
-Never commit actual secrets.
+Maintain a chronological record of actual project changes.
 
-Use Vercel encrypted environment variables.
+Organise entries by:
+- Date
+- Development phase
+- Added features
+- Changed functionality
+- Bug fixes
+- Database migrations
+- Security changes
+- API integrations
+- Known limitations
 
-### Cloud execution
+Record only changes that have actually been implemented.
 
-- Use managed scheduled jobs.
-- Persist data in Supabase.
-- Use background processing for lengthy document extraction.
-- Respect Vercel execution limits.
-- Use retries.
-- Avoid local filesystem dependencies.
-- Make jobs idempotent.
-- Monitor free-tier usage.
+Do not fabricate completion entries.
 
-Do not silently upgrade services to paid plans.
+### D. `.github/copilot-instructions.md`
 
----
+Location: `.github/copilot-instructions.md`
 
-# 20. DEVELOPMENT ROADMAP
+Create persistent repository-wide instructions for GitHub Copilot.
 
-Develop incrementally.
+Include these mandatory rules:
 
-Every phase must produce a working application.
+1. Before starting any new task or phase, read:
+   - `IMPLEMENTATION_PLAN.md`
+   - `ARCHITECTURE.md`
+   - `CHANGELOG.md`
 
-## PHASE 1 – FOUNDATION
+2. Inspect the existing repository and current implementation before modifying files.
 
-Build:
+3. Follow the documented architecture and coding conventions.
 
-- Next.js project.
-- Supabase.
+4. Implement incrementally. Do not attempt to rewrite the entire application unnecessarily.
+
+5. Work on one logical phase or task at a time.
+
+6. Do not break existing completed functionality.
+
+7. Do not introduce mock data into production functionality.
+
+8. Do not fabricate APIs, API responses, integrations or financial data.
+
+9. Preserve the explicit requirement to exclude WazirX.
+
+10. Protect all API keys and sensitive financial information.
+
+11. Use read-only permissions for financial integrations.
+
+12. Use deterministic calculations for financial values.
+
+13. Write and run appropriate tests.
+
+14. Run lint and TypeScript checks.
+
+15. Update `IMPLEMENTATION_PLAN.md`, `ARCHITECTURE.md` and `CHANGELOG.md` whenever appropriate.
+
+16. Report completed work, pending work, test results and blockers accurately.
+
+17. Never claim something has been implemented, tested or deployed unless it has actually been verified.
+
+18. Do not remove or overwrite existing documentation without first reviewing and preserving relevant information.
+
+### Documentation-first execution workflow
+
+Before writing application features:
+
+1. Inspect the repository.
+2. Identify existing source files, dependencies, configurations and implementation status.
+3. Create or update all four documentation files.
+4. Establish the complete implementation roadmap.
+5. Confirm the initial phase and its acceptance criteria.
+6. Only then begin implementation.
+
+If the repository already contains any of these files, review and update them rather than blindly replacing them.
+
+### Documentation maintenance workflow
+
+At the end of every implementation task or phase:
+
+1. Update the relevant checkboxes in `IMPLEMENTATION_PLAN.md`.
+2. Update `ARCHITECTURE.md` if architecture or technical decisions changed.
+3. Add actual changes to `CHANGELOG.md`.
+4. Ensure `.github/copilot-instructions.md` still reflects the project workflow.
+5. Run relevant checks and record their actual results.
+6. Summarise completed work and remaining tasks.
+
+**Model independence:** These documentation files must be the shared project context for all coding agents and models, including GitHub Copilot, OpenCode and other compatible coding tools. Never assume a new model remembers previous conversations.
+
+## 20. Development Roadmap
+
+Implement the application incrementally through these phases.
+
+### Phase 1 — Foundation
+- Repository inspection.
+- Documentation setup.
+- Next.js project configuration.
+- TypeScript and UI setup.
+- Supabase integration.
+- Database schema and migrations.
 - Authentication.
-- Database.
-- RLS.
-- Responsive layout.
-- Light/dark themes.
-- Main dashboard.
+- RLS policies.
+- Navigation and layouts.
+- Theme management.
+- Dashboard foundation.
 - Manual asset entry.
-- Net worth calculation.
+- Basic net worth calculations.
 
-Acceptance criteria:
-
-- Login works.
-- Data persists.
-- Manual investments work.
-- Dashboard calculations work.
-- Themes work.
-- Vercel deployment works.
-
-## PHASE 2 – PORTFOLIO ENGINE
-
-Build:
-
-- Holdings.
+### Phase 2 — Portfolio Engine
+- Asset and holding models.
 - Transactions.
-- Consolidation.
+- Cash-flow engine.
+- XIRR and CAGR.
+- P&L calculations.
 - Historical snapshots.
-- XIRR.
-- Performance analytics.
-- CSV/Excel imports.
-- Manual valuations.
+- Currency conversion.
+- CSV/XLSX import.
+- Portfolio explorer.
 
-Acceptance criteria:
+### Phase 3 — API Integrations
+- Zerodha.
+- Groww.
+- Binance direct integration.
+- CoinDCX.
+- Vested and INDmoney integration research.
+- Integration Centre.
+- Sync engine.
+- Error handling.
+- Reconciliation.
 
-- Consolidated holdings work.
-- Duplicate assets are detected.
-- XIRR is tested.
-- Historical data persists.
-
-## PHASE 3 – API INTEGRATIONS
-
-Priority:
-
-1. Zerodha.
-2. Groww.
-3. CoinDCX.
-4. Binance direct.
-5. MF Central, subject to authorised API access.
-
-Investigate Vested and INDmoney.
-
-Provide fallback imports.
-
-Acceptance criteria:
-
-- Real credentials can be configured.
-- Authentication works.
-- Real data retrieval is tested.
-- Sync errors are handled.
-- No fake integration status.
-
-WazirX must not be included.
-
-## PHASE 4 – MUTUAL FUNDS AND DOCUMENTS
-
-Build:
-
-- MF Central integration.
-- CAS imports.
-- CAMS/KFintech.
-- AMFI NAV.
-- Folio reconciliation.
-- PDF parsing.
-- Import preview.
+### Phase 4 — Mutual Funds and Documents
+- MF Central access research.
+- CAMS and KFintech imports.
+- AMFI NAV integration.
+- CAS parsing.
+- Document upload.
+- OCR.
+- Extraction review.
 - Duplicate detection.
 
-Acceptance criteria:
-
-- CAS imports work.
-- Transactions are extracted.
-- Duplicate imports do not duplicate holdings.
-- Corrections are possible.
-
-## PHASE 5 – ALTERNATIVE AND RETIREMENT INVESTMENTS
-
-Build:
-
-- AIF.
-- Bonds.
+### Phase 5 — Alternatives and Retirement
+- AIF investments.
+- Precize.
+- Amplio.
+- Grip Invest.
 - EPF.
 - NPS.
 - PPF.
-- Maturity tracking.
-- Interest.
-- Distributions.
-- Statement imports.
+- Manual statements and valuation updates.
 
-## PHASE 6 – REAL ESTATE
-
-Build:
-
-- Property entry.
-- Comparable-property search.
-- Valuation engine.
-- Manual overrides.
-- Valuation history.
-- Loan tracking.
+### Phase 6 — Real Estate
+- Property management.
+- Property loans.
 - Rental income.
+- Comparable property database.
+- Valuation engine.
+- Historical valuation tracking.
+
+### Phase 7 — Other Assets and Analytics
+- Gold and silver.
+- FDs and RDs.
+- Bonds and government securities.
+- Bank and cash balances.
+- Other custom assets.
+- Portfolio analytics.
+- Net worth analytics.
+- Financial projections.
+
+### Phase 8 — AI Assistant
+- Gemini integration.
+- Groq integration.
+- Configurable model selection.
+- Structured portfolio tools.
+- AI insights.
+- Usage tracking.
+- Rate limiting.
+- Fallback and disable controls.
+
+### Phase 9 — Production Readiness
+- Full regression testing.
+- Security review.
+- Performance optimisation.
+- Responsive testing.
+- Accessibility review.
+- Error monitoring.
+- Vercel deployment.
+- Production documentation.
+- Backup and recovery strategy.
+
+Do not skip foundational dependencies to implement attractive UI features prematurely.
+
+## 21. Testing Requirements
+
+Write automated tests for:
+
+### Financial engine
+- XIRR.
+- CAGR.
+- Partial redemptions.
+- Dividends.
+- Transaction fees.
+- Historical FX.
+- Negative and positive cash flows.
+- Decimal precision.
+
+### Portfolio
+- Multiple platforms.
+- Duplicate holding detection.
+- Platform reconciliation.
+- Asset transfers.
+- Binance-to-CoinDCX transfers.
+- No double counting.
+
+### Documents
+- PDF parsing.
+- CSV/XLSX imports.
+- OCR.
+- Invalid files.
+- Duplicate transactions.
+- Manual corrections.
+
+### Real estate
+- Comparable property selection.
+- Price per square foot.
+- Valuation ranges.
+- Loan balance.
 - Property equity.
 
-Test using user-supplied comparable properties.
+### Security
+- Authentication.
+- RLS.
+- Unauthorised access.
+- Credential handling.
+- Document permissions.
+- API key exposure.
 
-## PHASE 7 – OTHER ASSETS AND ADVANCED ANALYTICS
-
-Build:
-
-- Gold.
-- Silver.
-- Fixed deposits.
-- Government securities.
-- Cash.
-- Insurance investment value.
-- Business ownership.
-- Vehicles.
-- Collectibles.
-- Custom assets.
-
-Complete advanced analytics.
-
-## PHASE 8 – AI ASSISTANT
-
-Build:
-
-- Gemini.
-- Groq.
-- Provider abstraction.
-- Free quota handling.
-- AI chat.
-- Portfolio query tools.
+### AI
+- Missing API keys.
+- Disabled AI.
+- Rate limits.
+- Provider failures.
+- Fallback.
 - Usage tracking.
-- Safe fallback.
 
-Acceptance criteria:
-
-- Real portfolio queries work.
-- No invented data.
-- No financial transaction capabilities.
-- AI can be disabled.
-- No automatic paid fallback.
-
-## PHASE 9 – PRODUCTION READINESS
-
-Perform:
-
-- Security testing.
-- Authentication testing.
-- Financial calculation testing.
-- API testing.
-- Duplicate detection.
-- Document import testing.
-- Error handling.
+### UI
 - Mobile responsiveness.
-- Performance testing.
-- Vercel production deployment.
+- Dark and light themes.
+- Keyboard accessibility.
+- Empty states.
+- Loading states.
+- Error states.
 
----
+## 22. Vercel Deployment Requirements
 
-# 21. AUTOMATED TESTING
+The final application must be deployable on Vercel.
 
-Create unit, integration and end-to-end tests.
-
-Test:
-
-1. Adding Indian stocks.
-2. Importing Zerodha holdings.
-3. Consolidating duplicate stocks.
-4. Importing MF CAS.
-5. Duplicate CAS prevention.
-6. Updating NAV.
-7. Importing CoinDCX balances.
-8. Importing Binance balances.
-9. Binance-to-CoinDCX internal transfers.
-10. Realised P&L.
-11. Unrealised P&L.
-12. Partial redemption.
-13. XIRR.
-14. Foreign currency conversion.
-15. Property valuation.
-16. Outstanding home loan.
-17. Net worth.
-18. Bond maturity.
-19. EPF import.
-20. AI provider unavailable.
-21. AI quota exceeded.
-22. API authentication failure.
-23. Database unavailable.
-24. Scheduled sync failure.
-25. Mobile responsiveness.
-26. User data isolation.
-
-Use independent test fixtures.
-
-Never use actual live account data in automated test fixtures.
-
----
-
-# 22. NON-NEGOTIABLE RULES
-
-1. Never fabricate API integrations.
-2. Never fabricate financial data.
-3. Never claim an integration works without testing.
-4. Never assume unrestricted public API access.
-5. Never bypass authentication or website restrictions.
-6. Never activate paid subscriptions automatically.
-7. Never enable trading or withdrawal permissions.
-8. Never expose credentials.
-9. Never silently overwrite financial history.
-10. Never double-count investments.
-11. Never mix realised and unrealised gains.
-12. Never use AI for core financial arithmetic.
-13. Never allow unverified AI data to modify holdings.
-14. Never present estimates as live market prices.
-15. Never lose historical data when an integration fails.
-16. Always display valuation sources and timestamps.
-17. Always provide manual fallbacks.
-18. Ensure the application works without AI.
-19. Prioritise free tiers and zero recurring costs.
-20. Obtain explicit approval before introducing paid dependencies.
-
----
-
-# 23. CODING AGENT EXECUTION INSTRUCTIONS
-
-This project may be developed using:
-
-- OpenCode.
-- GitHub Copilot.
-- Freebuff.
-- Other compatible coding agents.
-
-First inspect the repository and available development tools.
-
-Do not assume the repository is empty.
-
-Do not overwrite existing working functionality without inspection.
-
-Before implementation:
-
-1. Inspect the repository.
-2. Identify available tools and models.
-3. Review existing architecture.
-4. Identify available credentials and configuration without exposing them.
-5. Review official API documentation.
-6. Create implementation plan.
-7. Identify blockers.
-
-For each phase:
-
-1. Implement.
-2. Run lint.
-3. Run TypeScript checks.
-4. Run tests.
-5. Fix failures.
-6. Verify workflows.
-7. Update documentation.
-8. Mark completion only after acceptance criteria pass.
-
-If API credentials are unavailable:
-
-- Build the integration adapter.
-- Build its configuration UI.
-- Create mocked tests.
-- Clearly mark it as awaiting credentials.
-- Never claim successful connection.
-
-If an API is unavailable:
-
-- Document the research.
-- Explain the restriction.
-- Implement the best alternative.
-
-Maintain:
-
-- README.md
-- ARCHITECTURE.md
-- IMPLEMENTATION_PLAN.md
-- API_INTEGRATIONS.md
-- SECURITY.md
-- DEPLOYMENT.md
-- CHANGELOG.md
-- .env.example
+Provide:
+- Production-ready Next.js configuration.
+- Supabase setup instructions.
 - Database migrations.
-- Automated tests.
+- RLS policies.
+- `.env.example`.
+- Vercel environment-variable instructions.
+- Scheduled job configuration.
+- Background processing strategy.
+- README.
+- Deployment documentation.
 
----
+The application must still run when optional integrations and AI keys are not configured.
 
-# 24. FINAL ACCEPTANCE CRITERIA
+Do not make deployment dependent on paid services.
 
-The project is complete only when:
+## 23. AI MODEL ORCHESTRATION AND CREDIT BUDGET MANAGEMENT
 
-- Application builds successfully.
-- Authentication works.
-- Database persistence works.
-- Manual investment entry works.
-- Portfolio consolidation works.
-- Financial calculations pass tests.
-- Integration statuses are accurate.
-- Statement imports work.
-- Real estate module works.
-- Historical valuations persist.
-- AI is optional.
-- AI cost controls work.
-- Binance direct integration is supported.
-- WazirX is excluded.
-- Light and dark themes work.
-- Mobile layouts work.
-- Security policies are implemented.
-- Vercel deployment succeeds.
-- Production URL is accessible.
-- Production smoke tests pass.
+### Objective
 
-If deployment requires user approval or external credentials, explain the exact outstanding steps rather than claiming deployment is complete.
+Use GitHub Copilot Fusion as the preferred AI orchestration system to automatically select and coordinate appropriate coding models during WEALTHOS development.
 
----
+The development process must optimise for:
+- Code quality
+- Financial accuracy
+- Security
+- Maintainability
+- Development speed
+- AI credit efficiency
 
-# 25. FINAL PRODUCT VISION
+### Preferred model strategy by phase
 
-Build WealthOS as a long-term personal financial infrastructure platform.
+The following are model capability preferences, not hard requirements for specific model names.
 
-The experience should be comparable to a professional wealth management platform while offering the flexibility of a personal investment tracker.
+| Phase | Development task | Preferred model capability | Priority |
+|---|---|---|---|
+| 1 | Architecture, database, project foundation | Advanced reasoning and architecture | High |
+| 2 | Portfolio engine, XIRR, financial calculations | Advanced reasoning and mathematical accuracy | Critical |
+| 3 | Broker, Binance and CoinDCX integrations | Strong coding and API reasoning | High |
+| 4 | Mutual funds, CAS and document processing | Strong coding and data extraction | High |
+| 5 | AIF, EPF, NPS and PPF | Balanced coding and reasoning | Medium |
+| 6 | Real estate valuation | Advanced reasoning and data modelling | High |
+| 7 | Dashboard, charts and UI | Fast frontend coding and design implementation | Medium |
+| 8 | Gemini/Groq assistant | API integration and application architecture | Medium |
+| 9 | Testing, security and deployment | Advanced reasoning, debugging and code review | Critical |
 
-The ultimate goal:
+### Copilot Fusion instructions
 
-ONE APPLICATION.
+1. Prefer Copilot Fusion when available.
+2. Let Fusion select and coordinate models based on the complexity of each task.
+3. Prefer efficient models for routine coding, styling and documentation.
+4. Use stronger reasoning capabilities for financial calculations, security and architecture.
+5. Use independent model review for critical financial and security changes when the expected benefit justifies the additional credits.
+6. Do not use expensive orchestration for trivial edits.
+7. Do not assume a particular model was selected. Report the actual model information when available.
+8. Do not attempt to force unavailable models.
+9. If Fusion is unavailable, use Copilot Auto if available; otherwise use manual model selection.
+10. Never sacrifice financial accuracy or security merely to save credits.
 
-ONE CONSOLIDATED PORTFOLIO.
+### AI credit budget
 
-ONE ACCURATE NET WORTH CALCULATION.
+The total authorised development budget is **3,000 GitHub Copilot AI credits**.
 
-MINIMUM MANUAL WORK.
+Use this internal allocation as the initial spending plan:
 
-MAXIMUM AUTOMATION.
+| Phase | Planned credits |
+|---|---:|
+| Phase 1 | 300 |
+| Phase 2 | 500 |
+| Phase 3 | 450 |
+| Phase 4 | 350 |
+| Phase 5 | 200 |
+| Phase 6 | 250 |
+| Phase 7 | 250 |
+| Phase 8 | 200 |
+| Phase 9 | 500 |
+| Total | 3,000 |
 
-ZERO UNNECESSARY RECURRING COSTS.
+These are planning envelopes, not guaranteed usage rates.
 
-The system must preserve ownership of historical data even when integrations fail, APIs change, providers become unavailable or AI services are disabled.
+### Budget monitoring rules
 
-Prioritise:
+- Track actual AI credit consumption whenever usage information is available.
+- Maintain a running estimate of credits consumed and remaining.
+- Review usage at the end of each development phase.
+- If actual usage exceeds a phase allocation, reassess remaining priorities before continuing.
+- Do not automatically purchase additional credits or upgrade subscriptions.
+- Do not assume that model selection or Fusion automatically guarantees a particular credit cost.
 
-1. Financial accuracy.
-2. Data ownership.
-3. Security.
-4. Reliability.
-5. Automation.
-6. Maintainability.
-7. User experience.
+Mandatory checkpoints:
 
-Start with Phase 1.
+- 2,100 credits: Review consumption and remaining scope.
+- 2,400 credits: Prioritise essential features.
+- 2,700 credits: Stop optional development and seek explicit approval before additional non-essential work.
+- 3,000 credits: Stop AI-assisted implementation and request approval before continuing.
 
-Complete, test and verify each phase before moving to the next.
+Never exceed the authorised budget without explicit approval.
 
-Do not stop at a beautiful but non-functional prototype.
+### Development efficiency
 
-Deliver a genuinely working application.
+- Inspect existing code before generating new implementations.
+- Reuse existing components and services.
+- Avoid unnecessary repository-wide context.
+- Avoid repeated implementation of completed features.
+- Run local linting, type checking and tests where possible.
+- Use targeted debugging rather than repeatedly regenerating entire modules.
+- Maintain project documentation to preserve context across sessions.
+- Prefer one well-defined implementation task over multiple vague requests.
+
+### Reporting
+
+At the end of each phase, report:
+
+1. Completed functionality.
+2. Pending functionality.
+3. Tests executed and actual results.
+4. Known issues and blockers.
+5. AI credits consumed, if available.
+6. Estimated remaining credit budget.
+7. Recommended next phase.
+
+The 3,000-credit budget is the aim. Preserve core financial functionality, security, data integrity and deployment readiness over optional features. Ask if more budget is needed before continuing. 
+
+## 24. Non-Negotiable Rules
+
+- No fabricated integrations.
+- No fabricated financial data.
+- No false real-time data claims.
+- No unauthorised account scraping.
+- No paid APIs without explicit approval.
+- No mandatory paid AI services.
+- No trading or withdrawal permissions.
+- No WazirX.
+- No double counting of investments.
+- No floating-point financial calculations.
+- No AI-generated financial arithmetic.
+- No hardcoded credentials.
+- No unverified AI document extraction writes.
+- No silent overwriting of manual valuations.
+- No claiming incomplete work as completed.
+- No claiming tests passed without running them.
+- No replacing actual data with mock data in production.
+
+If an integration is unavailable, provide a transparent manual/import fallback.
+
+## 25. Final Acceptance Criteria
+
+The project is considered complete only when:
+
+1. The application is deployable on Vercel.
+2. Authentication and database security work.
+3. The dashboard displays actual consolidated financial data.
+4. Multiple asset classes are supported.
+5. Portfolio calculations are tested and accurate.
+6. Binance and CoinDCX integrations work through supported read-only access or clearly documented fallbacks.
+7. WazirX is completely excluded.
+8. Mutual fund statement imports work.
+9. Document extraction and manual review work.
+10. Real estate management and valuation work.
+11. Historical net worth and performance tracking work.
+12. Optional AI can be enabled or disabled.
+13. The application works without paid AI services.
+14. Light, dark and responsive layouts work.
+15. Security and regression tests pass.
+16. All four mandatory documentation files exist and accurately reflect the implementation.
+17. README and deployment instructions are complete.
+18. No critical known security or financial-calculation defects remain.
+
+## 26. First Action — Begin Here
+
+Do not immediately generate the entire application in one uncontrolled operation.
+
+Start by inspecting the repository.
+
+Then:
+
+1. Create or update `IMPLEMENTATION_PLAN.md`.
+2. Create or update `ARCHITECTURE.md`.
+3. Create or update `CHANGELOG.md`.
+4. Create or update `.github/copilot-instructions.md`.
+5. Present the proposed architecture and implementation roadmap.
+6. Identify any external API access limitations and dependencies.
+7. Establish Phase 1 acceptance criteria.
+8. Begin Phase 1 implementation.
+
+After completing Phase 1:
+- Run tests.
+- Run lint.
+- Run TypeScript checks.
+- Verify the application locally.
+- Update all relevant documentation.
+- Report what works and what remains.
+
+Continue through the remaining phases incrementally.
+
+**The ultimate goal is a reliable, production-ready personal wealth management platform—not merely an attractive dashboard or a prototype.**

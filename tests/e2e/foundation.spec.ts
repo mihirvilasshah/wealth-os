@@ -45,6 +45,12 @@ test.afterAll(async () => {
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.property_comparables where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.property_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.property_valuations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.property_loan_observations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.property_loans where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.properties where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.alternative_valuations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.alternative_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.alternative_investments where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -354,6 +360,84 @@ test("integration centre distinguishes live adapters, manual/import sources and 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+});
+
+test("real-estate property, loan, valuation, rent and comparable records persist", async ({ page }) => {
+  test.setTimeout(180000);
+  const email=`re-${randomBytes(8).toString("hex")}@example.test`;
+  const password=randomBytes(24).toString("base64url");
+  const invite=await admin.auth.admin.generateLink({type:"invite",email});
+  expect(invite.error).toBeNull();
+  if(!invite.data.user||!invite.data.properties)throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button",{name:"Set password",exact:true}).click();
+  await page.getByLabel("Portfolio name").fill("Real estate verification");
+  await page.getByRole("button",{name:"Create private portfolio"}).click();
+  await page.getByRole("link",{name:"Real estate",exact:true}).click();
+
+  const property=page.getByRole("heading",{name:"Add property",exact:true}).locator("..");
+  await property.getByLabel("Type").selectOption("apartment");
+  await property.getByLabel("Name").fill("Synthetic Home");
+  await property.getByLabel("Address").fill("1 Test Road");
+  await property.getByLabel("City").fill("Pune");
+  await property.getByLabel("State").fill("MH");
+  await property.getByLabel("Area",{exact:true}).fill("1000");
+  await property.getByLabel("Area unit").selectOption("sqft");
+  await property.getByLabel("Acquisition cost (INR)").fill("5000000");
+  await property.getByLabel("Source / evidence").fill("Synthetic deed");
+  await property.getByRole("button",{name:"Add/reconcile property"}).click();
+  await expect(page.getByText(/Property reconciled/)).toBeVisible();
+
+  const loan=page.getByRole("heading",{name:"Add property loan",exact:true}).locator("..");
+  await loan.getByLabel("Lender").fill("Synthetic Bank");
+  await loan.getByLabel("Account/loan identifier").fill("L-P6");
+  await loan.getByLabel("Original principal").fill("5000000");
+  await loan.getByLabel("Current outstanding").fill("3900000");
+  await loan.getByLabel("Interest rate (%)").fill("8.5");
+  await loan.getByLabel("EMI (optional)").fill("40000");
+  await loan.getByLabel("Source / statement").fill("Synthetic statement");
+  await loan.getByRole("button",{name:"Save property loan"}).click();
+  await expect(page.getByText(/Property loan saved/)).toBeVisible();
+
+  const valuation=page.getByRole("heading",{name:"Append property valuation",exact:true}).locator("..");
+  await valuation.getByLabel("Effective date").fill("2024-04-01");
+  await valuation.getByLabel("Gross value (INR)").fill("10000000");
+  await valuation.getByLabel("Valuation basis").selectOption("manual");
+  await valuation.getByLabel("Evidence / source").fill("Synthetic valuation");
+  await valuation.getByRole("button",{name:"Save property valuation"}).click();
+  await expect(page.getByText(/Append-only property valuation saved/)).toBeVisible();
+
+  const rent=page.getByRole("heading",{name:"Record property cash flow",exact:true}).locator("..");
+  await rent.getByLabel("Event").selectOption("rent");
+  await rent.getByLabel("Date").fill("2024-04-02");
+  await rent.getByLabel("External/reference ID").fill("P6-RENT-1");
+  await rent.getByLabel("Amount").fill("30000");
+  await rent.getByLabel("Fee",{exact:true}).fill("0");
+  await rent.getByLabel("Source / statement").fill("Synthetic receipt");
+  await rent.getByRole("button",{name:"Save property event"}).click();
+  await expect(page.getByText(/Property event saved/)).toBeVisible();
+
+  const comparable=page.getByRole("heading",{name:"Add sourced comparable",exact:true}).locator("..");
+  await comparable.getByLabel("Comparable name").fill("Nearby home");
+  await comparable.getByLabel("Address").fill("Nearby road");
+  await comparable.getByLabel("Comparable area").fill("1000");
+  await comparable.getByLabel("Area unit").selectOption("sqft");
+  await comparable.getByLabel("Evidence type").selectOption("transacted");
+  await comparable.getByLabel("Total price (INR)").fill("10000000");
+  await comparable.getByLabel("Transaction/evidence date").fill("2024-01-01");
+  await comparable.getByLabel("Authorised source").fill("Synthetic licensed record");
+  await comparable.getByRole("button",{name:"Add comparable"}).click();
+  await expect(page.getByText(/Sourced comparable evidence added/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("heading",{name:"Property, loans and comparable evidence",exact:true})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze()).violations).toEqual([]);
 });
 
 test("alternatives and retirement records persist with sourced valuations and missing-data boundaries", async ({ page }) => {

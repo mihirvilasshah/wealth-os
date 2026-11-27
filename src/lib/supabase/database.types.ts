@@ -1381,6 +1381,405 @@ export type Database = {
                 Relationships: [
                 ];
             };
+            "properties": {
+                Row: {
+                    "acquired_on": string | null;
+                    "acquisition_cost": number;
+                    "address": string;
+                    "area": number;
+                    "area_unit": string;
+                    "city": string;
+                    "created_at": string;
+                    "id": string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "state": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "acquired_on"?: string | null;
+                    "acquisition_cost"?: number;
+                    "address": string;
+                    "area": number;
+                    "area_unit": string;
+                    "city": string;
+                    "created_at"?: string;
+                    "id"?: string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "state": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "acquired_on"?: string | null;
+                    "acquisition_cost"?: number;
+                    "address"?: string;
+                    "area"?: number;
+                    "area_unit"?: string;
+                    "city"?: string;
+                    "created_at"?: string;
+                    "id"?: string;
+                    "kind"?: string;
+                    "name"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                    "state"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "properties_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "property_comparables": {
+                Row: {
+                    "address": string;
+                    "area": number;
+                    "area_unit": string;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "price": number;
+                    "property_id": string;
+                    "source": string;
+                    "transaction_type": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "address": string;
+                    "area": number;
+                    "area_unit": string;
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "price": number;
+                    "property_id": string;
+                    "source": string;
+                    "transaction_type": string;
+                };
+                Update: {
+                    "address"?: string;
+                    "area"?: number;
+                    "area_unit"?: string;
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "name"?: string;
+                    "portfolio_id"?: string;
+                    "price"?: number;
+                    "property_id"?: string;
+                    "source"?: string;
+                    "transaction_type"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_comparables_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_comparables_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_events": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind"?: string;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "property_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_events_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_events_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_loan_observations": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "loan_id": string;
+                    "outstanding": number;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "loan_id": string;
+                    "outstanding": number;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "loan_id"?: string;
+                    "outstanding"?: number;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_loan_observations_loan_id_portfolio_id_fkey";
+                        columns: [
+                            "loan_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_loan_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_loan_observations_loan_id_portfolio_id_fkey";
+                        columns: [
+                            "loan_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_loans";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_loans": {
+                Row: {
+                    "account_identifier": string;
+                    "created_at": string;
+                    "current_outstanding": number;
+                    "emi": number;
+                    "id": string;
+                    "interest_rate": number;
+                    "lender": string;
+                    "portfolio_id": string;
+                    "principal": number;
+                    "property_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_identifier": string;
+                    "created_at"?: string;
+                    "current_outstanding": number;
+                    "emi"?: number;
+                    "id"?: string;
+                    "interest_rate": number;
+                    "lender": string;
+                    "portfolio_id": string;
+                    "principal": number;
+                    "property_id": string;
+                    "source": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "account_identifier"?: string;
+                    "created_at"?: string;
+                    "current_outstanding"?: number;
+                    "emi"?: number;
+                    "id"?: string;
+                    "interest_rate"?: number;
+                    "lender"?: string;
+                    "portfolio_id"?: string;
+                    "principal"?: number;
+                    "property_id"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_loans_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_loans_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_valuations": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "is_override": boolean;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                    "valuation_type": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "is_override"?: boolean;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                    "valuation_type": string;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "is_override"?: boolean;
+                    "portfolio_id"?: string;
+                    "property_id"?: string;
+                    "source"?: string;
+                    "valuation_type"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_valuations_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_valuations_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "retirement_accounts": {
                 Row: {
                     "account_identifier": string;
@@ -2113,6 +2512,405 @@ export type Database = {
                     }
                 ];
             };
+            "property_comparable_entries": {
+                Row: {
+                    "address": string;
+                    "area": string | null;
+                    "area_unit": string;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "price": string | null;
+                    "property_id": string;
+                    "source": string;
+                    "transaction_type": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "address"?: string | null;
+                    "area"?: never;
+                    "area_unit"?: string | null;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "price"?: never;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "transaction_type"?: string | null;
+                };
+                Update: {
+                    "address"?: string | null;
+                    "area"?: never;
+                    "area_unit"?: string | null;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "price"?: never;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "transaction_type"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_comparables_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_comparables_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_entries": {
+                Row: {
+                    "acquired_on": string | null;
+                    "acquisition_cost": string | null;
+                    "address": string;
+                    "area": string | null;
+                    "area_unit": string;
+                    "city": string;
+                    "created_at": string;
+                    "id": string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "state": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "acquired_on"?: string | null;
+                    "acquisition_cost"?: never;
+                    "address"?: string | null;
+                    "area"?: never;
+                    "area_unit"?: string | null;
+                    "city"?: string | null;
+                    "created_at"?: string | null;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "state"?: string | null;
+                    "status"?: string | null;
+                };
+                Update: {
+                    "acquired_on"?: string | null;
+                    "acquisition_cost"?: never;
+                    "address"?: string | null;
+                    "area"?: never;
+                    "area_unit"?: string | null;
+                    "city"?: string | null;
+                    "created_at"?: string | null;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "state"?: string | null;
+                    "status"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "properties_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "property_event_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_events_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_events_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_loan_entries": {
+                Row: {
+                    "account_identifier": string;
+                    "created_at": string;
+                    "current_outstanding": string | null;
+                    "emi": string | null;
+                    "id": string;
+                    "interest_rate": string | null;
+                    "lender": string;
+                    "portfolio_id": string;
+                    "principal": string | null;
+                    "property_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_identifier"?: string | null;
+                    "created_at"?: string | null;
+                    "current_outstanding"?: never;
+                    "emi"?: never;
+                    "id"?: string | null;
+                    "interest_rate"?: never;
+                    "lender"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "principal"?: never;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Update: {
+                    "account_identifier"?: string | null;
+                    "created_at"?: string | null;
+                    "current_outstanding"?: never;
+                    "emi"?: never;
+                    "id"?: string | null;
+                    "interest_rate"?: never;
+                    "lender"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "principal"?: never;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_loans_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_loans_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_loan_observation_entries": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "loan_id": string;
+                    "outstanding": string | null;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "loan_id"?: string | null;
+                    "outstanding"?: never;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "loan_id"?: string | null;
+                    "outstanding"?: never;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_loan_observations_loan_id_portfolio_id_fkey";
+                        columns: [
+                            "loan_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_loan_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_loan_observations_loan_id_portfolio_id_fkey";
+                        columns: [
+                            "loan_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_loans";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "property_valuation_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "is_override": boolean;
+                    "portfolio_id": string;
+                    "property_id": string;
+                    "source": string;
+                    "valuation_type": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "is_override"?: boolean | null;
+                    "portfolio_id"?: string | null;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "valuation_type"?: string | null;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "is_override"?: boolean | null;
+                    "portfolio_id"?: string | null;
+                    "property_id"?: string | null;
+                    "source"?: string | null;
+                    "valuation_type"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "property_valuations_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "properties";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "property_valuations_property_id_portfolio_id_fkey";
+                        columns: [
+                            "property_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "property_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "retirement_balance_entries": {
                 Row: {
                     "account_id": string;
@@ -2451,6 +3249,36 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "create_property": {
+                Args: {
+                    "acquired_on": string;
+                    "acquisition_cost": string;
+                    "address": string;
+                    "area": string;
+                    "area_unit": string;
+                    "city": string;
+                    "kind": string;
+                    "name": string;
+                    "source": string;
+                    "state": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "create_property_loan": {
+                Args: {
+                    "account_identifier": string;
+                    "current_outstanding": string;
+                    "emi": string;
+                    "interest_rate": string;
+                    "lender": string;
+                    "principal": string;
+                    "property": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "create_retirement_account": {
                 Args: {
                     "account_identifier": string;
@@ -2562,6 +3390,56 @@ export type Database = {
                     "source": string;
                     "target": string;
                     "units": string;
+                };
+                Returns: string;
+            };
+            "record_property_comparable": {
+                Args: {
+                    "address": string;
+                    "area": string;
+                    "area_unit": string;
+                    "effective_on": string;
+                    "name": string;
+                    "price": string;
+                    "property": string;
+                    "source": string;
+                    "target": string;
+                    "transaction_type": string;
+                };
+                Returns: string;
+            };
+            "record_property_event": {
+                Args: {
+                    "amount": string;
+                    "external_id": string;
+                    "fee": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "property": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_property_loan_observation": {
+                Args: {
+                    "effective_on": string;
+                    "loan": string;
+                    "outstanding": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_property_valuation": {
+                Args: {
+                    "amount": string;
+                    "effective_on": string;
+                    "is_override": boolean;
+                    "property": string;
+                    "source": string;
+                    "target": string;
+                    "valuation_type": string;
                 };
                 Returns: string;
             };

@@ -23,6 +23,7 @@ Implemented directories:
 - `src/features/integrations`: provider registry, bounded read adapters, encrypted credential envelopes and source/observation history.
 - `src/features/mutual-funds`: scheme/folio/NAV/transaction records and private document staging.
 - `src/features/alternatives`: alternative investments, retirement accounts, sourced valuations/balances and deterministic event projections.
+- `src/features/real-estate`: property/loan/evidence records, area/price normalisation and gross-equity projections.
 - `src/features/security`: authenticator enrollment/challenge.
 - `src/lib`: environment, Supabase clients, pure finance and shared validation.
 - `supabase/migrations`, `supabase/tests`: versioned SQL and actual database policy/constraint tests.
@@ -122,7 +123,7 @@ Prefer local/browser OCR where free hosting cannot support workloads. Document p
 
 ## Future property valuation
 
-Only authorised/manual comparable evidence. Distinguish asking/actual prices, area bases and dates. Deterministic documented filtering/adjustment/outlier rules produce valuation ranges and evidence-based confidence. Insufficient data means unavailable estimates. Preserve manually verified overrides separately from new estimates.
+Only authorised/manual comparable evidence. Distinguish asking/actual prices, area bases and dates. Phase 6 normalises sqft/sqm/acre, prefers transacted evidence, filters values outside 30% of the median, and reports P10/median/P90 with evidence count and simple variance-based confidence. Insufficient data means unavailable estimates. Preserve manually verified overrides separately from new estimates.
 
 ## Future optional AI
 

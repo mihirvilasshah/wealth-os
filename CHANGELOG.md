@@ -2,6 +2,23 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 6 real estate
+
+### Added
+- Property records with type/location/area/acquisition evidence, loans and dated outstanding observations.
+- Rent, maintenance, improvements, acquisition/sale, principal/interest and other property cash-flow events.
+- Append-only property valuations, manual verified overrides and separate gross-value/equity/liability calculations.
+- Sourced asking/transacted comparables with sqft/sqm/acre conversion and deterministic P10/median/P90 estimates.
+
+### Boundary
+- No portal scraping, broker credential collection or paid comparable feed is implemented.
+- Asking evidence is separate from transacted evidence; insufficient evidence produces unavailable estimates.
+- Overrides supersede normal valuation history only on/before the as-of date and remain append-only.
+
+### Verification
+- 45 unit tests in 10 files, 208 actual PostgreSQL checks and 7 production-build Edge browser tests pass.
+- Browser coverage includes foundation, ledger, integrations, mutual funds, alternatives/retirement and real estate.
+- Lint, strict TypeScript, production build and runtime npm audit pass.
 ## 2026-11-27 - Phase 5 alternatives and retirement
 
 ### Added

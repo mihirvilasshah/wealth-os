@@ -112,17 +112,19 @@ Acceptance: contributions/distributions reconcile without duplicating reported b
 
 Locally verified: 41 unit tests, 186 PostgreSQL checks and 6 production-build browser tests across Phases 1-5. Alternative and retirement values remain manual/sourced; no provider balance or passbook is inferred. Live third-party retirement/alternative providers remain unverified.
 
-## Phase 6 - Real estate (not approved)
+## Phase 6 - Real estate (completed and locally verified)
 
 Depends on Phases 1-2 and document infrastructure.
 
-- [ ] Property details/types, carpet/built-up area, acquisition costs and improvements.
-- [ ] Loans/EMIs, rent, maintenance and property equity.
-- [ ] Sourced comparable records: manual/broker/actual transactions/government/licensed feeds.
-- [ ] Transparent deterministic matching/adjustments, conservative/median/optimistic values, price/area, confidence and history.
-- [ ] Preserve manually verified overrides; separate asking from transacted prices.
+- [x] Property types, address/location, carpet/built-up/land area, acquisition cost and improvements.
+- [x] Property loans/EMIs, dated outstanding observations, rent/maintenance/property cash flows and exact gross-equity calculation.
+- [x] Sourced comparable records from authorised/manual/broker/actual transaction/government/licensed evidence.
+- [x] Deterministic sqft/sqm/acre normalisation, transacted preference, 30% outlier filter and P10/median/P90 ranges with evidence counts/confidence.
+- [x] Append-only valuations and manually verified overrides; asking and transacted comparables remain separately disclosed.
 
 Acceptance: test area conversion/basis compatibility, comparable selection/outliers, insufficient data, valuation ranges, overrides and loans. Count property liabilities exactly once. No unauthorised portal scraping or fabricated confidence.
+
+Locally verified: 45 unit tests, 208 PostgreSQL checks and 7 production-build browser tests across Phases 1-6. Comparable methods use only stored evidence; no portal scraping, paid feed or invented confidence exists. Live area licensing and comparable sources remain manual/authorised.
 
 ## Phase 7 - Other assets, analytics and alerts (not approved)
 
@@ -191,12 +193,12 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 | Command | Actual result |
 | --- | --- |
 | `npm run db:reset` | Phase 1 foundation migrations apply from scratch; later migrations apply incrementally; reset was guarded by confirmed-empty dedicated local portfolio tables. |
-| `npm run test` | 41 tests pass in 9 files: foundation arithmetic/validation, FIFO/FX/XIRR, integration envelopes/adapters, mutual-fund NAV/units/coverage and alternatives/retirement projections. |
-| `npm run test:db` | 186 pgTAP checks pass across foundation, ledger, integrations, mutual-fund and Phase 5 policies/RPCs. |
+| `npm run test` | 45 tests pass in 10 files: foundation, ledger/FX/XIRR, integrations, mutual funds, alternatives/retirement and real-estate area/comparable/override projections. |
+| `npm run test:db` | 208 pgTAP checks pass across foundation, ledger, integrations, mutual-fund, alternatives/retirement and real-estate policies/RPCs. |
 | `npm run lint` | Pass, no warnings. |
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
-| `npm run test:e2e` | 6 browser tests pass against final production build/schema: foundation auth/CRUD/themes/MFA, ledger/imports, integrations, mutual funds and alternatives/retirement. |
+| `npm run test:e2e` | 7 browser tests pass against final production build/schema: foundation auth/CRUD/themes/MFA, ledger/imports, integrations, mutual funds, alternatives/retirement and real estate. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes, House } from "lucide-react";
 import { requireAssuredUser } from "@/lib/auth";
 import { ThemeControls } from "@/components/theme-provider";
 import { signOut } from "@/app/login/actions";
@@ -23,6 +23,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         <Link href="/integrations" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><PlugZap size={18} aria-hidden="true" />Integrations</Link>
         <Link href="/mutual-funds" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Landmark size={18} aria-hidden="true" />Mutual funds</Link>
         <Link href="/alternatives" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Boxes size={18} aria-hidden="true" />Alternatives</Link>
+        <Link href="/real-estate" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><House size={18} aria-hidden="true" />Real estate</Link>
         <Link href="/security" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><ShieldCheck size={18} aria-hidden="true" />Security</Link>
       </nav>
       <div className="mt-8 hidden space-y-3 rounded-xl bg-muted p-4 text-xs text-muted-foreground lg:block">

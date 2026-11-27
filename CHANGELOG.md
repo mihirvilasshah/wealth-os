@@ -18,7 +18,8 @@ Only actual changes are recorded. Planned features and unexecuted tests are not 
 
 ### Remaining blockers
 - Vercel production deployment of the Next.js app (project `wealth-os`, `https://wealth-os-liard.vercel.app`) with public Supabase URL, publishable key and site URL. Verified: deployment READY; `/login` HTTP 200.
-- No hosted Supabase migrations, hosted Auth configuration (public signup currently enabled), real hosted Auth/MFA recovery drill or independent third-party security review.
+- Applied all 25 committed migrations (`202611270001`-`202611270025`) to the hosted Supabase project with `supabase db push --remote`; a follow-up dry run reports the remote database is up to date. No pre-push backup was taken (no database password available to the CLI session).
+- Hosted Auth configuration (public signup currently enabled), real hosted Auth/MFA recovery drill or independent third-party security review remain outstanding.
 - Vercel Deployment Protection is enabled; a CLI automation bypass secret was created during verification and still needs manual revocation.
 - No live provider, paid API or AI credential was enabled.
 ## 2026-11-27 - Phase 8 optional AI assistant

@@ -164,7 +164,8 @@ Depends on all prior approved phase gates.
 - [x] Auth/MFA/session/RLS/storage/credential/file/job/header/log/dependency hardening implemented and tested locally.
 - [x] Accessibility, keyboard, themes, mobile/tablet/desktop and scrollable navigation/browser tests.
 - [x] Vercel app deployment (production READY, `/login` HTTP 200) with public Supabase env and site URL configured.
-- [ ] Hosted migrations, hosted Auth (signup disabled, TOTP, redirect/site URL) and real Auth/MFA/restore verification remain pending explicit approval.
+- [x] Hosted migrations applied (25 of 25; remote dry run reports up to date).
+- [ ] Hosted Auth (signup disabled, TOTP, redirect/site URL) and real Auth/MFA/restore verification remain pending.
 - [x] Privacy-preserving redacted AI/provider usage, safe error handling and explicit free-tier/outage limitations.
 - [x] Authenticated JSON export, offline guidance, DB/document recovery runbook and guarded local restore drill.
 - [x] README/deployment documentation and mandatory project documents accurate.

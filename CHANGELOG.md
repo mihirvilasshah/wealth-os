@@ -2,6 +2,30 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 3 integration infrastructure
+
+### Added
+- Integration Centre provider registry and source pages for Binance, CoinDCX, Zerodha, Groww, Vested, INDmoney, CAMS, KFintech, MF Central, AMFI and manual sources.
+- Bounded server-side read adapters for Binance Spot account balances, CoinDCX balances and Zerodha holdings. No trade, cancel, transfer or withdrawal endpoint is implemented.
+- AES-256-GCM credential envelopes, server-only key configuration, SHA-256 redacted fingerprints, read-only declaration checks and disconnect credential deletion.
+- Append-only integration connection, sync-attempt and observed-balance/holding tables with RLS, restricted RPC writes and explicit live/configured/error/disconnected statuses.
+- Mobile/keyboard scrollable tables and provider/import/manual status explanations without misleading live claims.
+
+### Provider status
+- Binance/CoinDCX/Zerodha are bounded live-adapter candidates; Groww remains unverified because published API access/trading scope and strict read-only verification are not established.
+- Vested/INDmoney use import/manual fallback. CAMS/KFintech/MF Central statements and AMFI NAV automation remain later phases.
+- No WazirX provider, adapter or seed record exists.
+
+### Verification
+- 33 unit tests in 7 files pass, including adapter success/rejection, credential envelope tampering, decimal balances and timeout/rate/auth error classes.
+- 131 actual PostgreSQL checks pass across foundation, ledger and integration RLS/RPC/migration tests.
+- 4 production-build Edge browser tests pass, including the Integration Centre import/manual/live-adapter gate and accessible mobile table regions.
+- Lint, strict TypeScript and production build pass; runtime npm audit reports 0 vulnerabilities.
+
+### Remaining Phase 3 blockers
+- No user-created read-only provider credential was available, so Binance/CoinDCX/Zerodha real retrieval and live-verified status were not exercised.
+- Provider-side key revocation and account-payload reconciliation to ledger transactions require verified credentials and remain pending.
+- Pagination, durable checkpoints, provider quota jobs, and automatic retries are bounded foundations only; no continuous sync or false connected status is enabled.
 ## 2026-11-27 - Phase 2 portfolio engine
 
 ### Added

@@ -373,6 +373,232 @@ export type Database = {
                     }
                 ];
             };
+            "integration_connections": {
+                Row: {
+                    "created_at": string;
+                    "id": string;
+                    "is_live_adapter": boolean;
+                    "key_fingerprint": string | null;
+                    "label": string;
+                    "last_attempt_at": string | null;
+                    "last_error_code": string | null;
+                    "last_success_at": string | null;
+                    "mode": string;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "record_count": number;
+                    "scopes": (string)[];
+                    "status": string;
+                    "updated_at": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "id"?: string;
+                    "is_live_adapter"?: boolean;
+                    "key_fingerprint"?: string | null;
+                    "label": string;
+                    "last_attempt_at"?: string | null;
+                    "last_error_code"?: string | null;
+                    "last_success_at"?: string | null;
+                    "mode": string;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "record_count"?: number;
+                    "scopes"?: (string)[];
+                    "status": string;
+                    "updated_at"?: string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "id"?: string;
+                    "is_live_adapter"?: boolean;
+                    "key_fingerprint"?: string | null;
+                    "label"?: string;
+                    "last_attempt_at"?: string | null;
+                    "last_error_code"?: string | null;
+                    "last_success_at"?: string | null;
+                    "mode"?: string;
+                    "portfolio_id"?: string;
+                    "provider"?: string;
+                    "record_count"?: number;
+                    "scopes"?: (string)[];
+                    "status"?: string;
+                    "updated_at"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "integration_connections_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "integration_credentials": {
+                Row: {
+                    "connection_id": string;
+                    "created_at": string;
+                    "encrypted_payload": string;
+                    "fingerprint": string;
+                    "id": string;
+                    "key_version": number;
+                    "nonce": string;
+                    "portfolio_id": string;
+                    "updated_at": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "connection_id": string;
+                    "created_at"?: string;
+                    "encrypted_payload": string;
+                    "fingerprint": string;
+                    "id"?: string;
+                    "key_version": number;
+                    "nonce": string;
+                    "portfolio_id": string;
+                    "updated_at"?: string;
+                };
+                Update: {
+                    "connection_id"?: string;
+                    "created_at"?: string;
+                    "encrypted_payload"?: string;
+                    "fingerprint"?: string;
+                    "id"?: string;
+                    "key_version"?: number;
+                    "nonce"?: string;
+                    "portfolio_id"?: string;
+                    "updated_at"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "integration_credentials_connection_id_portfolio_id_fkey";
+                        columns: [
+                            "connection_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "integration_connections";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "integration_observations": {
+                Row: {
+                    "connection_id": string;
+                    "external_id": string;
+                    "id": string;
+                    "kind": string;
+                    "observed_on": string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "recorded_at": string;
+                    "source_ref": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "connection_id": string;
+                    "external_id": string;
+                    "id"?: string;
+                    "kind": string;
+                    "observed_on": string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "recorded_at"?: string;
+                    "source_ref": string;
+                };
+                Update: {
+                    "connection_id"?: string;
+                    "external_id"?: string;
+                    "id"?: string;
+                    "kind"?: string;
+                    "observed_on"?: string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id"?: string;
+                    "provider"?: string;
+                    "recorded_at"?: string;
+                    "source_ref"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "integration_observations_connection_id_portfolio_id_fkey";
+                        columns: [
+                            "connection_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "integration_connections";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "integration_sync_attempts": {
+                Row: {
+                    "completed_at": string | null;
+                    "connection_id": string;
+                    "cursor_value": string | null;
+                    "error_code": string | null;
+                    "id": string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                    "record_count": number;
+                    "started_at": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "completed_at"?: string | null;
+                    "connection_id": string;
+                    "cursor_value"?: string | null;
+                    "error_code"?: string | null;
+                    "id"?: string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id": string;
+                    "record_count"?: number;
+                    "started_at"?: string;
+                    "status": string;
+                };
+                Update: {
+                    "completed_at"?: string | null;
+                    "connection_id"?: string;
+                    "cursor_value"?: string | null;
+                    "error_code"?: string | null;
+                    "id"?: string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id"?: string;
+                    "record_count"?: number;
+                    "started_at"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "integration_sync_attempts_connection_id_portfolio_id_fkey";
+                        columns: [
+                            "connection_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "integration_connections";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "ledger_accounts": {
                 Row: {
                     "created_at": string;
@@ -1153,6 +1379,16 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "create_integration_connection": {
+                Args: {
+                    "label": string;
+                    "mode": string;
+                    "provider": string;
+                    "scopes": (string)[];
+                    "target": string;
+                };
+                Returns: string;
+            };
             "create_ledger_entity": {
                 Args: {
                     "data": Json;
@@ -1180,10 +1416,50 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "disconnect_integration": {
+                Args: {
+                    "connection": string;
+                    "target": string;
+                };
+                Returns: undefined;
+            };
+            "get_integration_secret": {
+                Args: {
+                    "connection": string;
+                    "target": string;
+                };
+                Returns: {
+                    "ciphertext": string;
+                    "fingerprint": string;
+                    "key_version": number;
+                    "nonce": string;
+                }[];
+            };
             "post_ledger_events": {
                 Args: {
                     "review_job"?: string;
                     "rows": Json;
+                    "target": string;
+                };
+                Returns: number;
+            };
+            "record_integration_attempt": {
+                Args: {
+                    "attempt_status": string;
+                    "connection": string;
+                    "cursor_value": string;
+                    "error_code": string;
+                    "observation_payload": Json;
+                    "record_count": number;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_integration_observations": {
+                Args: {
+                    "connection": string;
+                    "observations": Json;
+                    "observed_on": string;
                     "target": string;
                 };
                 Returns: number;
@@ -1203,6 +1479,17 @@ export type Database = {
                     "target": string;
                 };
                 Returns: string;
+            };
+            "store_integration_secret": {
+                Args: {
+                    "ciphertext": string;
+                    "connection": string;
+                    "fingerprint": string;
+                    "key_version": number;
+                    "nonce": string;
+                    "target": string;
+                };
+                Returns: undefined;
             };
         };
         Enums: {

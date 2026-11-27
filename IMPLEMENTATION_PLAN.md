@@ -67,17 +67,21 @@ Verified with 25 unit tests, 96 real database checks and 3 production-build brow
 
 Boundaries: prices/FX remain sourced manual observations; imports are normalised values-only spreadsheets, not broker-specific/CAS/PDF/OCR parsers. Transfers require explicit paired source/destination data; unpaired withdrawal/deposit inference is not implemented. Lots/disposals are deterministic projections, not separately editable records. Account returns need transfer-date market values; period CAGR is withheld when external flows intervene. Charts use actual stored observations only, not a continuous performance index. Later asset-specific actions/statement formats remain in their approved phases.
 
-## Phase 3 - API integrations (not approved)
+## Phase 3 - API integrations (approved, infrastructure locally verified; live credential verification pending)
 
 Depends on Phase 2.
 
-- [ ] Verify official access, costs, permitted use, read-only scopes, geography/IP requirements and history limits.
-- [ ] Integration Centre: API/import/manual, actual connection verification, scopes, costs, timestamps, freshness, history, errors, counts, reconcile/sync/revoke/disconnect.
-- [ ] Binance direct and CoinDCX adapters with safe balance/trade/fee/deposit/withdrawal-history reads where permitted.
-- [ ] Zerodha/Groww and Vested/INDmoney research; implement permitted APIs or functional export/manual paths.
-- [ ] Encrypted credentials, idempotent paginated sync, checkpoints, quotas, retry/backoff and explicit partial states.
+Authorised by the user's continuation. Live adapters remain disabled until a verifiably read-only credential passes a real retrieval. No paid provider/API or credential is enabled automatically. Provider status, scopes, cost, permissions, freshness and history completeness are reported explicitly; unverified providers use import/manual fallback.
+
+- [x] Verified official access/pricing pages and separate provider scopes/cost/geography/history gates; live status is never inferred.
+- [x] Integration Centre for API/import/manual sources, connection verification state, scopes, timestamps, freshness, errors, counts, sync history and disconnect.
+- [x] Binance, CoinDCX and Zerodha bounded read adapters for balance/holdings reads; no trade/order/cancel/transfer/withdrawal endpoint is implemented.
+- [x] Groww, Vested, INDmoney, CAMS/KFintech/MF Central and AMFI status researched; paid/unverified providers remain explicit import/manual fallback.
+- [x] AES-GCM credential envelopes, redacted fingerprints, rate/timeout/auth/unsafe-key errors, append-only observations/attempts and revocation.
 
 Acceptance: no trading/transfer/withdrawal operations; unsafe keys rejected. Test pagination, expired auth, 429s, duplicates, partial histories and revocation. Real retrieval is required for live-verified status; otherwise label unverified and test fallback.
+
+Locally verified: 33 unit tests, 131 actual PostgreSQL checks and 4 production-build browser tests. Live credential retrieval and provider-side key revocation cannot be verified without user-created read-only credentials and separate network/provider approval. No live provider was marked connected. Groww, Vested and INDmoney remain fallback/unverified; Binance/CoinDCX/Zerodha adapters remain configured until a real read succeeds.
 
 ## Phase 4 - Mutual funds and documents (not approved)
 

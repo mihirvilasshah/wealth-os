@@ -38,6 +38,10 @@ test.afterAll(async () => {
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.integration_observations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.integration_sync_attempts where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.integration_credentials where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.integration_connections where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.ledger_postings where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.transactions where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.import_jobs where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -280,4 +284,56 @@ test("reconciled ledger, reviewed imports, duplicate decisions, explorer and sna
   await replaced.getByText("Manage record", { exact: true }).click();
   await replaced.getByRole("button", { name: "Restore record" }).click();
   await expect(replaced.getByText("This manual aggregate was replaced by a ledger account and cannot be restored")).toBeVisible();
+});
+
+test("integration centre distinguishes live adapters, manual/import sources and unverified providers", async ({ page }) => {
+  test.setTimeout(180000);
+  const email = `integrations-${randomBytes(8).toString("hex")}@example.test`;
+  const password = randomBytes(24).toString("base64url");
+  const invite = await admin.auth.admin.generateLink({ type: "invite", email });
+  expect(invite.error).toBeNull();
+  if (!invite.data.user || !invite.data.properties) throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button", { name: "Set password", exact: true }).click();
+  await page.getByLabel("Portfolio name").fill("Integration verification");
+  await page.getByRole("button", { name: "Create private portfolio" }).click();
+  await page.getByRole("link", { name: "Integrations", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Provider access and source status" })).toBeVisible();
+
+  await page.getByLabel("Provider", { exact: true }).selectOption("vested");
+  await page.getByLabel("Connection label").fill("Vested export fixture");
+  await page.getByRole("radio", { name: "Import: reviewed statements/exports only." }).check();
+  await page.getByRole("button", { name: "Create source record" }).click();
+  await expect(page.getByText(/Connection record created/)).toBeVisible();
+  await expect(page.getByText("Import source", { exact: true }).first()).toBeVisible();
+
+  await page.getByLabel("Provider", { exact: true }).selectOption("manual");
+  await page.getByLabel("Connection label").fill("Manual crypto source");
+  await page.getByRole("radio", { name: "Manual: no credential or network retrieval." }).check();
+  await page.getByRole("button", { name: "Create source record" }).click();
+  await expect(page.getByText(/Connection record created/)).toBeVisible();
+
+  await page.getByLabel("Provider", { exact: true }).selectOption("groww");
+  await page.getByLabel("Connection label").fill("Groww verification");
+  await page.getByRole("radio", { name: "API: only for a provider with a live-adapter designation." }).check();
+  await page.getByRole("checkbox", { name: /I will use only read-only credentials/ }).check();
+  await page.getByRole("button", { name: "Create source record" }).click();
+  await expect(page.getByText("Groww verification", { exact: true })).toHaveCount(0);
+
+  await page.getByLabel("Provider", { exact: true }).selectOption("binance");
+  await page.getByLabel("Connection label").fill("Binance read only");
+  await page.getByRole("radio", { name: "API: only for a provider with a live-adapter designation." }).check();
+  await page.getByRole("checkbox", { name: /I will use only read-only credentials/ }).check();
+  await page.getByRole("button", { name: "Create source record" }).click();
+  await expect(page.getByText(/Connection record created/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Binance read only", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Encrypt & store credentials" })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
 });

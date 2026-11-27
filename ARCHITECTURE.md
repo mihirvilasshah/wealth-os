@@ -4,7 +4,7 @@
 
 Phases 1-2 are implemented and locally verified: Next.js workspace, invite-only Supabase authentication, optional TOTP MFA, portfolio-scoped RLS, manual INR assets/liabilities, append-only dated valuations, archival, audit events, a transaction/FIFO/FX/returns engine, reviewed normalised spreadsheets and combined net worth/allocation.
 
-No live integration, broker-specific/CAS/PDF/OCR document processor, property-comparable engine, advanced analytics, AI or hosted deployment exists. Future designs below are explicitly identified; Phases 3-9 remain approval-gated.
+Phase 3 is approved and in progress. No live integration status is claimed until a server-side real retrieval succeeds. A provider-specific adapter must expose read-only operations only. Broker/API credentials remain server-only and encrypted at rest; unverified connections remain import/manual. No hosted deployment exists. Broker-specific/CAS/PDF/OCR document processing, property-comparable engine, advanced analytics and AI remain later.
 
 The ledger uses immutable dated events and balanced commodity postings, append-only void corrections, per-portfolio serialised validation, derived FIFO lots/disposals and explicit manual-aggregate replacement. Corporate actions specify signed unit adjustments, not inferred ratios. Historical prices/FX are sourced observations; unsupported/missing coverage withholds metrics. Imports stage reviewed, mapped decimal strings and require explicit stable IDs/duplicate decisions.
 
@@ -105,11 +105,11 @@ The private financial-document bucket and folder-based membership policies exist
 
 ## Future provider integration and synchronisation
 
-Provider-independent adapters expose capabilities and reads, never trading/transfer/withdrawal operations. Require verifiable read-only keys; otherwise imports/manual. Mark connected only after authentication plus successful real retrieval.
+Provider-independent adapters expose capabilities and reads, never trading/transfer/withdrawal operations. Binance, CoinDCX and Zerodha have bounded read adapters for account balances or holdings. Groww is not enabled because its published API requires paid/trading scope and safe read-only scope is unverified. Vested and INDmoney remain export/import/manual. Require verifiable read-only keys; otherwise imports/manual. Mark connected only after authentication plus successful real retrieval.
 
-Persist separate attempt/success times, partial completeness, freshness, source/cost/quota information. Use durable database jobs with leases, pagination/checkpoints, bounded batches, idempotency, rate limits and retry/backoff. Preserve last good data with visible warnings. Reconcile imported balances against ledger-derived holdings; never silently overwrite.
+Persist separate attempt/success times, partial completeness, freshness, source/cost/quota information. Current phase stores on-demand attempt/observation history and explicit cursors only; durable queued jobs, provider pagination and automatic ledger reconciliation remain later integration work. Preserve last good data with visible warnings. Reconcile imported balances against ledger-derived holdings only through explicit review; never silently overwrite.
 
-Authenticated encryption protects credentials with a versioned external key; server-only restricted access, revoke/disconnect/rotate workflows. No client secrets or sensitive error/log payloads.
+AES-256-GCM protects credential envelopes with a 32-byte server-only `WEALTHOS_INTEGRATION_KEY` and 64-character SHA-256 fingerprint. Supabase RPCs restrict credential storage/read to AAL-aware portfolio writers; the credential table has no authenticated direct grant/policy. Revoke/disconnect deletes the local envelope and provider-side key authorization must still be performed by the user. No client secrets or sensitive error/log payloads.
 
 ## Future document workflow
 

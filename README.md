@@ -1,8 +1,8 @@
 # WEALTHOS
 
-A private personal wealth workspace. **Phases 1-2** implement invite-only authentication, optional authenticator MFA, manual INR assets/liabilities, an immutable transaction/FIFO/returns/FX engine, reviewed normalised spreadsheet imports and combined recorded net worth.
+A private personal wealth workspace. **Phases 1-3 infrastructure** implements invite-only authentication, optional authenticator MFA, manual INR assets/liabilities, an immutable transaction/FIFO/returns/FX engine, reviewed normalised spreadsheet imports, combined recorded net worth and a read-only provider Integration Centre.
 
-This is not yet the complete investment platform. Live integrations, broker-specific/CAS/PDF/OCR extraction, property comparables, advanced analytics and optional AI belong to later approval-gated phases. No sample holdings or live market data are substituted.
+This is not yet the complete investment platform. Live provider credential retrieval is not claimed without a real successful read. Broker-specific/CAS/PDF/OCR extraction, property comparables, advanced analytics and optional AI belong to later approval-gated phases. No sample holdings or live market data are substituted.
 
 ## Project context
 
@@ -91,6 +91,15 @@ Net worth uses Decimal.js and PostgreSQL `numeric`: non-overlapping manual asset
 Correct a transaction by voiding it and adding its replacement with a new reference. Voids restate effective history, including earlier as-of reports, but preserve original events and previously captured snapshots. Invalid dependent corrections/backdated funding are rejected atomically.
 
 Values/metrics with missing prices or FX are unavailable or explicitly partial. Manual aggregate balances do not establish investment returns. Cost-weighted unrealised return is not a time-weighted portfolio return. Reporting is not a tax calculation.
+
+## Using the Integration Centre
+
+- Open **Integrations** to add a manual source, import source or one of the bounded live-adapter candidates.
+- Binance, CoinDCX and Zerodha have read-only balance/holding adapters. Groww is not live-enabled until strict read-only scope and access are independently verified. Vested/INDmoney and mutual-fund sources use import/manual fallback.
+- Create provider keys without trading, withdrawal or transfer rights. WEALTHOS encrypts credentials with `WEALTHOS_INTEGRATION_KEY`, stores no plaintext credential, and uses no trade/cancel/transfer/withdrawal endpoints.
+- Verify a live candidate only with **Verify & read balances**. A successful provider read creates observed evidence; it does not post buys/sells/deposits or alter net worth.
+- Disconnect deletes the local encrypted envelope. Revoke the provider-side key separately.
+- No provider connection is marked live merely by configuration. Authentication failures, 429 responses, unsafe account modes, missing credentials and empty/partial results remain explicit.
 
 ### Reviewed CSV/XLSX imports
 

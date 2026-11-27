@@ -86,6 +86,14 @@ Net worth uses Decimal.js and PostgreSQL `numeric`: non-overlapping manual asset
 - Add EPF/NPS/PPF/other retirement accounts and record employee/employer/government/other contributions, interest, withdrawals and maturity/distributions.
 - Add sourced dated retirement balances. Missing passbook/statement values remain unavailable; no login, OTP, PIN or password is collected or inferred.
 
+## Using optional AI
+
+- AI is off unless `AI_ENABLED=true`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and allowed server limits are configured.
+- Open **AI assistant** and grant explicit consent for only the known portfolio-summary/coverage/allocation scope.
+- The assistant receives deterministic local context, never SQL or mutation tools, and cannot execute trades or invent missing values.
+- WEALTHOS records provider/model/request/response character counts and tool/status/error codes, not prompt or response contents.
+- Missing keys, provider failures and revoked consent keep the app usable and show explicit safe errors.
+
 ## Using other assets and analytics
 
 - Open **Other assets** for gold/silver/SGB, fixed/RD/bond/government/banking/cash and personal-use/business/art/collectible/vehicle records.
@@ -155,7 +163,7 @@ npm run test:e2e
 
 Start local Supabase first. Browser tests use the **production build**, start/stop their own Next.js server, create synthetic identities through the local Auth admin API and clean up only those exact identities. They are hard-guarded to `127.0.0.1:54321` and `supabase_db_WealthOS`; never repoint these tests at hosted data. Traces/screenshots are disabled because tests exercise invitation/password/MFA secrets.
 
-SQL tests run in rolled-back transactions. Current verification: 47 unit tests, 226 real PostgreSQL checks and 8 production-build browser tests, plus clean lint/type/build. Coverage includes reference/edge-case XIRR, FIFO/transfers/FX, parser bounds, RLS, balanced/immutable postings, atomic imports, integrations, mutual funds, alternatives/retirement, real estate and other-assets/alerts/analytics.
+SQL tests run in rolled-back transactions. Current verification: 50 unit tests, 246 real PostgreSQL checks and 9 production-build browser tests, plus clean lint/type/build. Coverage includes reference/edge-case XIRR, FIFO/transfers/FX, parser bounds, RLS, balanced/immutable postings, atomic imports, integrations, mutual funds, alternatives/retirement, real estate, other-assets/alerts/analytics and AI-off/consent/adapter boundaries.
 
 Regenerate database types after schema changes using `npm run db:types`. The generated numeric `amount` type is not an invitation to read money as a JavaScript number: read `amount_text` and use string-valued RPC inputs.
 

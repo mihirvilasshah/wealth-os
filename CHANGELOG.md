@@ -2,6 +2,24 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 8 optional AI assistant
+
+### Added
+- Opt-in Gemini/Groq OpenAI-compatible server adapter with server-only key/base URL/model configuration.
+- Explicit consent/revoke, allowed portfolio-summary/coverage/allocation scope and redacted usage history.
+- Daily usage checks, prompt/response limits, timeout/rate/auth/provider errors and no fallback provider.
+- Allowlisted deterministic context tools only: known net worth, ledger snapshot and coverage status.
+
+### Safety boundaries
+- AI is disabled unless `AI_ENABLED=true`, provider/key/model are configured and portfolio consent is active.
+- No prompt or response text is persisted. No SQL, mutation, trade or direct market tool exists.
+- Financial totals and missing coverage are computed locally; the model cannot rewrite or invent them.
+- No live AI provider/key was configured or called during verification.
+
+### Verification
+- 50 unit tests in 12 files, 246 actual PostgreSQL checks and 9 production-build Edge browser tests pass.
+- Browser verification confirms the AI page stays off and no prompt button appears without configuration/consent.
+- Lint, strict TypeScript, production build and runtime npm audit pass.
 ## 2026-11-27 - Phase 7 other assets and analytics
 
 ### Added

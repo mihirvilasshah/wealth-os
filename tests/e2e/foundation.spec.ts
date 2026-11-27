@@ -45,6 +45,8 @@ test.afterAll(async () => {
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.ai_usage where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.ai_consent where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.portfolio_alerts where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.portfolio_alert_preferences where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.other_asset_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -636,4 +638,27 @@ test("mutual-fund schemes, folios, NAV, transactions and document staging persis
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+});
+
+test("AI assistant stays off and refuses prompts without consent or server configuration", async ({ page }) => {
+  test.setTimeout(180000);
+  const email=`ai-${randomBytes(8).toString("hex")}@example.test`;
+  const password=randomBytes(24).toString("base64url");
+  const invite=await admin.auth.admin.generateLink({type:"invite",email});
+  expect(invite.error).toBeNull();
+  if(!invite.data.user||!invite.data.properties)throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button",{name:"Set password",exact:true}).click();
+  await page.getByLabel("Portfolio name").fill("AI verification");
+  await page.getByRole("button",{name:"Create private portfolio"}).click();
+  await page.getByRole("link",{name:"AI assistant",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"AI context assistant",exact:true})).toBeVisible();
+  await expect(page.getByText(/AI is off or server configuration is incomplete/)).toBeVisible();
+  await expect(page.getByRole("button",{name:"Send bounded prompt"})).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze()).violations).toEqual([]);
 });

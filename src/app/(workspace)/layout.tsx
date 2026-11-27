@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes, House, Gauge } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, ShieldCheck, WalletCards, BookOpen, ChartNoAxesCombined, FileInput, PlugZap, Landmark, Boxes, House, Gauge, Sparkles } from "lucide-react";
 import { requireAssuredUser } from "@/lib/auth";
 import { ThemeControls } from "@/components/theme-provider";
 import { signOut } from "@/app/login/actions";
@@ -11,7 +11,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
   await requireAssuredUser();
   return <div className="min-h-screen lg:grid lg:grid-cols-[244px_1fr]">
     <a href="#main" className="sr-only z-50 bg-card p-4 focus:not-sr-only focus:fixed">Skip to main content</a>
-    <aside className="border-b bg-card p-5 lg:sticky lg:top-0 lg:h-screen lg:border-r lg:border-b-0 lg:p-7">
+    <aside className="border-b bg-card p-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-r lg:border-b-0 lg:p-7">
       <Link href="/" className="flex items-center gap-3 text-xl font-extrabold tracking-widest"><span className="rounded-lg bg-primary p-2 text-primary-foreground"><ArrowUpRight aria-hidden="true" size={20} /></span>WEALTHOS</Link>
       <p className="mt-2 text-xs text-muted-foreground">Your wealth, in focus.</p>
       <nav aria-label="Main navigation" className="mt-6 flex flex-wrap gap-2 lg:mt-12 lg:flex-col lg:gap-3">
@@ -26,6 +26,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         <Link href="/real-estate" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><House size={18} aria-hidden="true" />Real estate</Link>
         <Link href="/other-assets" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><WalletCards size={18} aria-hidden="true" />Other assets</Link>
         <Link href="/analytics" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Gauge size={18} aria-hidden="true" />Analytics</Link>
+        <Link href="/ai" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><Sparkles size={18} aria-hidden="true" />AI assistant</Link>
         <Link href="/security" className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-muted"><ShieldCheck size={18} aria-hidden="true" />Security</Link>
       </nav>
       <div className="mt-8 hidden space-y-3 rounded-xl bg-muted p-4 text-xs text-muted-foreground lg:block">

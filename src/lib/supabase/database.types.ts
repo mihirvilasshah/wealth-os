@@ -29,6 +29,98 @@ export type Database = {
     };
     "public": {
         Tables: {
+            "ai_consent": {
+                Row: {
+                    "consented_at": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "revoked_at": string | null;
+                    "scope": (string)[];
+                };
+                ComputedFields: never;
+                Insert: {
+                    "consented_at"?: string;
+                    "id"?: string;
+                    "portfolio_id": string;
+                    "provider": string;
+                    "revoked_at"?: string | null;
+                    "scope"?: (string)[];
+                };
+                Update: {
+                    "consented_at"?: string;
+                    "id"?: string;
+                    "portfolio_id"?: string;
+                    "provider"?: string;
+                    "revoked_at"?: string | null;
+                    "scope"?: (string)[];
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "ai_consent_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: true;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "ai_usage": {
+                Row: {
+                    "created_at": string;
+                    "error_code": string | null;
+                    "id": string;
+                    "model": string;
+                    "portfolio_id": string;
+                    "prompt_chars": number;
+                    "provider": string;
+                    "response_chars": number;
+                    "status": string;
+                    "tool_names": (string)[];
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "error_code"?: string | null;
+                    "id"?: string;
+                    "model": string;
+                    "portfolio_id": string;
+                    "prompt_chars": number;
+                    "provider": string;
+                    "response_chars"?: number;
+                    "status": string;
+                    "tool_names"?: (string)[];
+                };
+                Update: {
+                    "created_at"?: string;
+                    "error_code"?: string | null;
+                    "id"?: string;
+                    "model"?: string;
+                    "portfolio_id"?: string;
+                    "prompt_chars"?: number;
+                    "provider"?: string;
+                    "response_chars"?: number;
+                    "status"?: string;
+                    "tool_names"?: (string)[];
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "ai_usage_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
             "alternative_events": {
                 Row: {
                     "amount": number;
@@ -3637,6 +3729,13 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "ai_usage_allowed": {
+                Args: {
+                    "request_limit": number;
+                    "target": string;
+                };
+                Returns: boolean;
+            };
             "capture_portfolio_snapshot": {
                 Args: {
                     "snapshot_date": string;
@@ -3792,6 +3891,13 @@ export type Database = {
                     "nonce": string;
                 }[];
             };
+            "grant_ai_consent": {
+                Args: {
+                    "provider": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "post_ledger_events": {
                 Args: {
                     "review_job"?: string;
@@ -3799,6 +3905,19 @@ export type Database = {
                     "target": string;
                 };
                 Returns: number;
+            };
+            "record_ai_usage": {
+                Args: {
+                    "error_code": string;
+                    "model": string;
+                    "prompt_chars": number;
+                    "provider": string;
+                    "response_chars": number;
+                    "status": string;
+                    "target": string;
+                    "tool_names": (string)[];
+                };
+                Returns: boolean;
             };
             "record_alternative_event": {
                 Args: {
@@ -3982,6 +4101,12 @@ export type Database = {
                     "target": string;
                 };
                 Returns: string;
+            };
+            "revoke_ai_consent": {
+                Args: {
+                    "target": string;
+                };
+                Returns: undefined;
             };
             "save_alert_preferences": {
                 Args: {

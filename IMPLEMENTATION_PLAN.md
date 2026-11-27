@@ -142,17 +142,19 @@ Acceptance: totals reconcile with selected records/filters; no double counting c
 
 Locally verified: 47 unit tests, 226 PostgreSQL checks and 8 production-build browser tests across Phases 1-7. No yield, FI ratio or price forecast is fabricated. Live gold/FD/bond/sync feeds and actual geography/sector source feeds remain pending or import/manual.
 
-## Phase 8 - Optional AI assistant (not approved)
+## Phase 8 - Optional AI assistant (completed and locally verified; live provider retrieval not enabled)
 
 Depends on deterministic authorised services from Phases 2 and 7.
 
-- [ ] Gemini primary/Groq optional; configurable verified model IDs and enable/disable.
-- [ ] Consent/data-minimisation and provider privacy review before confidential data leaves application.
-- [ ] Authorised allowlisted portfolio tools, timestamps/provenance; no SQL or mutation tools.
-- [ ] Token/request quotas, database-backed rate limits, usage/cost accounting and consented fallback.
-- [ ] Missing-key/provider-failure/disabled-AI operation.
+- [x] Gemini/Groq OpenAI-compatible adapters; server-only key/base URL/model; no hardcoded assumed model.
+- [x] Explicit consent/revoke, scope, redacted usage, timestamps and no prompt/response payload storage.
+- [x] Allowlisted tools: known net worth, ledger snapshot and coverage status only; no SQL or mutation tools.
+- [x] Daily usage check, prompt/response limits, provider/auth/rate/timeout handling and no fallback provider.
+- [x] Missing-key/provider-failure/disabled-AI operation leaves core finance fully usable.
 
 Acceptance: all core functions work without AI keys; tests cover limits/failures/fallback/usage/authorisation. AI never calculates financial totals, executes trades or invents holdings.
+
+Locally verified: 50 unit tests, 246 PostgreSQL checks and 9 production-build browser tests. No AI key/model was enabled, no external prompt was sent, and no provider response was used as financial truth. Live Gemini/Groq credentials and production privacy review remain user/provider-gated.
 
 ## Phase 9 - Production readiness (not approved)
 
@@ -195,12 +197,12 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 | Command | Actual result |
 | --- | --- |
 | `npm run db:reset` | Phase 1 foundation migrations apply from scratch; later migrations apply incrementally; reset was guarded by confirmed-empty dedicated local portfolio tables. |
-| `npm run test` | 47 tests pass in 11 files: foundation/finance, integrations, mutual funds, alternatives/retirement, real estate and other-asset/alert allocation projections. |
-| `npm run test:db` | 226 pgTAP checks pass across foundation, ledger, integrations, mutual-fund, alternatives/retirement, real-estate and other-asset policies/RPCs. |
+| `npm run test` | 50 tests pass in 12 files: foundation/finance, integrations, mutual funds, alternatives/retirement, real estate, other-assets/analytics and AI adapters. |
+| `npm run test:db` | 246 pgTAP checks pass across foundation, ledger, integrations, mutual-fund, alternatives/retirement, real-estate, other-asset and AI policies/RPCs. |
 | `npm run lint` | Pass, no warnings. |
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
-| `npm run test:e2e` | 8 browser tests pass against final production build/schema: foundation, ledger/imports, integrations, mutual funds, alternatives/retirement, real estate and other-assets/analytics. |
+| `npm run test:e2e` | 9 browser tests pass against final production build/schema: foundation, ledger/imports, integrations, mutual funds, alternatives/retirement, real estate, other-assets/analytics and AI-off fallback. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.

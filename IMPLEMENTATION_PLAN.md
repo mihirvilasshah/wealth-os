@@ -165,7 +165,7 @@ Depends on all prior approved phase gates.
 - [x] Accessibility, keyboard, themes, mobile/tablet/desktop and scrollable navigation/browser tests.
 - [x] Vercel app deployment (production READY, `/login` HTTP 200) with public Supabase env and site URL configured.
 - [x] Hosted migrations applied (25 of 25; remote dry run reports up to date).
-- [ ] Hosted Auth (signup disabled, TOTP, redirect/site URL) and real Auth/MFA/restore verification remain pending.
+- [ ] Hosted Auth: public signup disabled (verified). Owner invite, token-hash Invite/Reset templates (custom SMTP required) and real Auth/MFA/restore verification remain pending.
 - [x] Privacy-preserving redacted AI/provider usage, safe error handling and explicit free-tier/outage limitations.
 - [x] Authenticated JSON export, offline guidance, DB/document recovery runbook and guarded local restore drill.
 - [x] README/deployment documentation and mandatory project documents accurate.

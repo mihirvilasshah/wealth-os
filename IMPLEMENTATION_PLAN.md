@@ -1,0 +1,198 @@
+# WEALTHOS implementation plan
+
+## Objective and current status
+
+Build a private, production-ready personal wealth and investment command centre using actual stored data, deterministic decimal calculations, secure integrations and transparent provenance.
+
+The original specification is preserved in [PROMPT.md](PROMPT.md). Development is incremental; each phase requires approval before it starts. Only documentation and Phase 1 are currently approved. No application functionality has been implemented or verified yet.
+
+## Operating decisions
+
+- Invite-only single owner initially; portfolio membership supports family roles later.
+- Next.js App Router, React, strict TypeScript, Tailwind, shadcn/ui, Lucide, Recharts, React Hook Form, Zod, Supabase PostgreSQL/Auth/Storage and Decimal.js.
+- Core operation has no mandatory paid API or AI dependency. Free-tier limits may require on-demand refresh and local/on-demand document processing.
+- INR reporting preserves original currencies. Missing prices, costs or FX produce coverage warnings and unavailable affected metrics, never invented zero values.
+- FIFO reporting for supported securities/crypto, explicit lots where reliable statements supply them; document asset-specific exceptions. Not a tax-filing service.
+- Only verifiably read-only integration credentials are acceptable. Import/manual fallback otherwise.
+- Document-only passwords may be processed transiently, never stored/logged. Never collect financial-account passwords, OTPs or PINs.
+- No production fixture holdings or fabricated integration/connection status.
+
+## Documentation-first prerequisite
+
+- [x] Inspect repository: only original brief existed; clean worktree.
+- [x] Establish nine-phase roadmap and architecture proposal.
+- [ ] Create, review and commit all four mandatory project documents before feature implementation.
+- [ ] Keep completed work, test evidence, blockers and deployment status accurate.
+
+## Phase 1 - Foundation (approved, pending)
+
+Dependencies: documentation committed; compatible toolchain; real local Supabase or dedicated test project.
+
+- [ ] Configure Next.js, strict TypeScript, Tailwind, shadcn/ui and UI dependencies.
+- [ ] Configure unit, browser and SQL/RLS tests, lint and production build.
+- [ ] Add environment validation, secret ignores and placeholder-only environment example.
+- [ ] Add foundational migrations: profiles, portfolios, members, categories, manual assets/liabilities, dated valuations and audit events.
+- [ ] Enforce ownership constraints, invite-only auth, SSR session protection and tested RLS.
+- [ ] Configure private document-storage policy baseline.
+- [ ] Implement accessible responsive navigation, light/dark/system themes and empty/error/loading states.
+- [ ] Implement persistent manual assets/liabilities, corrections, archival and provenance.
+- [ ] Implement decimal net worth and genuine-data dashboard with freshness/coverage.
+- [ ] Run tests, lint, TypeScript, build and actual local database/browser verification.
+- [ ] Update documentation and report results before requesting Phase 2 approval.
+
+Acceptance:
+- Fresh migration reset succeeds; unauthenticated/cross-user access and ownership escalation fail.
+- Invited owner can authenticate, log out and persist/reload asset and liability records.
+- Decimal fixture: `100000.10 + 25000.20 - 20000.05 = 105000.25`.
+- Missing valuations are not zero; known subtotals are labelled incomplete. Unsupported return metrics are unavailable.
+- Theme/mobile/keyboard checks pass; production contains no fixture finance values.
+- All relevant tests/lint/type/build checks pass. Real DB verification cannot be replaced by mock auth.
+
+## Phase 2 - Portfolio engine (not approved)
+
+Depends on Phase 1.
+
+- [ ] Canonical instruments, platform accounts, immutable ledger legs, FIFO lots, disposals and reconciliation.
+- [ ] Contributions/withdrawals, SIPs, partial redemptions, dividends/interest, fees and corporate actions.
+- [ ] Decimal XIRR/CAGR/absolute/annualised/weighted and realised/unrealised reporting.
+- [ ] Historical FX, prices, snapshots and explicit historical coverage.
+- [ ] Staged CSV/XLSX mapping, corrections, duplicate review and atomic confirmed imports.
+- [ ] Explorer search/filter/sort/group, asset details, transactions and historical charts.
+
+Acceptance: monetary fixtures agree to minor units; reference XIRR agrees within `1e-8` with scale-aware residual tests; no-root/multiple-root outcomes explicit. Repeated/overlapping imports are idempotent without collapsing legitimate identical trades. Binance/CoinDCX transfers preserve cost basis and consolidated wealth, with explicit fees/unmatched legs. Do not count cash deposits, purchases and snapshot holdings repeatedly.
+
+## Phase 3 - API integrations (not approved)
+
+Depends on Phase 2.
+
+- [ ] Verify official access, costs, permitted use, read-only scopes, geography/IP requirements and history limits.
+- [ ] Integration Centre: API/import/manual, actual connection verification, scopes, costs, timestamps, freshness, history, errors, counts, reconcile/sync/revoke/disconnect.
+- [ ] Binance direct and CoinDCX adapters with safe balance/trade/fee/deposit/withdrawal-history reads where permitted.
+- [ ] Zerodha/Groww and Vested/INDmoney research; implement permitted APIs or functional export/manual paths.
+- [ ] Encrypted credentials, idempotent paginated sync, checkpoints, quotas, retry/backoff and explicit partial states.
+
+Acceptance: no trading/transfer/withdrawal operations; unsafe keys rejected. Test pagination, expired auth, 429s, duplicates, partial histories and revocation. Real retrieval is required for live-verified status; otherwise label unverified and test fallback.
+
+## Phase 4 - Mutual funds and documents (not approved)
+
+Depends on Phases 2-3.
+
+- [ ] MF Central official partner eligibility/consent/fees/docs research; no assumed public API.
+- [ ] CAMS/KFintech/CAS and Groww Mutual Funds/FundzBazar source mapping, canonical scheme/ISIN/folio ownership.
+- [ ] Permitted AMFI NAV retrieval with source dates and freshness.
+- [ ] Private PDF/CSV/XLSX/JPG/PNG ingestion; deterministic parsing/OCR, identification and normalisation.
+- [ ] Manual preview/correction/confirmation, deduplication, atomic import and history.
+- [ ] Transient document decryption, size/page limits, retention and safe failure recovery.
+
+Acceptance: tested document variants identified; malformed/unsupported files fail explicitly or use manual mapping. No unverified extraction writes. Cross-statement folios do not duplicate holdings. Free-host limits respected with approved local/on-demand path.
+
+## Phase 5 - Alternatives and retirement (not approved)
+
+Depends on Phases 2 and 4.
+
+- [ ] AIF, private equity, venture debt, asset-backed and unlisted products.
+- [ ] Groww AIF, Precize (Leadoff), Amplio (Tyke), Grip Invest source support.
+- [ ] EPF/NPS/PPF contributions, employer components, interest, valuations, maturity and distributions.
+- [ ] Research authorised access; implement import/manual paths and documents where unavailable.
+
+Acceptance: contributions/distributions reconcile without duplicating reported balances; valuation freshness and missing history explicit; no login scraping.
+
+## Phase 6 - Real estate (not approved)
+
+Depends on Phases 1-2 and document infrastructure.
+
+- [ ] Property details/types, carpet/built-up area, acquisition costs and improvements.
+- [ ] Loans/EMIs, rent, maintenance and property equity.
+- [ ] Sourced comparable records: manual/broker/actual transactions/government/licensed feeds.
+- [ ] Transparent deterministic matching/adjustments, conservative/median/optimistic values, price/area, confidence and history.
+- [ ] Preserve manually verified overrides; separate asking from transacted prices.
+
+Acceptance: test area conversion/basis compatibility, comparable selection/outliers, insufficient data, valuation ranges, overrides and loans. Count property liabilities exactly once. No unauthorised portal scraping or fabricated confidence.
+
+## Phase 7 - Other assets, analytics and alerts (not approved)
+
+Depends on Phases 2, 5 and 6.
+
+- [ ] Gold/silver/SGBs, FDs/RDs, government securities/T-bills/corporate bonds, banking/cash.
+- [ ] Insurance value, business/art/collectibles/vehicles and custom categories.
+- [ ] Distinguish investments from depreciating personal-use assets.
+- [ ] Complete dashboard/explorer filters and growth/allocation/contribution/income/P&L/comparison charts.
+- [ ] Geography/currency/sector/market-cap/concentration/diversification/passive-income analysis.
+- [ ] Labelled net-worth/FI/retirement/contribution projections and assumptions.
+- [ ] Configurable in-app price/allocation/maturity/property/sync/staleness alerts and preferences.
+
+Acceptance: totals reconcile with selected records/filters; no double counting cash/liquid funds. Unknown classifications visible. Projections are not guarantees. Test deduplicated alerts and responsive/a11y behaviour.
+
+## Phase 8 - Optional AI assistant (not approved)
+
+Depends on deterministic authorised services from Phases 2 and 7.
+
+- [ ] Gemini primary/Groq optional; configurable verified model IDs and enable/disable.
+- [ ] Consent/data-minimisation and provider privacy review before confidential data leaves application.
+- [ ] Authorised allowlisted portfolio tools, timestamps/provenance; no SQL or mutation tools.
+- [ ] Token/request quotas, database-backed rate limits, usage/cost accounting and consented fallback.
+- [ ] Missing-key/provider-failure/disabled-AI operation.
+
+Acceptance: all core functions work without AI keys; tests cover limits/failures/fallback/usage/authorisation. AI never calculates financial totals, executes trades or invents holdings.
+
+## Phase 9 - Production readiness (not approved)
+
+Depends on all prior approved phase gates.
+
+- [ ] Full regression, dedicated independent security review and critical issue resolution.
+- [ ] Auth/MFA/session/RLS/storage/credential/file/job/header/log/dependency hardening.
+- [ ] Accessibility, keyboard, themes, mobile/tablet/desktop and realistic-volume performance.
+- [ ] Vercel deployment, production migrations/env, safe schedules and bounded/local background strategy.
+- [ ] Privacy-preserving error monitoring, quota/outage runbooks and free-tier limitations.
+- [ ] User-controlled backup/export, encrypted offline guidance, DB/document recovery and restore drill.
+- [ ] README/deployment documentation and all four project documents accurate.
+- [ ] Verify every final acceptance criterion against evidence.
+
+Acceptance: all relevant suites/build pass; authorised Vercel deployment verified with actual auth/persistent data and optional keys absent; safe restore drill succeeds; no critical known security/arithmetic/integrity issues. Missing credentials/deployment access remain blockers.
+
+## External limitations and initial research
+
+Revalidate before implementing providers. Research does not grant account access or licensing.
+
+| Provider | Finding / required gate |
+| --- | --- |
+| Zerodha | [Pricing](https://zerodha.com/products/api/): free Personal portfolio access; live/history Connect INR 500/month. Read-only credential scope not established; import fallback unless verified. |
+| Groww | [API](https://groww.in/trade-api): INR 499 + taxes/month. No paid access without approval; verify safe scopes. |
+| Binance | [Quick start](https://developers.binance.com/en/docs/products/common/sapi/quick-start): reading permission documented. Verify actual key, geography, hosting/IP restrictions and history. |
+| CoinDCX | [Reference](https://docs.coindcx.com/): signed balances/trades documented; strict read-only scopes and complete history still unverified. |
+| MF Central | [Official site](https://www.mfcentral.com/) confirms consolidation, not open/free developer entitlement. Obtain official partner/consent/fee details; CAS fallback. |
+| AMFI | [NAV downloads](https://www.amfiindia.com/net-asset-value) published; verify permitted automation and mapping. |
+| US/alternatives/retirement | No unrestricted portfolio APIs verified; research individually, provide import/manual paths. |
+| Property | No licensed public comparable feeds verified; manual/broker/authorised government records first. |
+| FX | [Frankfurter](https://frankfurter.dev/) candidate for historical FX; verify API/source/licensing and decimals. |
+| Vercel | [Hobby cron](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing) daily only; cannot promise unattended 5-15 minute refresh. |
+| Supabase | [Free tier](https://supabase.com/pricing) has quotas/inactivity pauses; paid backups/uptime not assumed. |
+| AI | Verify model availability, free limits and privacy terms in Phase 8; no hardcoded assumed-free model. |
+
+## Testing and deployment status
+
+- Tests: not configured or executed.
+- Lint / TypeScript / build: not configured or executed.
+- Database: not provisioned or migrated.
+- Deployment: not configured or deployed.
+- Initial environment check: Node `v26.13.0`, npm `11.20.0`; Docker executable exists but daemon was not running. Verify supported Node runtime before scaffolding.
+
+## Blockers / decisions
+
+- Start a safe local Supabase test stack or obtain dedicated non-production project access; never test destructive migrations against production.
+- Production provisioning, invitations, environment configuration and Vercel access need authorised user accounts; never request secrets in chat.
+- Live integration verification needs user-created strictly read-only credentials through secure configuration.
+- Document format coverage needs synthetic/sanitised fixtures; do not claim universal statement support.
+- Provider access/cost/licensing and free-tier quotas must be rechecked at their phase gates.
+
+## Credit management
+
+Envelopes: P1 300, P2 500, P3 450, P4 350, P5 200, P6 250, P7 250, P8 200, P9 500; total 3,000.
+
+Actual billed usage/remaining credits are unknown, not zero. User supplies billing checkpoints if telemetry is unavailable. Review at 2,100; prioritise essentials at 2,400; stop optional work for approval at 2,700; stop AI implementation at 3,000 for explicit approval before any extension toward 3,500. Never purchase credits or enable paid services automatically.
+
+Fusion/Auto selection depends on client availability; never claim an unobserved model/orchestrator or invent credit costs. Prefer direct bounded tasks; independent review is for meaningful financial/security changes.
+
+## Maintenance and reporting
+
+After each task: update checkboxes, actual architecture, chronological changes, tests and blockers. After each phase report completed/pending work, exact test results, deployment status, usage visibility and next recommendation; obtain approval before the next phase. Never mark an unverified task complete.

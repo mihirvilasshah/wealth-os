@@ -17,7 +17,9 @@ Only actual changes are recorded. Planned features and unexecuted tests are not 
 - Lint, strict TypeScript, production build and runtime npm audit pass.
 
 ### Remaining blockers
-- No Vercel or hosted Supabase deployment, real hosted Auth/MFA recovery drill or independent third-party security review.
+- Vercel production deployment of the Next.js app (project `wealth-os`, `https://wealth-os-liard.vercel.app`) with public Supabase URL, publishable key and site URL. Verified: deployment READY; `/login` HTTP 200.
+- No hosted Supabase migrations, hosted Auth configuration (public signup currently enabled), real hosted Auth/MFA recovery drill or independent third-party security review.
+- Vercel Deployment Protection is enabled; a CLI automation bypass secret was created during verification and still needs manual revocation.
 - No live provider, paid API or AI credential was enabled.
 ## 2026-11-27 - Phase 8 optional AI assistant
 

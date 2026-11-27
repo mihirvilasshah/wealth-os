@@ -163,7 +163,8 @@ Depends on all prior approved phase gates.
 - [x] Full local regression, security configuration review and critical issue resolution.
 - [x] Auth/MFA/session/RLS/storage/credential/file/job/header/log/dependency hardening implemented and tested locally.
 - [x] Accessibility, keyboard, themes, mobile/tablet/desktop and scrollable navigation/browser tests.
-- [ ] Vercel deployment, hosted migrations/env and real Auth/MFA/restore verification; credentials/access absent.
+- [x] Vercel app deployment (production READY, `/login` HTTP 200) with public Supabase env and site URL configured.
+- [ ] Hosted migrations, hosted Auth (signup disabled, TOTP, redirect/site URL) and real Auth/MFA/restore verification remain pending explicit approval.
 - [x] Privacy-preserving redacted AI/provider usage, safe error handling and explicit free-tier/outage limitations.
 - [x] Authenticated JSON export, offline guidance, DB/document recovery runbook and guarded local restore drill.
 - [x] README/deployment documentation and mandatory project documents accurate.

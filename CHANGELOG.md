@@ -2,6 +2,23 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 5 alternatives and retirement
+
+### Added
+- Alternative investment records for AIF, private equity, venture debt, asset-backed, unlisted and other holdings.
+- Capital calls/contributions, distributions, income, fees and append-only alternative valuations with stable references.
+- EPF/NPS/PPF/other retirement accounts, contribution components, interest, withdrawals/maturity/distributions and dated balances.
+- Deterministic projections and missing valuation/balance coverage.
+
+### Provider boundaries
+- Groww AIF, Precize, Amplio and Grip sources remain manual/import-gated; no unverified API or login scraping.
+- EPF/NPS/PPF official passbooks/statements require manual sourced entries or later authorised integrations.
+- No OTP, PIN, password or account-login field is collected. No return, yield or future balance is inferred.
+
+### Verification
+- 41 unit tests in 9 files, 186 actual PostgreSQL checks and 6 production-build Edge browser tests pass.
+- Browser coverage includes foundation, ledger/imports, integrations, mutual funds and alternatives/retirement.
+- Lint, strict TypeScript and production build pass; runtime npm audit reports 0 vulnerabilities.
 ## 2026-11-27 - Phase 4 mutual funds and documents
 
 ### Added

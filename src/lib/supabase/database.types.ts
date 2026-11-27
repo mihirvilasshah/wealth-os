@@ -29,6 +29,183 @@ export type Database = {
     };
     "public": {
         Tables: {
+            "alternative_events": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "id": string;
+                    "investment_id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "investment_id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "investment_id"?: string;
+                    "kind"?: string;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_events_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investment_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "alternative_events_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "alternative_investments": {
+                Row: {
+                    "commitment": number;
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "issuer": string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "commitment"?: number;
+                    "created_at"?: string;
+                    "currency": string;
+                    "id"?: string;
+                    "issuer": string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "commitment"?: number;
+                    "created_at"?: string;
+                    "currency"?: string;
+                    "id"?: string;
+                    "issuer"?: string;
+                    "kind"?: string;
+                    "name"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_investments_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "alternative_valuations": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "investment_id": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "investment_id": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "investment_id"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_valuations_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investment_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "alternative_valuations_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "asset_categories": {
                 Row: {
                     "id": string;
@@ -1204,6 +1381,157 @@ export type Database = {
                 Relationships: [
                 ];
             };
+            "retirement_accounts": {
+                Row: {
+                    "account_identifier": string;
+                    "created_at": string;
+                    "id": string;
+                    "institution": string;
+                    "kind": string;
+                    "name": string;
+                    "opened_on": string | null;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_identifier": string;
+                    "created_at"?: string;
+                    "id"?: string;
+                    "institution": string;
+                    "kind": string;
+                    "name": string;
+                    "opened_on"?: string | null;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "account_identifier"?: string;
+                    "created_at"?: string;
+                    "id"?: string;
+                    "institution"?: string;
+                    "kind"?: string;
+                    "name"?: string;
+                    "opened_on"?: string | null;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "retirement_accounts_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "retirement_balance_observations": {
+                Row: {
+                    "account_id": string;
+                    "amount": number;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id": string;
+                    "amount": number;
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "account_id"?: string;
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "retirement_balance_observations_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "retirement_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "retirement_events": {
+                Row: {
+                    "account_id": string;
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id": string;
+                    "amount": number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "account_id"?: string;
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "id"?: string;
+                    "kind"?: string;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "retirement_events_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "retirement_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "transactions": {
                 Row: {
                     "account_id": string;
@@ -1372,6 +1700,183 @@ export type Database = {
             };
         };
         Views: {
+            "alternative_event_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "id": string;
+                    "investment_id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "investment_id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "investment_id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_events_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investment_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "alternative_events_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "alternative_investment_entries": {
+                Row: {
+                    "commitment": string | null;
+                    "created_at": string;
+                    "currency": string;
+                    "id": string;
+                    "issuer": string;
+                    "kind": string;
+                    "name": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "commitment"?: never;
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "id"?: string | null;
+                    "issuer"?: string | null;
+                    "kind"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Update: {
+                    "commitment"?: never;
+                    "created_at"?: string | null;
+                    "currency"?: string | null;
+                    "id"?: string | null;
+                    "issuer"?: string | null;
+                    "kind"?: string | null;
+                    "name"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "status"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_investments_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "alternative_valuation_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "investment_id": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "investment_id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "investment_id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "alternative_valuations_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investment_entries";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "alternative_valuations_investment_id_portfolio_id_fkey";
+                        columns: [
+                            "investment_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "alternative_investments";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "current_asset_valuations": {
                 Row: {
                     "amount_text": string | null;
@@ -1608,6 +2113,105 @@ export type Database = {
                     }
                 ];
             };
+            "retirement_balance_entries": {
+                Row: {
+                    "account_id": string;
+                    "amount": string | null;
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "retirement_balance_observations_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "retirement_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "retirement_event_entries": {
+                Row: {
+                    "account_id": string;
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "id": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Update: {
+                    "account_id"?: string | null;
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "id"?: string | null;
+                    "kind"?: string | null;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "retirement_events_account_id_portfolio_id_fkey";
+                        columns: [
+                            "account_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "retirement_accounts";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "transaction_entries": {
                 Row: {
                     "account_id": string;
@@ -1775,6 +2379,18 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "create_alternative_investment": {
+                Args: {
+                    "commitment": string;
+                    "currency": string;
+                    "issuer": string;
+                    "kind": string;
+                    "name": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "create_integration_connection": {
                 Args: {
                     "label": string;
@@ -1835,6 +2451,18 @@ export type Database = {
                 };
                 Returns: string;
             };
+            "create_retirement_account": {
+                Args: {
+                    "account_identifier": string;
+                    "institution": string;
+                    "kind": string;
+                    "name": string;
+                    "opened_on": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "disconnect_integration": {
                 Args: {
                     "connection": string;
@@ -1861,6 +2489,29 @@ export type Database = {
                     "target": string;
                 };
                 Returns: number;
+            };
+            "record_alternative_event": {
+                Args: {
+                    "amount": string;
+                    "external_id": string;
+                    "fee": string;
+                    "investment": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_alternative_valuation": {
+                Args: {
+                    "amount": string;
+                    "effective_on": string;
+                    "investment": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
             };
             "record_integration_attempt": {
                 Args: {
@@ -1911,6 +2562,29 @@ export type Database = {
                     "source": string;
                     "target": string;
                     "units": string;
+                };
+                Returns: string;
+            };
+            "record_retirement_balance": {
+                Args: {
+                    "account": string;
+                    "amount": string;
+                    "effective_on": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_retirement_event": {
+                Args: {
+                    "account": string;
+                    "amount": string;
+                    "external_id": string;
+                    "fee": string;
+                    "kind": string;
+                    "occurred_on": string;
+                    "source": string;
+                    "target": string;
                 };
                 Returns: string;
             };

@@ -45,6 +45,12 @@ test.afterAll(async () => {
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.alternative_valuations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.alternative_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.alternative_investments where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.retirement_balance_observations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.retirement_events where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.retirement_accounts where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.mutual_fund_documents where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.mutual_fund_transactions where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.mutual_fund_nav where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -348,6 +354,83 @@ test("integration centre distinguishes live adapters, manual/import sources and 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+});
+
+test("alternatives and retirement records persist with sourced valuations and missing-data boundaries", async ({ page }) => {
+  test.setTimeout(180000);
+  const email = `p5-${randomBytes(8).toString("hex")}@example.test`;
+  const password = randomBytes(24).toString("base64url");
+  const invite = await admin.auth.admin.generateLink({ type:"invite", email });
+  expect(invite.error).toBeNull();
+  if (!invite.data.user || !invite.data.properties) throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button",{name:"Set password",exact:true}).click();
+  await page.getByLabel("Portfolio name").fill("Alternatives and retirement verification");
+  await page.getByRole("button",{name:"Create private portfolio"}).click();
+  await page.getByRole("link",{name:"Alternatives",exact:true}).click();
+
+  const alternative=page.getByRole("heading",{name:"Add alternative investment",exact:true}).locator("..");
+  await alternative.getByLabel("Type").selectOption("aif");
+  await alternative.getByLabel("Name").fill("Synthetic AIF");
+  await alternative.getByLabel("Issuer / manager").fill("Synthetic Manager");
+  await alternative.getByLabel("Original currency").fill("INR");
+  await alternative.getByLabel("Committed capital").fill("1000");
+  await alternative.getByLabel("Source / statement").fill("Synthetic statement");
+  await alternative.getByRole("button",{name:"Add/reconcile alternative"}).click();
+  await expect(page.getByText(/Alternative investment reconciled/)).toBeVisible();
+
+  const event=page.getByRole("heading",{name:"Record contribution or distribution",exact:true}).locator("..");
+  await event.getByLabel("Event").selectOption("capital_call");
+  await event.getByLabel("Date").fill("2024-01-01");
+  await event.getByLabel("External/reference ID").fill("P5-CALL-1");
+  await event.getByLabel("Amount").fill("100");
+  await event.getByLabel("Fee", { exact:true }).fill("2");
+  await event.getByLabel("Source / statement").fill("Synthetic statement");
+  await event.getByRole("button",{name:"Save alternative event"}).click();
+  await expect(page.getByText(/Alternative event saved/)).toBeVisible();
+
+  const valuation=page.getByRole("heading",{name:"Append alternative valuation",exact:true}).locator("..");
+  await valuation.getByLabel("Effective date").fill("2024-04-01");
+  await valuation.getByLabel("Fair value").fill("950");
+  await valuation.getByLabel("Evidence / source").fill("Synthetic valuation report");
+  await valuation.getByRole("button",{name:"Save valuation"}).click();
+  await expect(page.getByText(/Append-only alternative valuation saved/)).toBeVisible();
+
+  const retirement=page.getByRole("heading",{name:"Add retirement account",exact:true}).locator("..");
+  await retirement.getByLabel("Type").selectOption("epf");
+  await retirement.getByLabel("Name").fill("Synthetic EPF");
+  await retirement.getByLabel("UAN/PRAN/PPF/account identifier").fill("UAN-P5");
+  await retirement.getByLabel("Institution").fill("EPFO");
+  await retirement.getByLabel("Source").fill("Synthetic passbook");
+  await retirement.getByRole("button",{name:"Add/reconcile retirement account"}).click();
+  await expect(page.getByText(/Retirement account reconciled/)).toBeVisible();
+
+  const retirementEvent=page.getByRole("heading",{name:"Record retirement contribution or distribution",exact:true}).locator("..");
+  await retirementEvent.getByLabel("Event").selectOption("employee_contribution");
+  await retirementEvent.getByLabel("Date").fill("2024-01-01");
+  await retirementEvent.getByLabel("External/reference ID").fill("P5-EPF-1");
+  await retirementEvent.getByLabel("Amount").fill("100");
+  await retirementEvent.getByLabel("Fee", { exact:true }).fill("0");
+  await retirementEvent.getByLabel("Source").fill("Synthetic passbook");
+  await retirementEvent.getByRole("button",{name:"Save retirement event"}).click();
+  await expect(page.getByText(/Retirement event saved/)).toBeVisible();
+
+  const balance=page.getByRole("heading",{name:"Append retirement balance",exact:true}).locator("..");
+  await balance.getByLabel("Effective date").fill("2024-04-01");
+  await balance.getByLabel("Balance").fill("190");
+  await balance.getByLabel("Statement/source").fill("Synthetic passbook");
+  await balance.getByRole("button",{name:"Save retirement balance"}).click();
+  await expect(page.getByText(/Dated retirement balance observation saved/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("heading",{name:"Alternatives and retirement",exact:true}).or(page.getByRole("heading",{name:"Private investments and retirement accounts",exact:true}))).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze()).violations).toEqual([]);
 });
 
 test("mutual-fund schemes, folios, NAV, transactions and document staging persist", async ({ page }) => {

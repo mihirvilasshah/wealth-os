@@ -9,6 +9,7 @@ The application has a production build target for Vercel, but no hosted deployme
 3. Verify RLS is enabled on all public user-owned tables, valuation/transaction/price/FX views are security-invoker, and the financial document bucket is private. Apply both portfolio-engine and reconciliation-guard migrations after the foundation.
    - Apply integration migrations and verify credential/attempt/observation RLS. The credential table must have no authenticated direct grant/policy. Configure `WEALTHOS_INTEGRATION_KEY` only as a server-only 32-byte secret outside browser/public variables.
    - Apply mutual-fund migrations and text views. Verify private document storage policies, 10 MB limit and MIME allowlist. PDF/OCR extraction is intentionally unavailable and must not be enabled via undocumented writes.
+   - Apply alternative/retirement migrations and text views. No passbook/login/OTP/PIN credential fields are supported; official statements remain manual/reviewed sources.
 4. Disable public signup and anonymous auth. Set minimum password length to 12, confirmation enabled, refresh-token rotation enabled, and secure password change enabled.
 5. Enable TOTP enrollment/verification. Set appropriate Auth rate limits and trusted SMTP settings within the budget; default email delivery has limits and is not guaranteed production mail service.
 6. Configure exact Site URL, redirect allowlist and invitation/reset token-hash templates from the [README](../README.md).

@@ -793,6 +793,281 @@ export type Database = {
                     }
                 ];
             };
+            "mutual_fund_documents": {
+                Row: {
+                    "byte_size": number;
+                    "created_at": string;
+                    "extraction_error_code": string | null;
+                    "extraction_method": string;
+                    "id": string;
+                    "mime_type": string;
+                    "original_name": string;
+                    "payload": NonNullable<Json>;
+                    "portfolio_id": string;
+                    "sha256": string;
+                    "source": string;
+                    "status": string;
+                    "storage_path": string;
+                    "updated_at": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "byte_size": number;
+                    "created_at"?: string;
+                    "extraction_error_code"?: string | null;
+                    "extraction_method": string;
+                    "id"?: string;
+                    "mime_type": string;
+                    "original_name": string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id": string;
+                    "sha256": string;
+                    "source": string;
+                    "status": string;
+                    "storage_path": string;
+                    "updated_at"?: string;
+                };
+                Update: {
+                    "byte_size"?: number;
+                    "created_at"?: string;
+                    "extraction_error_code"?: string | null;
+                    "extraction_method"?: string;
+                    "id"?: string;
+                    "mime_type"?: string;
+                    "original_name"?: string;
+                    "payload"?: NonNullable<Json>;
+                    "portfolio_id"?: string;
+                    "sha256"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                    "storage_path"?: string;
+                    "updated_at"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_documents_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "mutual_fund_folios": {
+                Row: {
+                    "account_label": string;
+                    "created_at": string;
+                    "folio_number": string;
+                    "id": string;
+                    "portfolio_id": string;
+                    "scheme_id": string;
+                    "source": string;
+                    "status": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "account_label": string;
+                    "created_at"?: string;
+                    "folio_number": string;
+                    "id"?: string;
+                    "portfolio_id": string;
+                    "scheme_id": string;
+                    "source": string;
+                    "status"?: string;
+                };
+                Update: {
+                    "account_label"?: string;
+                    "created_at"?: string;
+                    "folio_number"?: string;
+                    "id"?: string;
+                    "portfolio_id"?: string;
+                    "scheme_id"?: string;
+                    "source"?: string;
+                    "status"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_folios_scheme_id_portfolio_id_fkey";
+                        columns: [
+                            "scheme_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "mutual_fund_schemes";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "mutual_fund_nav": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "nav": number;
+                    "portfolio_id": string;
+                    "scheme_id": string;
+                    "source": string;
+                    "source_ref": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string;
+                    "effective_on": string;
+                    "id"?: string;
+                    "nav": number;
+                    "portfolio_id": string;
+                    "scheme_id": string;
+                    "source": string;
+                    "source_ref"?: string;
+                };
+                Update: {
+                    "created_at"?: string;
+                    "effective_on"?: string;
+                    "id"?: string;
+                    "nav"?: number;
+                    "portfolio_id"?: string;
+                    "scheme_id"?: string;
+                    "source"?: string;
+                    "source_ref"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_nav_scheme_id_portfolio_id_fkey";
+                        columns: [
+                            "scheme_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "mutual_fund_schemes";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "mutual_fund_schemes": {
+                Row: {
+                    "amfi_code": string | null;
+                    "category": string;
+                    "created_at": string;
+                    "fund_house": string;
+                    "id": string;
+                    "isin": string | null;
+                    "name": string;
+                    "plan": string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amfi_code"?: string | null;
+                    "category": string;
+                    "created_at"?: string;
+                    "fund_house": string;
+                    "id"?: string;
+                    "isin"?: string | null;
+                    "name": string;
+                    "plan"?: string;
+                    "portfolio_id": string;
+                    "source": string;
+                };
+                Update: {
+                    "amfi_code"?: string | null;
+                    "category"?: string;
+                    "created_at"?: string;
+                    "fund_house"?: string;
+                    "id"?: string;
+                    "isin"?: string | null;
+                    "name"?: string;
+                    "plan"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_schemes_portfolio_id_fkey";
+                        columns: [
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "portfolios";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "mutual_fund_transactions": {
+                Row: {
+                    "amount": number;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": number;
+                    "folio_id": string;
+                    "id": string;
+                    "import_job_id": string | null;
+                    "kind": string;
+                    "nav": number;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "units": number;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount": number;
+                    "created_at"?: string;
+                    "external_id": string;
+                    "fee"?: number;
+                    "folio_id": string;
+                    "id"?: string;
+                    "import_job_id"?: string | null;
+                    "kind": string;
+                    "nav": number;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "units": number;
+                };
+                Update: {
+                    "amount"?: number;
+                    "created_at"?: string;
+                    "external_id"?: string;
+                    "fee"?: number;
+                    "folio_id"?: string;
+                    "id"?: string;
+                    "import_job_id"?: string | null;
+                    "kind"?: string;
+                    "nav"?: number;
+                    "occurred_on"?: string;
+                    "portfolio_id"?: string;
+                    "source"?: string;
+                    "units"?: number;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_transactions_folio_id_portfolio_id_fkey";
+                        columns: [
+                            "folio_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "mutual_fund_folios";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "portfolio_members": {
                 Row: {
                     "created_at": string;
@@ -1166,6 +1441,117 @@ export type Database = {
                     }
                 ];
             };
+            "mf_nav_entries": {
+                Row: {
+                    "created_at": string;
+                    "effective_on": string;
+                    "id": string;
+                    "nav": string | null;
+                    "portfolio_id": string;
+                    "scheme_id": string;
+                    "source": string;
+                    "source_ref": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "nav"?: never;
+                    "portfolio_id"?: string | null;
+                    "scheme_id"?: string | null;
+                    "source"?: string | null;
+                    "source_ref"?: string | null;
+                };
+                Update: {
+                    "created_at"?: string | null;
+                    "effective_on"?: string | null;
+                    "id"?: string | null;
+                    "nav"?: never;
+                    "portfolio_id"?: string | null;
+                    "scheme_id"?: string | null;
+                    "source"?: string | null;
+                    "source_ref"?: string | null;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_nav_scheme_id_portfolio_id_fkey";
+                        columns: [
+                            "scheme_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "mutual_fund_schemes";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
+            "mf_transaction_entries": {
+                Row: {
+                    "amount": string | null;
+                    "created_at": string;
+                    "external_id": string;
+                    "fee": string | null;
+                    "folio_id": string;
+                    "id": string;
+                    "import_job_id": string | null;
+                    "kind": string;
+                    "nav": string | null;
+                    "occurred_on": string;
+                    "portfolio_id": string;
+                    "source": string;
+                    "units": string | null;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "folio_id"?: string | null;
+                    "id"?: string | null;
+                    "import_job_id"?: string | null;
+                    "kind"?: string | null;
+                    "nav"?: never;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "units"?: never;
+                };
+                Update: {
+                    "amount"?: never;
+                    "created_at"?: string | null;
+                    "external_id"?: string | null;
+                    "fee"?: never;
+                    "folio_id"?: string | null;
+                    "id"?: string | null;
+                    "import_job_id"?: string | null;
+                    "kind"?: string | null;
+                    "nav"?: never;
+                    "occurred_on"?: string | null;
+                    "portfolio_id"?: string | null;
+                    "source"?: string | null;
+                    "units"?: never;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "mutual_fund_transactions_folio_id_portfolio_id_fkey";
+                        columns: [
+                            "folio_id",
+                            "portfolio_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "mutual_fund_folios";
+                        referencedColumns: [
+                            "id",
+                            "portfolio_id"
+                        ];
+                    }
+                ];
+            };
             "price_entries": {
                 Row: {
                     "created_at": string;
@@ -1372,6 +1758,16 @@ export type Database = {
                 };
                 Returns: undefined;
             };
+            "add_mutual_fund_nav": {
+                Args: {
+                    "effective_on": string;
+                    "nav": string;
+                    "scheme": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
             "capture_portfolio_snapshot": {
                 Args: {
                     "snapshot_date": string;
@@ -1407,6 +1803,29 @@ export type Database = {
                     "valuation_amount"?: string;
                     "valuation_date"?: string;
                     "valuation_source"?: string;
+                };
+                Returns: string;
+            };
+            "create_mutual_fund_folio": {
+                Args: {
+                    "account_label": string;
+                    "folio_number": string;
+                    "scheme": string;
+                    "source": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "create_mutual_fund_scheme": {
+                Args: {
+                    "amfi_code": string;
+                    "category": string;
+                    "fund_house": string;
+                    "isin": string;
+                    "name": string;
+                    "plan": string;
+                    "source": string;
+                    "target": string;
                 };
                 Returns: string;
             };
@@ -1463,6 +1882,37 @@ export type Database = {
                     "target": string;
                 };
                 Returns: number;
+            };
+            "record_mutual_fund_document": {
+                Args: {
+                    "byte_size": number;
+                    "extraction_error_code": string;
+                    "extraction_method": string;
+                    "mime_type": string;
+                    "original_name": string;
+                    "payload": Json;
+                    "sha256": string;
+                    "source": string;
+                    "status": string;
+                    "storage_path": string;
+                    "target": string;
+                };
+                Returns: string;
+            };
+            "record_mutual_fund_transaction": {
+                Args: {
+                    "amount": string;
+                    "external_id": string;
+                    "fee": string;
+                    "folio": string;
+                    "kind": string;
+                    "nav": string;
+                    "occurred_on": string;
+                    "source": string;
+                    "target": string;
+                    "units": string;
+                };
+                Returns: string;
             };
             "save_observation": {
                 Args: {

@@ -2,6 +2,25 @@
 
 Only actual changes are recorded. Planned features and unexecuted tests are not completion claims.
 
+## 2026-11-27 - Phase 4 mutual funds and documents
+
+### Added
+- Canonical mutual-fund schemes by AMFI code/ISIN, folios by portfolio/scheme/folio number, sourced NAV observations and dated folio transactions.
+- Deterministic latest-on/before NAV projection, known units/value/basis/unrealised gain and missing-NAV coverage.
+- Private PDF/CSV/XLSX/JPEG/PNG staging in the existing financial-document bucket with 10 MB limit, MIME allowlist and SHA-256 identity.
+- CSV/XLSX bounded preview metadata; PDF/image documents remain explicit unsupported extraction records.
+- RLS, restricted RPC writes, duplicate scheme/folio reconciliation, stable transaction-ID conflict checks and chronological negative-unit rejection.
+
+### Provider/document boundaries
+- MF Central remains partner/consent-gated; no open unrestricted API or live retrieval is claimed.
+- CAMS/KFintech/CAS/Groww/FundzBazar source mapping remains manual/review until verified statement formats.
+- AMFI NAV updates use manual sourced observations; no unverified live fetch or OCR result is written to financial records.
+- PDF text/OCR is not implemented. Unsupported documents cannot produce holdings or transactions.
+
+### Verification
+- 37 unit tests in 8 files, 159 actual PostgreSQL checks and 5 production-build Edge browser tests pass.
+- Browser verification covers invite/MFA foundation, ledger/imports, integrations and mutual-fund scheme/folio/NAV/transaction/document staging.
+- Lint, strict TypeScript and production build pass; runtime npm audit reports 0 vulnerabilities.
 ## 2026-11-27 - Phase 3 integration infrastructure
 
 ### Added

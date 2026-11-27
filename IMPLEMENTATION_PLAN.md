@@ -83,18 +83,21 @@ Acceptance: no trading/transfer/withdrawal operations; unsafe keys rejected. Tes
 
 Locally verified: 33 unit tests, 131 actual PostgreSQL checks and 4 production-build browser tests. Live credential retrieval and provider-side key revocation cannot be verified without user-created read-only credentials and separate network/provider approval. No live provider was marked connected. Groww, Vested and INDmoney remain fallback/unverified; Binance/CoinDCX/Zerodha adapters remain configured until a real read succeeds.
 
-## Phase 4 - Mutual funds and documents (not approved)
+## Phase 4 - Mutual funds and documents (approved, infrastructure locally verified; partner/OCR extraction pending)
 
 Depends on Phases 2-3.
 
-- [ ] MF Central official partner eligibility/consent/fees/docs research; no assumed public API.
-- [ ] CAMS/KFintech/CAS and Groww Mutual Funds/FundzBazar source mapping, canonical scheme/ISIN/folio ownership.
-- [ ] Permitted AMFI NAV retrieval with source dates and freshness.
-- [ ] Private PDF/CSV/XLSX/JPG/PNG ingestion; deterministic parsing/OCR, identification and normalisation.
-- [ ] Manual preview/correction/confirmation, deduplication, atomic import and history.
-- [ ] Transient document decryption, size/page limits, retention and safe failure recovery.
+- [x] MF Central official access/consent/partner boundary researched; no public unrestricted API is assumed.
+- [x] CAMS/KFintech/CAS/Groww/FundzBazar source labels and canonical scheme/ISIN/folio reconciliation model.
+- [x] AMFI-derived/manual NAV observations with sourced effective dates and latest-on/before valuation.
+- [ ] Deterministic PDF text/OCR extraction and broker-specific CAS/PDF normalisation (not implemented; PDF/images are staged unsupported).
+- [x] Private PDF/CSV/XLSX/JPG/PNG staging, MIME/size/digest checks and manual-preview-only CSV/XLSX.
+- [x] Manual correction/confirmation boundary, folio/scheme deduplication, immutable transaction external IDs and document history.
+- [x] Bounded 10 MB documents, private storage, transient upload bytes and explicit unsupported/extraction/error statuses.
 
 Acceptance: tested document variants identified; malformed/unsupported files fail explicitly or use manual mapping. No unverified extraction writes. Cross-statement folios do not duplicate holdings. Free-host limits respected with approved local/on-demand path.
+
+Locally verified: 37 unit tests, 159 PostgreSQL checks and 5 production-build browser tests across Phases 1-4. Browser coverage includes private CSV staging, scheme/folio/NAV/transaction persistence and mobile/a11y. PDF and image files are stored private and explicitly marked unsupported; no PDF/OCR text or financial transaction was fabricated. Live MF Central consent/partner access and AMFI automation still require provider verification.
 
 ## Phase 5 - Alternatives and retirement (not approved)
 
@@ -185,13 +188,13 @@ Verified locally on Node `v24.22.2` with actual Supabase/PostgreSQL and installe
 
 | Command | Actual result |
 | --- | --- |
-| `npm run db:reset` | All three migrations apply from scratch; reset was guarded by confirmed-empty dedicated local user/portfolio tables. |
-| `npm run test` | 25 tests pass in 5 files: foundation arithmetic/validation, FIFO/fees/income/splits/transfers, mixed-currency basis, no-lookahead FX, missing coverage, period returns, published XIRR/reference residuals, differently scaled flows, ambiguous/tangent/absent roots, solver limits and bounded CSV/XLSX parsing. |
-| `npm run test:db` | 96 pgTAP checks pass across both phases: foundation policies plus immutable balanced ledger, atomic failed batches, ownership/viewer denial, chronological cash/units, invalid backfills/voids, idempotent/conflicting references, reviewed confirmation and snapshot/reconciliation coverage. |
+| `npm run db:reset` | Phase 1 foundation migrations apply from scratch; later migrations apply incrementally; reset was guarded by confirmed-empty dedicated local portfolio tables. |
+| `npm run test` | 37 tests pass in 8 files: foundation arithmetic/validation, FIFO/fees/income/splits/transfers, mixed-currency basis, no-lookahead FX, period returns, XIRR roots/scales, bounded CSV/XLSX, integration envelopes/adapters and mutual-fund NAV/units/coverage. |
+| `npm run test:db` | 159 pgTAP checks pass across foundation, ledger, integrations and mutual-fund policies/RPCs. |
 | `npm run lint` | Pass, no warnings. |
 | `npm run typecheck` | Pass. |
 | `npm run build` | Production build passes, including strict TypeScript. |
-| `npm run test:e2e` | 3 browser tests pass against final production build/schema: Phase 1 invitation/MFA/CRUD/themes/mobile/keyboard/axe/signup checks and the persistent Phase 2 ledger/import/explorer/snapshot/reconciliation flow. |
+| `npm run test:e2e` | 5 browser tests pass against final production build/schema: foundation auth/CRUD/themes/MFA, ledger/imports, integrations, and mutual-fund scheme/folio/NAV/transaction/private document staging. |
 | `npm audit --omit=dev` | 0 reported runtime dependency vulnerabilities. Not a substitute for a security review. |
 
 Database types are generated from the migrated local schema. Test identities/data are removed; SQL fixtures roll back. No demonstration portfolio is seeded.

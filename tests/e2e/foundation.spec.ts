@@ -35,9 +35,21 @@ function totp(secret: string) {
 test.afterAll(async () => {
   for (const id of userIds) {
     const safeId = z.uuid().parse(id);
+    const { data: owned } = await admin.from("portfolios").select("id").eq("owner_id", safeId);
+    for (const portfolio of owned ?? []) {
+      const { data: objects } = await admin.storage.from("financial-documents").list(portfolio.id);
+      if (objects?.length) {
+        await admin.storage.from("financial-documents").remove(objects.map((object) => `${portfolio.id}/${object.name}`));
+      }
+    }
     // Only the dedicated local stack and this test's exact identities are eligible.
     execFileSync("docker", ["exec", "-i", "supabase_db_WealthOS", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"], {
       input: `begin;
+        delete from public.mutual_fund_documents where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.mutual_fund_transactions where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.mutual_fund_nav where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.mutual_fund_folios where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
+        delete from public.mutual_fund_schemes where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.integration_observations where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.integration_sync_attempts where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
         delete from public.integration_credentials where portfolio_id in (select id from public.portfolios where owner_id = '${safeId}');
@@ -332,6 +344,72 @@ test("integration centre distinguishes live adapters, manual/import sources and 
   await expect(page.getByText(/Connection record created/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Binance read only", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Encrypt & store credentials" })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+});
+
+test("mutual-fund schemes, folios, NAV, transactions and document staging persist", async ({ page }) => {
+  test.setTimeout(180000);
+  const email = `mf-${randomBytes(8).toString("hex")}@example.test`;
+  const password = randomBytes(24).toString("base64url");
+  const invite = await admin.auth.admin.generateLink({ type: "invite", email });
+  expect(invite.error).toBeNull();
+  if (!invite.data.user || !invite.data.properties) throw new Error("Local invitation was not generated");
+  userIds.push(invite.data.user.id);
+
+  await page.goto(`/auth/confirm?type=invite&token_hash=${encodeURIComponent(invite.data.properties.hashed_token)}`);
+  await page.getByLabel("New WEALTHOS password").fill(password);
+  await page.getByLabel("Confirm password").fill(password);
+  await page.getByRole("button", { name: "Set password", exact: true }).click();
+  await page.getByLabel("Portfolio name").fill("Mutual fund verification");
+  await page.getByRole("button", { name: "Create private portfolio" }).click();
+  await page.getByRole("link", { name: "Mutual funds", exact: true }).click();
+
+  const scheme = page.getByRole("heading", { name: "Add or reconcile mutual-fund scheme", exact: true }).locator("..");
+  await scheme.getByLabel("Source").selectOption("manual");
+  await scheme.getByLabel("AMFI scheme code").fill("12345");
+  await scheme.getByLabel("Scheme name").fill("Synthetic MF Scheme");
+  await scheme.getByLabel("Fund house").fill("Synthetic AMC");
+  await scheme.getByLabel("Category").fill("Equity");
+  await scheme.getByRole("button", { name: "Add/reconcile scheme" }).click();
+  await expect(page.getByText(/Mutual fund scheme reconciled/)).toBeVisible();
+
+  const folio = page.getByRole("heading", { name: "Add or reconcile folio", exact: true }).locator("..");
+  await folio.getByLabel("Folio number").fill("F-TEST-1");
+  await folio.getByLabel("Account/platform label").fill("CAMS");
+  await folio.getByLabel("Statement source").fill("Synthetic statement");
+  await folio.getByRole("button", { name: "Add/reconcile folio" }).click();
+  await expect(page.getByText(/Folio reconciled/)).toBeVisible();
+
+  const nav = page.getByRole("heading", { name: "Add sourced NAV", exact: true }).locator("..");
+  await nav.getByLabel("Effective date").fill("2024-01-01");
+  await nav.getByLabel("NAV per unit (INR)").fill("20.123456789");
+  await nav.getByLabel("Source / URL / statement reference").fill("AMFI synthetic fixture");
+  await nav.getByRole("button", { name: "Save NAV observation" }).click();
+  await expect(page.getByText(/Dated NAV observation saved/)).toBeVisible();
+
+  const transaction = page.getByRole("heading", { name: "Record mutual-fund transaction", exact: true }).locator("..");
+  await transaction.getByLabel("Kind").selectOption("sip");
+  await transaction.getByLabel("Transaction date").fill("2024-01-01");
+  await transaction.getByLabel("Stable external/reference ID").fill("MF-SIP-1");
+  await transaction.getByLabel("Units (negative for redemptions/switch-outs)").fill("5");
+  await transaction.getByLabel("Gross amount (INR)").fill("100");
+  await transaction.getByLabel("NAV per unit (INR)").fill("20");
+  await transaction.getByLabel("Source / statement reference").fill("CAMS synthetic fixture");
+  await transaction.getByRole("button", { name: "Save transaction" }).click();
+  await expect(page.getByText(/Mutual-fund transaction saved/)).toBeVisible();
+  await expect(page.getByText("5", { exact: true }).first()).toBeVisible();
+
+  const documentForm = page.getByRole("heading", { name: "Stage a private statement/document", exact: true }).locator("..");
+  await documentForm.getByLabel("Source").fill("Synthetic CAS");
+  await documentForm.getByLabel("Document (PDF, CSV, XLSX, JPEG or PNG; 10 MB)").setInputFiles({
+    name: "synthetic.csv", mimeType: "text/csv", buffer: Buffer.from("folio,units,amount\nF-TEST-1,5,100\n")
+  });
+  await documentForm.getByRole("button", { name: "Upload for review" }).click();
+  await expect(page.getByText(/parsed into a bounded preview/)).toBeVisible();
+  await expect(page.getByText("synthetic.csv", { exact: true }).first()).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

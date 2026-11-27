@@ -4,7 +4,7 @@
 
 Phases 1-2 are implemented and locally verified: Next.js workspace, invite-only Supabase authentication, optional TOTP MFA, portfolio-scoped RLS, manual INR assets/liabilities, append-only dated valuations, archival, audit events, a transaction/FIFO/FX/returns engine, reviewed normalised spreadsheets and combined net worth/allocation.
 
-Phase 3 is approved and in progress. No live integration status is claimed until a server-side real retrieval succeeds. A provider-specific adapter must expose read-only operations only. Broker/API credentials remain server-only and encrypted at rest; unverified connections remain import/manual. No hosted deployment exists. Broker-specific/CAS/PDF/OCR document processing, property-comparable engine, advanced analytics and AI remain later.
+Phases 1-3 are implemented locally and Phase 4 mutual-fund/document infrastructure is in progress/locally verified. No live integration status is claimed until a server-side real retrieval succeeds. Broker/API credentials remain server-only and encrypted at rest. Mutual-fund schemes/folios/NAV/transactions reconcile by AMFI code/ISIN and folio identity. Private documents are staged only; PDF text/OCR extraction is explicitly unsupported until a deterministic parser is implemented. Property-comparable engine, advanced analytics and AI remain later.
 
 The ledger uses immutable dated events and balanced commodity postings, append-only void corrections, per-portfolio serialised validation, derived FIFO lots/disposals and explicit manual-aggregate replacement. Corporate actions specify signed unit adjustments, not inferred ratios. Historical prices/FX are sourced observations; unsupported/missing coverage withholds metrics. Imports stage reviewed, mapped decimal strings and require explicit stable IDs/duplicate decisions.
 
@@ -20,6 +20,8 @@ Implemented directories:
 - `src/features/portfolio`: authorised reads/mutations, Zod schemas, manual forms and allocation chart.
 - `src/features/ledger`: authorised account/instrument/event/observation services, ledger forms, explorer and historical chart.
 - `src/features/imports`: bounded normalised CSV/XLSX parsing, mapping and editable duplicate review.
+- `src/features/integrations`: provider registry, bounded read adapters, encrypted credential envelopes and source/observation history.
+- `src/features/mutual-funds`: scheme/folio/NAV/transaction records and private document staging.
 - `src/features/security`: authenticator enrollment/challenge.
 - `src/lib`: environment, Supabase clients, pure finance and shared validation.
 - `supabase/migrations`, `supabase/tests`: versioned SQL and actual database policy/constraint tests.
